@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>レシピ動画自動解析・WordPress(SWELL)公開・LINE通知システム 要件定義書</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header.doc-header {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    header.doc-header h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+    }
+
+    nav.toc h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--accent);
+      border: none;
+      padding: 0;
+    }
+
+    nav.toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 20px;
+      font-size: 14px;
+    }
+
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav.toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 19px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      color: #0f172a;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 16px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+      color: #0f172a;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0 6px;
+    }
+
+    .summary-item {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .summary-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .flow-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fcfdfd;
+    }
+
+    .flow-step-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .flow-box h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .flow-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 560px;
+    }
+
+    th, td {
+      border: 1px solid var(--border-soft);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    pre {
+      margin: 12px 0 16px;
+      padding: 16px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .callout {
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .callout-info {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tag-phase {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-right: 6px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px 10px 40px;
+        font-size: 14px;
+      }
+      header.doc-header,
+      section.card,
+      nav.toc {
+        padding: 18px 16px;
+      }
+      header.doc-header h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: 17px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      header.doc-header,
+      section.card,
+      nav.toc {
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="doc-header">
+      <div class="doc-badge">要件定義書 v1.0</div>
+      <h1>レシピ動画自動解析・WordPress（SWELL）公開・LINE通知システム</h1>
+      <p>作りたいレシピ動画を見つけた際に、Geminiチャットでレシピ情報を構造化・確認し、Antigravity経由で人数切り替え対応のWordPress（SWELL）ブログ記事を自動投稿・公開するとともに、4人分換算の買い物リストをLINE通知する運用基盤の要件定義です。</p>
+      <div class="doc-meta">
+        <span>作成日：2026-12-17</span>
+        <span>対象CMS：WordPress（SWELLテーマ）</span>
+        <span>連携基盤：Geminiチャット / Antigravity / LINE Messaging API</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目次">
+      <h2>目次</h2>
+      <ol>
+        <li><a href="#sec1">確定方針サマリー</a></li>
+        <li><a href="#sec2">システム全体構成と役割分担</a></li>
+        <li><a href="#sec3">共通JSONスキーマ仕様（データ契約）</a></li>
+        <li><a href="#sec4">Geminiチャット用スキル要件</a></li>
+        <li><a href="#sec5">Antigravity（投稿・LINE通知）要件</a></li>
+        <li><a href="#sec6">WordPress（SWELL）・共通JS要件</a></li>
+        <li><a href="#sec7">将来拡張（フェーズ2候補）</a></li>
+        <li><a href="#sec8">運用・セキュリティ・導入手順</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1. 確定方針サマリー -->
+    <section class="card" id="sec1">
+      <h2>1. 確定方針サマリー</h2>
+      <p>長く安定して運用を継続するため、解析・確認（Geminiチャット）と定型実行・外部連携（Antigravity）を分離し、初期リリースの仕様を以下に確定する。</p>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-label">初期表示・LINE通知の基準人数</div>
+          <div class="summary-value">常に「4人分」に統一</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">人数切り替えボタン構成</div>
+          <div class="summary-value">[1] [2] [4] [6] [8] ＋ [− / ＋]</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">WordPress記事スタイル</div>
+          <div class="summary-value">一般公開向けブログ型（導入文・SEOメタ付）</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">調味料の表記ルール</div>
+          <div class="summary-value">可能な限り「大さじ・小さじ」表記へ統一</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">手元食材からの逆算モード</div>
+          <div class="summary-value">フェーズ1は対象外（人数切替のみで開始）</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">運用方式</div>
+          <div class="summary-value">Geminiチャット解析 → Antigravity実行</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. システム全体構成 -->
+    <section class="card" id="sec2">
+      <h2>2. システム全体構成と役割分担</h2>
+      <p>スポット発生型（作りたい動画を見つけたとき）の作業特性に合わせ、スケジュール定期実行（タスク機能）ではなく、対話確認を挟む3層構成を採用する。</p>
+
+      <div class="flow-steps">
+        <div class="flow-box">
+          <span class="flow-step-num">STEP 1</span>
+          <h4>Geminiチャット（解析・確認）</h4>
+          <p>動画URL・字幕・画像等からレシピを抽出し、調味料を大さじ・小さじへ正規化。人間が確認・微調整したうえで、規定スキーマの確定JSONを出力する。</p>
+        </div>
+        <div class="flow-box">
+          <span class="flow-step-num">STEP 2</span>
+          <h4>Antigravity（変換・投稿・通知）</h4>
+          <p>確定JSONを受け取り、SWELL向けの記事HTML（JSレス・data属性付）を生成。WordPress REST APIで投稿し、4人分換算の買い物リストをLINE送信する。</p>
+        </div>
+        <div class="flow-box">
+          <span class="flow-step-num">STEP 3</span>
+          <h4>WordPress / SWELL（表示・計算）</h4>
+          <p>サイト共通で1回だけ設置したJS/CSSにより、全レシピ記事で人数切り替え（1・2・4・6・8人分＋増減）と買い物リストコピー機能を提供する。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>この役割分担を採用する理由</strong>
+        動画の字幕欠落や目分量による解析ミスをSTEP 1で人間が防ぎ、外部API連携（WordPress・LINE）やHTML生成の定型処理をSTEP 2のAntigravityへ任せることで、修正コストを抑えながら長期運用できる。
+      </div>
+    </section>
+
+    <!-- 3. 共通JSONスキーマ仕様 -->
+    <section class="card" id="sec3">
+      <h2>3. 共通JSONスキーマ仕様（データ契約）</h2>
+      <p>Geminiチャットが出力し、Antigravityが受け取る中間データ形式。分量を数値・単位に分離するとともに、一般公開ブログ型に必要な導入文・SEOメタ・FAQ・コツ項目を含める。</p>
+
+      <h3>3.1 JSONサンプル（schema_version: "1.0"）</h3>
+      <pre><code>{
+  "schema_version": "1.0",
+  "title": "鶏むね肉がしっとり仕上がる！ねぎ塩だれ炒めの作り方",
+  "recipe_name": "鶏むね肉のねぎ塩だれ炒め",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=example",
+    "channel": "チャンネル名"
+  },
+  "base_servings": 2,
+  "default_display_servings": 4,
+  "cook_time_min": 15,
+  "difficulty": "簡単",
+  "blog_content": {
+    "lead": "パサつきがちな鶏むね肉を、下味のひと手間でしっとり仕上げるねぎ塩だれ炒めです。フライパンひとつで15分ほどで作れるため、忙しい日のメインおかずにもぴったりです。",
+    "appeal_points": [
+      "そぎ切りと片栗粉の下処理で冷めてもやわらかい",
+      "家にある基本調味料（大さじ・小さじ計量）で作れる",
+      "ページ内のボタンで1人分〜8人分まで分量を自動計算できる"
+    ],
+    "serving_suggestions": "白ごはんにのせてねぎ塩チキン丼にするのもおすすめです。お弁当のおかずにも合います。",
+    "storage_note": "冷蔵で2〜3日保存可能です。温め直す際はラップをして電子レンジで軽く加熱してください。"
+  },
+  "ingredients": [
+    {
+      "group": "メイン",
+      "category": "肉・魚",
+      "name": "鶏むね肉",
+      "qty": 300,
+      "unit_prefix": "",
+      "unit_suffix": "g",
+      "text_fallback": "",
+      "scalable": true,
+      "format_type": "gram",
+      "need_to_buy": true,
+      "note": "皮なしでも可"
+    },
+    {
+      "group": "メイン",
+      "category": "野菜",
+      "name": "長ねぎ",
+      "qty": 0.5,
+      "unit_prefix": "",
+      "unit_suffix": "本",
+      "text_fallback": "",
+      "scalable": true,
+      "format_type": "fraction",
+      "need_to_buy": true,
+      "note": "みじん切り"
+    },
+    {
+      "group": "下味",
+      "category": "調味料",
+      "name": "酒",
+      "qty": 1,
+      "unit_prefix": "大さじ",
+      "unit_suffix": "",
+      "text_fallback": "",
+      "scalable": true,
+      "format_type": "fraction",
+      "need_to_buy": false,
+      "note": ""
+    },
+    {
+      "group": "A（ねぎ塩だれ）",
+      "category": "調味料",
+      "name": "ごま油",
+      "qty": 1,
+      "unit_prefix": "大さじ",
+      "unit_suffix": "",
+      "text_fallback": "",
+      "scalable": true,
+      "format_type": "fraction",
+      "need_to_buy": false,
+      "note": "元動画の15mlを大さじ換算"
+    },
+    {
+      "group": "A（ねぎ塩だれ）",
+      "category": "調味料",
+      "name": "鶏ガラスープの素",
+      "qty": 1,
+      "unit_prefix": "小さじ",
+      "unit_suffix": "",
+      "text_fallback": "",
+      "scalable": true,
+      "format_type": "fraction",
+      "need_to_buy": false,
+      "note": ""
+    },
+    {
+      "group": "A（ねぎ塩だれ）",
+      "category": "調味料",
+      "name": "塩・黒こしょう",
+      "qty": null,
+      "unit_prefix": "",
+      "unit_suffix": "",
+      "text_fallback": "各少々",
+      "scalable": false,
+      "format_type": "fixed",
+      "need_to_buy": false,
+      "note": ""
+    }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "heading": "鶏むね肉を切って下味をつける",
+      "text": "鶏むね肉は繊維を断つようにひと口大のそぎ切りにし、下味の調味料をよくもみ込みます。",
+      "tip": "片栗粉を最後にまぶすことで肉汁を閉じ込められます。"
+    },
+    {
+      "order": 2,
+      "heading": "ねぎ塩だれを混ぜ合わせる",
+      "text": "みじん切りにした長ねぎと、A（ねぎ塩だれ）の材料をボウルで混ぜ合わせておきます。",
+      "tip": ""
+    },
+    {
+      "order": 3,
+      "heading": "焼いてたれを絡める",
+      "text": "中火で熱したフライパンで鶏肉の両面に焼き色をつけ、火が通ったらA（ねぎ塩だれ）を加えて手早く絡めます。",
+      "tip": "たれを入れたら強火でさっと仕上げるとねぎの香りが立ちます。"
+    }
+  ],
+  "cooking_tips": [
+    "焼きすぎるとパサつくため、余熱も活かして仕上げる。",
+    "子ども向けに作る場合は、黒こしょうを仕上げの取り分け後に振る。"
+  ],
+  "wp_meta": {
+    "slug": "chicken-breast-negishio-stir-fry",
+    "categories": ["主菜", "鶏肉レシピ"],
+    "tags": ["鶏むね肉", "ねぎ塩だれ", "時短レシピ", "フライパン"],
+    "meta_description": "鶏むね肉をしっとりやわらかく仕上げるねぎ塩だれ炒めのレシピ。1人分〜8人分まで分量をワンタップで自動計算でき、買い物リストも簡単に作成できます。"
+  }
+}</code></pre>
+
+      <h3>3.2 主要フィールド定義</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>フィールド名</th>
+              <th>型 / 規定値</th>
+              <th>仕様・用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>base_servings</code></td>
+              <td>数値（例：<code>2</code>）</td>
+              <td>元レシピの基準人数。Web側・LINE側すべての倍率計算の分母となる。</td>
+            </tr>
+            <tr>
+              <td><code>default_display_servings</code></td>
+              <td>数値（固定：<code>4</code>）</td>
+              <td>Web記事表示時の初期選択人数、およびLINE通知時のデフォルト換算人数。常に <code>4</code> を出力。</td>
+            </tr>
+            <tr>
+              <td><code>blog_content</code></td>
+              <td>オブジェクト</td>
+              <td>一般公開ブログ用の導入文（<code>lead</code>）、おすすめポイント（<code>appeal_points</code>）、食べ方・アレンジ（<code>serving_suggestions</code>）、保存目安（<code>storage_note</code>）。</td>
+            </tr>
+            <tr>
+              <td><code>ingredients[].group</code></td>
+              <td>文字列</td>
+              <td><code>メイン</code>、<code>下味</code>、<code>A（合わせ調味料）</code> など。手順文から具体数値を排除しグループ名で参照するための単位。</td>
+            </tr>
+            <tr>
+              <td><code>ingredients[].category</code></td>
+              <td>固定列挙</td>
+              <td>買い物売り場区分：<code>肉・魚</code> / <code>野菜</code> / <code>冷蔵・卵・豆腐</code> / <code>乾物・粉・麺</code> / <code>調味料</code> / <code>その他</code></td>
+            </tr>
+            <tr>
+              <td><code>ingredients[].qty</code></td>
+              <td>数値 / <code>null</code></td>
+              <td>基準人数の数量。分数（1/2等）は小数（<code>0.5</code>）で保持。「少々・適量」等の計算不要項目は <code>null</code>。</td>
+            </tr>
+            <tr>
+              <td><code>ingredients[].unit_prefix</code> / <code>unit_suffix</code></td>
+              <td>文字列</td>
+              <td>前置単位（<code>大さじ</code>、<code>小さじ</code>）と後置単位（<code>g</code>、<code>ml</code>、<code>個</code>、<code>本</code>、<code>枚</code>）。</td>
+            </tr>
+            <tr>
+              <td><code>ingredients[].format_type</code></td>
+              <td>固定列挙</td>
+              <td>表示丸め規則：<code>fraction</code>（分数優先）/ <code>gram</code>（整数・小数丸め）/ <code>decimal</code>（小数1桁）/ <code>fixed</code>（固定文字列）。</td>
+            </tr>
+            <tr>
+              <td><code>ingredients[].need_to_buy</code></td>
+              <td>真偽値</td>
+              <td><code>true</code>：要購入（スーパー購入品）、<code>false</code>：自宅の在庫確認（常備調味料）。</td>
+            </tr>
+            <tr>
+              <td><code>wp_meta</code></td>
+              <td>オブジェクト</td>
+              <td>WordPress記事のSEO・分類用メタ情報（英語スラッグ、カテゴリ、タグ、メタディスクリプション）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Geminiチャット用スキル要件 -->
+    <section class="card" id="sec4">
+      <h2>4. Geminiチャット用スキル（recipe-video-parser）要件</h2>
+
+      <h3>4.1 対応入力と2段階対話フロー</h3>
+      <ul>
+        <li><strong>対応入力形式</strong>：YouTube動画URL、概要欄・字幕テキストの貼り付け、材料テロップや手書きメモのスクリーンショット画像。</li>
+        <li><strong>ステップ1（仮解析・人間確認フェーズ）</strong>：
+          <ul>
+            <li>入力を解析し、スマホでも確認しやすいMarkdown形式（記事タイトル案・導入文・材料表・手順・推測補完した箇所）を提示する。</li>
+            <li>動画内で分量が明示されず推測補完した項目は、確認表と <code>note</code> に「目安」と明記する。</li>
+            <li>末尾で「この内容でJSON化してよいか、材料・文章・メモの調整があるか」を確認する。</li>
+          </ul>
+        </li>
+        <li><strong>ステップ2（確定JSON出力フェーズ）</strong>：
+          <ul>
+            <li>ユーザーから承認または修正指示を受けたら、反映済みの<strong>スキーマ準拠JSONのみ</strong>をコードブロックで出力する。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>4.2 調味料「大さじ・小さじ」優先変換ルール</h3>
+      <p>調理時に計量スプーンだけで手早く計れるよう、調味料は原則として <code>大さじ</code>・<code>小さじ</code> に統一・換算する。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>変換ケース</th>
+              <th>変換ルール</th>
+              <th>具体例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>液体調味料の ml / cc 表記</td>
+              <td>15ml ＝ 大さじ1、5ml ＝ 小さじ1 を基準に換算する。ただし100ml以上（だし汁・水・牛乳など）は <code>ml</code> のまま維持する。</td>
+              <td>しょうゆ 30ml → <code>大さじ2</code><br>ごま油 5ml → <code>小さじ1</code><br>水 200ml → <code>200ml</code></td>
+            </tr>
+            <tr>
+              <td>調味料の g 表記</td>
+              <td>比重が明確な一般的調味料は計量スプーンへ換算し、<code>note</code> に「元表記〇gを換算」と残す。正確さが必要な製菓系や換算困難な食材は <code>g</code> を維持する。</td>
+              <td>砂糖 9g → <code>大さじ1</code><br>塩 5g → <code>小さじ1</code><br>みそ 18g → <code>大さじ1</code></td>
+            </tr>
+            <tr>
+              <td>大さじ・小さじの使い分け基準</td>
+              <td><code>大さじ1/2</code> 未満（小さじ1.5未満）になる場合は原則 <code>小さじ</code> へ寄せる。逆に <code>小さじ3</code> 以上になる場合は <code>大さじ</code> へ切り上げる。</td>
+              <td>大さじ1/3 → <code>小さじ1</code><br>小さじ3 → <code>大さじ1</code></td>
+            </tr>
+            <tr>
+              <td>計算不可の感覚表記</td>
+              <td>「少々」「ひとつまみ」「適量」は無理に数値化せず、<code>qty: null</code>・<code>scalable: false</code>・<code>format_type: "fixed"</code> とする。</td>
+              <td>塩・こしょう <code>各少々</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.3 一般公開ブログ記事＆整合性ルール</h3>
+      <ul>
+        <li><strong>手順文の数値排除ルール</strong>：人数切り替え時に本文と材料表が矛盾しないよう、手順文には「しょうゆ大さじ1を加える」と書かず、「下味の調味料をもみ込む」「A（ねぎ塩だれ）を加える」のように <code>group</code> 名で統一する。</li>
+        <li><strong>著作権・オリジナリティ配慮</strong>：動画の字幕やナレーションをそのまま転載せず、読みやすいブログ記事・調理手順として再構成し、<code>source.url</code> と <code>source.channel</code> を出典として必ず記載する。</li>
+        <li><strong>SEOメタ生成ルール</strong>：
+          <ul>
+            <li><code>title</code>：料理名＋特徴（しっとり・時短・フライパン等）を含めた32〜38文字前後の検索意図に沿うタイトル。</li>
+            <li><code>slug</code>：英語小文字＋ハイフンの簡潔なURLスラッグ。</li>
+            <li><code>meta_description</code>：100〜120文字程度でレシピの魅力と「1〜8人分まで自動計算可能」な利点を自然に含める。</li>
+          </ul>
+        </li>
+        <li><strong>常備品デフォルト分類（<code>need_to_buy: false</code>）</strong>：塩、こしょう、砂糖、しょうゆ、みりん、酒、酢、サラダ油、ごま油、オリーブオイル、片栗粉、小麦粉、水、顆粒だし類。</li>
+      </ul>
+    </section>
+
+    <!-- 5. Antigravity要件 -->
+    <section class="card" id="sec5">
+      <h2>5. Antigravity（HTML変換・WordPress投稿・LINE通知）要件</h2>
+
+      <h3>5.1 実行環境・保守ルール</h3>
+      <ul>
+        <li><strong>ディレクトリ構成</strong>：Antigravityのスキル（<code>SKILL.md</code>）と実行スクリプト（<code>scripts/</code>）を分離管理する。</li>
+        <li><strong>Python実行環境</strong>：プロジェクト専用仮想環境（<code>python -m venv .venv</code>）を前提とし、グローバル環境を汚染しない。</li>
+        <li><strong>デバッグログ出力</strong>：検証・運用初期は <code>DEBUG = True</code> フラグで制御できるログ出力を組み込み、<code>log/debug_log_YYYYMMDD_HHMMSS.txt</code> へ処理ステップ・APIレスポンス・エラー詳細を記録する。</li>
+        <li><strong>秘密情報管理</strong>：WordPress認証情報およびLINEトークンは <code>.env</code> で管理し、リポジトリへ含めない。</li>
+      </ul>
+
+      <h3>5.2 WordPress（SWELL）記事HTML生成・投稿仕様</h3>
+      <ul>
+        <li><strong>投稿API</strong>：WordPress REST API（<code>/wp-json/wp/v2/posts</code>）をアプリケーションパスワード認証で呼び出す。</li>
+        <li><strong>カテゴリ・タグ自動マッピング</strong>：<code>wp_meta.categories</code> / <code>wp_meta.tags</code> の名称からWordPress側の既存IDを取得（未登録なら作成）して紐づける。</li>
+        <li><strong>SEOメタ反映</strong>：SWELL（または併用SEOプラグイン：SEO SIMPLE PACK等）のメタディスクリプション登録方針に合わせ、REST API経由または抜粋（<code>excerpt</code>）フィールドへ反映する。</li>
+        <li><strong>投稿ステータス制御</strong>：デフォルトは安全確認用の <code>draft</code>（下書き）とし、明示指定（<code>--status publish</code> 等）または運用安定後の環境変数変更で <code>publish</code>（即時公開）へ切り替える。</li>
+        <li><strong>記事構成（縦長1ページ・ブログ型）</strong>：
+          <ol>
+            <li>導入文（<code>blog_content.lead</code>）＋おすすめポイントボックス（<code>appeal_points</code>）</li>
+            <li>レシピ基本情報バー（調理時間・難易度・基準人数）</li>
+            <li>人数切り替えコントロール（<code>[1] [2] [4] [6] [8]</code> ＋ <code>[− / ＋]</code>）＋材料テーブル（グループ別）＋多人数時の自動注意枠＋買い物リストコピーボタン</li>
+            <li>作り方（番号付き見出し＋手順＋ポイント）</li>
+            <li>失敗しないコツ・食べ方アレンジ・保存目安</li>
+            <li>参考動画（出典リンク・チャンネル名）</li>
+          </ol>
+        </li>
+      </ul>
+
+      <h3>5.3 LINE通知仕様（常に4人分基準）</h3>
+      <ul>
+        <li><strong>送信API</strong>：LINE Messaging API（Pushメッセージ送信）。</li>
+        <li><strong>分量換算</strong>：JSONの <code>default_display_servings</code>（常に <code>4</code>）を基準に <code>4 / base_servings</code> の倍率で全材料を自動換算してテキスト化する（コマンド引数 <code>--servings</code> による一時上書きにも対応）。</li>
+        <li><strong>メッセージ構成</strong>：
+          <ul>
+            <li>ヘッダー：料理名（4人分）</li>
+            <li><strong>■ 買うものリスト</strong>（<code>need_to_buy: true</code> を売り場カテゴリ別にグループ化）</li>
+            <li><strong>■ 家にあるか確認（調味料・常備品）</strong>（<code>need_to_buy: false</code> を一覧化）</li>
+            <li>フッター：投稿したWordPress記事URL・参考動画URL</li>
+          </ul>
+        </li>
+        <li><strong>文字数ガード</strong>：LINEテキストメッセージ上限（5,000文字）を超えないよう安全にトリミングまたは分割処理を行う。</li>
+      </ul>
+    </section>
+
+    <!-- 6. WordPress（SWELL）・共通JS要件 -->
+    <section class="card" id="sec6">
+      <h2>6. WordPress（SWELL）表示・共通JS要件</h2>
+
+      <h3>6.1 HTMLとJSの分離方針（WAF・サニタイズ対策）</h3>
+      <div class="callout callout-warn">
+        <strong>記事本文への &lt;script&gt; 埋め込み禁止</strong>
+        WordPress REST API経由で記事本文にJavaScriptや過度なインラインイベントを含めると、サニタイズによる削除やレンタルサーバーWAF（403エラー）の誤検知を引き起こす。記事HTMLは純粋なマークアップと <code>data-*</code> 属性のみとし、制御JSと共通CSSはSWELL側へ1回だけ設置する。
+      </div>
+      <ul>
+        <li><strong>CSS干渉防止</strong>：記事全体を固有ラッパー <code>.recipe-swell-wrap</code> で囲み、全スタイルを配下へスコープする。見出しは <code>h2</code>・<code>h3</code> のみを使用し、SWELL標準見出しの装飾と競合しない設計とする。</li>
+        <li><strong>外部CDN不使用</strong>：外部CSS・JS・アイコンフォントは一切読み込まない。</li>
+        <li><strong>設置場所</strong>：SWELLの「外観 → カスタマイズ → 高度な設定 → bodyタグ終了直前に出力するコード」（または子テーマのJS/CSSファイル）。</li>
+      </ul>
+
+      <h3>6.2 HTML <code>data-*</code> 属性契約</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>対象要素</th>
+              <th>属性名・設定例</th>
+              <th>役割</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>レシピ全体ラッパー</td>
+              <td><code>data-recipe-scaler</code><br><code>data-base-servings="2"</code><br><code>data-default-servings="4"</code></td>
+              <td>JS制御対象コンテナ。基準人数と初期表示人数（4人分）を保持。</td>
+            </tr>
+            <tr>
+              <td>プリセットボタン</td>
+              <td><code>data-set-servings="1"</code> / <code>"2"</code> / <code>"4"</code> / <code>"6"</code> / <code>"8"</code></td>
+              <td>ワンタップでの人数切り替えボタン。選択中は <code>aria-pressed="true"</code> とアクティブクラスを付与。</td>
+            </tr>
+            <tr>
+              <td>微調整ボタン</td>
+              <td><code>data-step-servings="-1"</code> / <code>"+1"</code></td>
+              <td>1人単位の増減（範囲：1〜20人分）。</td>
+            </tr>
+            <tr>
+              <td>分量表示要素</td>
+              <td><code>data-qty="0.5"</code><br><code>data-prefix="大さじ"</code> / <code>data-suffix="本"</code><br><code>data-fallback="各少々"</code><br><code>data-scalable="true"</code><br><code>data-format="fraction"</code></td>
+              <td>各材料の再計算と表記整形に必要な元データ。JS無効時でも読めるよう、テキスト内には初期4人分換算済みの文字を出力しておく。</td>
+            </tr>
+            <tr>
+              <td>材料行</td>
+              <td><code>data-ing-name</code> / <code>data-ing-category</code> / <code>data-need-buy</code></td>
+              <td>現在選択中の人数で買い物リストをクリップボードコピーする際に参照。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>6.3 共通JSの機能要件</h3>
+      <ol>
+        <li><strong>初期表示</strong>：ページ読込時に <code>data-default-servings="4"</code> で初期化し、<code>[4人分]</code> ボタンをアクティブ状態にして材料表・見出しの「材料（4人分）」を連動させる。</li>
+        <li><strong>人数切り替え＆倍率計算</strong>：<code>[1][2][4][6][8]</code> および <code>[− / ＋]</code> の操作で <code>ratio = 選択人数 / base_servings</code> を計算し、<code>scalable="true"</code> の全材料を即時更新する。</li>
+        <li><strong>調理向け端数・分数フォーマット</strong>：
+          <ul>
+            <li><code>fraction</code>：整数部と小数部に分け、端数を調理で一般的な分数（<code>1/4</code>、<code>1/3</code>、<code>1/2</code>、<code>2/3</code>、<code>3/4</code>）へ近似変換する（例：<code>1.5</code> → <code>1と1/2</code>、<code>0.5</code> → <code>1/2</code>）。該当しない端数は小数第1位で丸める。</li>
+            <li><code>gram</code>：10未満は小数第1位まで、10以上は整数へ丸める（例：<code>7.5g</code>、<code>600g</code>）。</li>
+            <li><code>decimal</code>：小数第1位まで表示し、末尾の <code>.0</code> は省略する。</li>
+            <li><code>fixed</code> または <code>scalable="false"</code>：計算せず <code>data-fallback</code> をそのまま表示する。</li>
+          </ul>
+        </li>
+        <li><strong>大さじ・小さじ自動スケール補正（任意設定）</strong>：小さじが3の倍数以上になった場合や大さじが1/2未満になった場合の視認性を保つ（例：小さじ3 → 大さじ1 への補助表記、またはそのままシンプル表記の切り替え可）。</li>
+        <li><strong>多人数時の自動注意表示</strong>：選択人数が <code>6</code> 人分以上（または倍率 <code>2.0</code> 倍以上）のとき、材料表直下に「※人数を増やすと調味料・水分が濃くなりやすいため、やや控えめから味見して調整してください」の注意枠を表示する。</li>
+        <li><strong>買い物リストコピー機能</strong>：「表示中の人数で買い物リストをコピー」ボタンを設置し、現在選択中の人数で換算済みのテキスト（売り場カテゴリ別・常備品分離）をコピーして完了フィードバックを表示する。</li>
+        <li><strong>マルチインスタンス対応</strong>：1ページ内に複数のレシピブロックがあっても相互干渉せず独立動作する。</li>
+      </ol>
+    </section>
+
+    <!-- 7. 将来拡張 -->
+    <section class="card" id="sec7">
+      <h2>7. 将来拡張（フェーズ2候補）</h2>
+      <p>フェーズ1ではシンプルな人数切り替えと安定運用を最優先とし、運用が定着した段階で以下を段階的に追加検討する。</p>
+      <ul>
+        <li><span class="tag-phase">Phase 2</span><strong>手元食材からの逆算モード</strong>：メイン食材のグラム数（例：鶏肉300g → 手元の450g）を入力すると、他の全材料が自動連動して1.5倍計算される機能。</li>
+        <li><span class="tag-phase">Phase 2</span><strong>アイキャッチ・手順画像の自動登録</strong>：生成画像や調理写真を WordPress <code>/wp-json/wp/v2/media</code> 経由でアップロードし、記事の <code>featured_media</code> へ自動設定する機能。</li>
+        <li><span class="tag-phase">Phase 2</span><strong>調理後メモの更新フロー</strong>：実際に作った感想（「しょうゆ控えめが良い」等）をチャットへ送ると、既存記事IDを指定して記事のメモ欄だけ追記・更新する機能。</li>
+        <li><span class="tag-phase">Phase 2</span><strong>構造化データ（JSON-LD Recipe）出力</strong>：Google検索結果のリッチリザルト表示向けに、RecipeスキーマのJSON-LDを自動付与する機能。</li>
+      </ul>
+    </section>
+
+    <!-- 8. 運用・セキュリティ・導入手順 -->
+    <section class="card" id="sec8">
+      <h2>8. 導入・運用チェックリスト</h2>
+      <ol>
+        <li><strong>事前準備（認証情報取得）</strong>
+          <ul>
+            <li>WordPress管理画面にて投稿用ユーザーのアプリケーションパスワードを発行する。</li>
+            <li>LINE DevelopersにてMessaging APIチャネルのアクセストークンと送信先ユーザーIDを取得する。</li>
+          </ul>
+        </li>
+        <li><strong>SWELL側への共通JS・CSS設置（初回のみ）</strong>
+          <ul>
+            <li>人数切り替え・買い物リストコピー用の共通JSおよび <code>.recipe-swell-wrap</code> 用CSSをSWELLのカスタマイズ設定へ登録する。</li>
+          </ul>
+        </li>
+        <li><strong>Geminiチャット用スキルの登録</strong>
+          <ul>
+            <li>本要件定義に基づく <code>recipe-video-parser</code> スキルを登録し、サンプル動画1本で「確認Markdown → 確定JSON」の2段階出力をテストする。</li>
+          </ul>
+        </li>
+        <li><strong>Antigravity側の実装・テスト投稿（下書き運用）</strong>
+          <ul>
+            <li>仮想環境（<code>.venv</code>）を構築し、<code>WP_DEFAULT_STATUS=draft</code> の状態でテスト記事を投稿する。</li>
+            <li>PC・スマホ双方でSWELL表示崩れ、人数切り替え（1・2・4・6・8人分＋増減）、買い物リストコピー、LINE通知（4人分換算）を確認する。</li>
+            <li>サーバーWAFによる403ブロックが発生しないか確認する。</li>
+          </ul>
+        </li>
+        <li><strong>本番運用開始</strong>
+          <ul>
+            <li>3〜5記事ほど下書き運用で安定性を確認したのち、必要に応じて自動公開（<code>publish</code>）へ切り替える。</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+  </div>
+</body>
+</html>
