@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-17 11:54 JST",
-  "count": 2,
+  "updated_at": "2026-12-17 17:06 JST",
+  "count": 3,
   "items": [
+    {
+      "title": "生活保護法指定介護機関に対する指導及び検査要綱 新旧対照表",
+      "filename": "20261217_gemini-code-1797494781198.html",
+      "date": "2026-12-17",
+      "category": "html",
+      "ext": "HTML",
+      "url": "items/20261217_gemini-code-1797494781198.html",
+      "download_url": "items/20261217_gemini-code-1797494781198.html",
+      "is_image": false,
+      "is_download": false
+    },
     {
       "title": "レシピ動画自動解析・WordPress(SWELL)公開・LINE通知システム 要件定義書",
       "filename": "20261217_gemini-code-1797476060608.html",
