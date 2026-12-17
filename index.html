@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Idea & Tool Portal</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+    }
+    .stats {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    main {
+      padding: 20px 16px 48px;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .sort-select {
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { background: #f1f5f9; }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+    .thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .cat-html   { background: #dbeafe; color: #1d4ed8; }
+    .cat-md     { background: #dcfce7; color: #15803d; }
+    .cat-data   { background: #fef3c7; color: #b45309; }
+    .cat-code   { background: #ede9fe; color: #6d28d9; }
+    .cat-media  { background: #fce7f3; color: #be185d; }
+    .cat-folder { background: #e0f2fe; color: #0369a1; }
+    .cat-other  { background: #f1f5f9; color: #475569; }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .card-file {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      margin-top: auto;
+    }
+    .dl-hint {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-top">
+      <h1>My Idea &amp; Tool Portal</h1>
+      <div class="stats" id="statsText">読み込み中...</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="タイトル・ファイル名で検索..." autocomplete="off">
+        <select id="sortSelect" class="sort-select" aria-label="並び替え">
+          <option value="newest">新しい順</option>
+          <option value="oldest">古い順</option>
+        </select>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-cat="all">すべて</button>
+        <button class="filter-btn" data-cat="html">HTML</button>
+        <button class="filter-btn" data-cat="md">MD</button>
+        <button class="filter-btn" data-cat="data">テキスト・データ</button>
+        <button class="filter-btn" data-cat="code">コード</button>
+        <button class="filter-btn" data-cat="media">資料・画像</button>
+        <button class="filter-btn" data-cat="folder">フォルダ</button>
+        <button class="filter-btn" data-cat="other">その他</button>
+      </div>
+    </section>
+
+    <section id="itemGrid" class="grid"></section>
+  </main>
+
+  <script>
+    let allItems = [];
+    let currentCat = 'all';
+
+    const gridEl = document.getElementById('itemGrid');
+    const statsEl = document.getElementById('statsText');
+    const searchEl = document.getElementById('searchInput');
+    const sortEl = document.getElementById('sortSelect');
+    const filterBarEl = document.getElementById('filterBar');
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const sortMode = sortEl.value;
+
+      let filtered = allItems.filter(item => {
+        if (currentCat !== 'all' && item.category !== currentCat) return false;
+        if (q) {
+          const target = `${item.title} ${item.filename} ${item.ext}`.toLowerCase();
+          if (!target.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const cmp = (a.date + a.filename).localeCompare(b.date + b.filename);
+        return sortMode === 'newest' ? -cmp : cmp;
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '<div class="empty">該当するアイテムがありません。<br><code>inbox/</code> フォルダにファイルを追加するとここに自動表示されます。</div>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(item => {
+        const dlAttr = item.is_download ? 'download' : '';
+        const thumbHtml = item.is_image
+          ? `<img class="thumb" src="${item.url}" alt="${escapeHtml(item.title)}" loading="lazy">`
+          : '';
+        const dlHint = item.is_download
+          ? '<div class="dl-hint">⬇ クリックしてダウンロード</div>'
+          : '';
+
+        return `
+          <a class="card" href="${item.url}" ${dlAttr}>
+            ${thumbHtml}
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge cat-${escapeHtml(item.category)}">${escapeHtml(item.ext)}</span>
+                <span>${escapeHtml(item.date)}</span>
+              </div>
+              <div class="card-title">${escapeHtml(item.title)}</div>
+              ${dlHint}
+              <div class="card-file">${escapeHtml(item.filename)}</div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    filterBarEl.addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      filterBarEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      render();
+    });
+
+    searchEl.addEventListener('input', render);
+    sortEl.addEventListener('change', render);
+
+    async function init() {
+      try {
+        const res = await fetch('items.json?t=' + Date.now());
+        if (!res.ok) throw new Error('not found');
+        const data = await res.json();
+        allItems = data.items || [];
+        statsEl.textContent = `全 ${allItems.length} 件（更新: ${data.updated_at || '-'}）`;
+      } catch {
+        allItems = [];
+        statsEl.textContent = '初期状態（inbox/ にファイルを追加してください）';
+      }
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
