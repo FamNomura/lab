@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>様式第２号 指定介護機関の状況票</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+  body {
+    font-family: "BIZ UDゴシック", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    color: #000;
+    margin: 0;
+    padding: 16px;
+  }
+  .form-no {
+    font-size: 10pt;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 14pt;
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin: 0 0 8px 0;
+    font-weight: bold;
+  }
+  .date-line {
+    text-align: right;
+    font-size: 9.5pt;
+    margin-bottom: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th, td {
+    border: 1px solid #000;
+    padding: 5px 8px;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+  th {
+    background-color: #f4f4f4;
+    font-weight: normal;
+    text-align: left;
+  }
+  .center {
+    text-align: center;
+  }
+  .sub-th {
+    background-color: #fafafa;
+    text-align: center;
+    font-size: 9pt;
+  }
+  .tall-sm { height: 28px; }
+  .tall-md { height: 42px; }
+  .tall-lg { height: 78px; }
+  .tall-xl { height: 92px; }
+  .note {
+    font-size: 8pt;
+    color: #333;
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  .inline-note {
+    font-size: 7.5pt;
+    color: #444;
+  }
+  .col-label { width: 22%; }
+  .col-sub { width: 22%; }
+  .col-val1 { width: 28%; }
+  .col-val2 { width: 28%; }
+  @media print {
+    body { padding: 0; }
+    th {
+      background-color: #efefef !important;
+      -webkit-print-color-adjust: exact;
+    }
+    .sub-th {
+      background-color: #f8f8f8 !important;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-no">様式第２号（第２の４関係）</div>
+<h1>指定介護機関の状況票</h1>
+<div class="date-line">（令和  年  月  日現在）</div>
+
+<table>
+  <colgroup>
+    <col class="col-label">
+    <col class="col-sub">
+    <col class="col-val1">
+    <col class="col-val2">
+  </colgroup>
+  <tbody>
+    <!-- 基本情報 -->
+    <tr class="tall-sm">
+      <th>法人名<span class="inline-note">（運営主体）</span></th>
+      <td colspan="3"></td>
+    </tr>
+    <tr class="tall-sm">
+      <th>介護機関名称</th>
+      <td colspan="3"></td>
+    </tr>
+    <tr class="tall-md">
+      <th>所在地</th>
+      <td colspan="3" style="vertical-align: top;">〒   －</td>
+    </tr>
+    <tr class="tall-sm">
+      <th rowspan="2">連絡先</th>
+      <td class="sub-th">電話番号</td>
+      <td></td>
+      <td><span class="inline-note">FAX：</span></td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="sub-th">メールアドレス</td>
+      <td colspan="2"></td>
+    </tr>
+    <tr class="tall-sm">
+      <th>管理者氏名</th>
+      <td colspan="3"></td>
+    </tr>
+    <tr class="tall-sm">
+      <th>事業所番号</th>
+      <td colspan="3"></td>
+    </tr>
+    <tr class="tall-sm">
+      <th rowspan="2">指定年月日</th>
+      <td class="sub-th">介護保険法</td>
+      <td colspan="2">平成・令和  年  月  日</td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="sub-th">生活保護法</td>
+      <td colspan="2">平成・令和  年  月  日</td>
+    </tr>
+    <tr class="tall-md">
+      <th>サービスの種類</th>
+      <td colspan="3"></td>
+    </tr>
+
+    <!-- 職員配置 -->
+    <tr>
+      <th rowspan="7">職員配置の状況<br><span class="inline-note">（人数を記入）</span></th>
+      <td class="sub-th">職種／勤務形態</td>
+      <td class="sub-th">専 従（人）</td>
+      <td class="sub-th">兼 務（人）</td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="center"><strong>サービス提供責任者</strong></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="center">介護従事者<br><span class="inline-note">（訪問介護員等）</span></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="center">看護職員</td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="center">生活相談員・<br>介護支援専門員</td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="center">機能訓練指導員</td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="center">その他<span class="inline-note">（    ）</span></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+      <td class="center"><span class="inline-note">常勤：  ／ 非常勤：</span></td>
+    </tr>
+
+    <!-- 定員・利用状況・料金 -->
+    <tr class="tall-sm">
+      <th>共同生活住居数<br><span class="inline-note">（該当する場合のみ）</span></th>
+      <td colspan="3">             ユニット ／ 室</td>
+    </tr>
+    <tr class="tall-sm">
+      <th>利用定員／利用者数</th>
+      <td class="center">定員：    名</td>
+      <td colspan="2" class="center">現在の利用者数：    名</td>
+    </tr>
+    <tr class="tall-sm">
+      <th>主な加算の算定状況</th>
+      <td colspan="3"><span class="inline-note">（例：特定事業所加算，処遇改善加算等）</span></td>
+    </tr>
+    <tr class="tall-sm">
+      <th rowspan="2">利用料</th>
+      <td class="sub-th">法定代理受領分</td>
+      <td colspan="2"></td>
+    </tr>
+    <tr class="tall-sm">
+      <td class="sub-th">法定代理受領分以外</td>
+      <td colspan="2"></td>
+    </tr>
+    <tr class="tall-sm">
+      <th>その他の費用</th>
+      <td colspan="3"></td>
+    </tr>
+
+    <!-- 生活保護受給者の状況 -->
+    <tr class="tall-lg">
+      <th>生活保護受給者の<br>利用状況<br><span class="inline-note">（期間・人数等）</span></th>
+      <td colspan="3" style="vertical-align: top;"></td>
+    </tr>
+
+    <!-- 要望等 -->
+    <tr class="tall-lg">
+      <th>旭川市に対する<br>要望等</th>
+      <td colspan="3" style="vertical-align: top;"></td>
+    </tr>
+
+    <!-- 記入担当者 -->
+    <tr class="tall-sm">
+      <th>記入担当者</th>
+      <td colspan="2"><span class="inline-note">職・氏名：</span></td>
+      <td><span class="inline-note">連絡先：</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  ※「職員配置の状況」欄は、該当する職種のみ記入してください（サービス提供責任者については訪問介護等の該当事業所のみ記入）。<br>
+  ※記入内容が多く枠内に収まらない場合は、別紙（任意様式）を添付して差し支えありません。
+</div>
+
+</body>
+</html>
