@@ -1,5 +1,17 @@
 {
-  "updated_at": "2026-12-17 09:25 JST",
-  "count": 0,
-  "items": []
+  "updated_at": "2026-12-17 09:29 JST",
+  "count": 1,
+  "items": [
+    {
+      "title": "Antigravity × Gemini AI部署構築ブループリント",
+      "filename": "20261217_ai.html",
+      "date": "2026-12-17",
+      "category": "html",
+      "ext": "HTML",
+      "url": "items/20261217_ai.html",
+      "download_url": "items/20261217_ai.html",
+      "is_image": false,
+      "is_download": false
+    }
+  ]
 }
