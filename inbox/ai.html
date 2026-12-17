@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity × Gemini AI部署構築ブループリント</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* カスタムアニメーションとスクロールバー */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+        }
+        .step-active {
+            animation: pulseGlow 1.8s infinite;
+            border-color: #4f46e5 !important;
+            background-color: #eef2ff !important;
+        }
+        .step-waiting {
+            animation: pulseGlow 1.8s infinite;
+            border-color: #f59e0b !important;
+            background-color: #fffbeb !important;
+        }
+        .step-done {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+        }
+        /* コードブロック用のすっきりしたスクロールバー */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- トースト通知（alertの代替） -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 text-sm font-medium pointer-events-none">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">クリップボードにコピーしました</span>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                    AI
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">Architecture Blueprint</span>
+                        <span class="text-xs text-slate-400">Antigravity × Gemini</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight mt-0.5">AI部署 自動・半自動構築イメージ</h1>
+                </div>
+            </div>
+
+            <!-- 部署モデル切り替えタブ -->
+            <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto w-full sm:w-auto">
+                <button id="tab-backoffice" onclick="switchDept('backoffice')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm">
+                    📊 事務・データ集計部署
+                </button>
+                <button id="tab-pr" onclick="switchDept('pr')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    📣 広報・Web運用部署
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+        <!-- 部署概要バナー -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="dept-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+                            モデルA：バックオフィス業務の半自動化
+                        </span>
+                        <span class="text-xs text-slate-500">役割分担：メイン1体 ＋ サブエージェント3体 ＋ 人間1名</span>
+                    </div>
+                    <h2 id="dept-title" class="text-xl sm:text-2xl font-bold text-slate-900">
+                        営業日報・売上データの自動集計＆異常値チェック部署
+                    </h2>
+                    <p id="dept-desc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        毎朝指定フォルダに届くCSVやGoogleスプレッドシートをAI社員が自動収集・集計。前月比の異常値や入力漏れを検品した状態で「承認用レポート（Artifact）」を作成し、人間がOKを押すだけで関係者へ配信します。
+                    </p>
+                </div>
+                <div class="flex sm:flex-row md:flex-col gap-2 shrink-0 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        <span class="font-bold text-slate-700">全自動エリア：</span>
+                        <span class="text-slate-600">収集・加工・下書き・検品</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <span class="font-bold text-slate-700">半自動（人間）：</span>
+                        <span class="text-slate-600">最終確認・送信/公開承認</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- セクション1: インタラクティブ・ワークフローシミュレーター -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold text-brand-600 tracking-wider uppercase">Step 1 : Workflow Simulation</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-0.5">1. 部署内の業務フローと「AI社員」の連携動き</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">「シミュレーション実行」を押すと、各エージェントが自律的にバトンを渡し、人間の承認で止まる様子を体験できます。</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="btn-run-sim" onclick="startSimulation()" class="w-full sm:w-auto px-4 py-2.5 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>▶</span>
+                        <span>シミュレーション実行</span>
+                    </button>
+                    <button id="btn-reset-sim" onclick="resetSimulation()" class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium text-sm rounded-xl transition-all hidden cursor-pointer">
+                        リセット
+                    </button>
+                </div>
+            </div>
+
+            <!-- パイプライン表示エリア -->
+            <div class="p-5 sm:p-6 bg-slate-50/70">
+                <div id="pipeline-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JSで動的生成 -->
+                </div>
+
+                <!-- ライブ実行ログ＆人間承認ゲートパネル -->
+                <div class="mt-6 bg-slate-900 rounded-xl p-4 sm:p-5 text-slate-100 shadow-inner">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-xs font-mono font-semibold text-slate-300">Antigravity Agent Manager — リアルタイム稼働ログ</span>
+                        </div>
+                        <span id="sim-status-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">待機中 (IDLE)</span>
+                    </div>
+
+                    <div id="sim-logs" class="font-mono text-xs sm:text-sm space-y-1.5 max-h-48 overflow-y-auto text-slate-300">
+                        <div class="text-slate-500">&gt; 「▶ シミュレーション実行」ボタンを押すと、部署の自動業務が開始されます...</div>
+                    </div>
+
+                    <!-- 人間の承認アクションボックス（承認待ちの時だけ出現） -->
+                    <div id="human-approval-box" class="hidden mt-4 p-4 rounded-xl bg-amber-500/15 border border-amber-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="text-2xl">🙋‍♂️</span>
+                            <div>
+                                <div class="text-sm font-bold text-amber-300">【人間の承認待ち】Artifact（成果物）のレビュー依頼</div>
+                                <p id="approval-desc" class="text-xs text-amber-100/90 mt-0.5">
+                                    AIによる集計・検品が完了しました。内容を確認し、外部配信（完了処理）を実行しますか？
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="approveWorkflow()" class="shrink-0 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-sm rounded-xl shadow-md transition-all cursor-pointer">
+                            ✅ 承認して完了する
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- セクション2: Antigravity フォルダ構成 & 実ファイル設計図 -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100">
+                <span class="text-xs font-bold text-brand-600 tracking-wider uppercase">Step 2 : Workspace Architecture</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-0.5">2. Antigravity フォルダ構成と「業務マニュアル（SKILL.md）」の中身</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    実際にPC上にこのようなフォルダ構成を作り、ファイルにルールや手順を書いておくことで、チャットで毎回指示しなくてもAI社員が動きます。ファイルをクリックして中身を確認できます。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[440px]">
+                <!-- 左側：ファイルツリー -->
+                <div class="lg:col-span-5 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-4 sm:p-5">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-between">
+                        <span>📁 プロジェクトフォルダ構成</span>
+                        <span class="text-[11px] font-normal text-slate-500">クリックで中身を表示</span>
+                    </div>
+                    <div id="file-tree" class="space-y-1 font-mono text-xs sm:text-sm">
+                        <!-- JSで動的生成 -->
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-xs text-indigo-950 space-y-1.5">
+                        <div class="font-bold flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>構築のポイント</span>
+                        </div>
+                        <p class="leading-relaxed text-indigo-900/90">
+                            <code class="bg-white px-1 py-0.5 rounded border border-indigo-200 font-mono">GEMINI.md</code> に部署全体の禁止事項を書き、<code class="bg-white px-1 py-0.5 rounded border border-indigo-200 font-mono">skills/</code> フォルダ内に担当者ごとの手順書を分けるのが精度を高めるコツです。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 右側：コード・マニュアルビューア -->
+                <div class="lg:col-span-7 flex flex-col bg-slate-900 text-slate-100">
+                    <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span id="viewer-icon" class="text-base">📄</span>
+                            <span id="viewer-filename" class="font-mono text-xs sm:text-sm font-bold text-indigo-300 truncate">GEMINI.md</span>
+                            <span id="viewer-role" class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 shrink-0">部署全体の就業規則</span>
+                        </div>
+                        <button onclick="copyFileContent()" class="shrink-0 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700 transition-all flex items-center gap-1.5 cursor-pointer">
+                            <span>📋</span>
+                            <span>コピー</span>
+                        </button>
+                    </div>
+                    <div class="p-4 sm:p-5 overflow-x-auto flex-1">
+                        <pre id="viewer-content" class="font-mono text-xs sm:text-sm leading-relaxed text-slate-200 whitespace-pre-wrap"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- セクション3: 時間軸と失敗しない導入ロードマップ -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 時間軸比較 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <span class="text-xs font-bold text-brand-600 tracking-wider uppercase">Timeline & Evolution</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-0.5 mb-4">AI活用の進化と「半自動」の位置づけ</h3>
+                <div class="space-y-3">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">過去（チャットボット期）</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-200 text-slate-600">手動・単発</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700">人間が毎回プロンプトを打ち、出力をコピペしてExcelやメールに貼り付ける「1往復の補助ツール」。</p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-brand-50/70 border-2 border-brand-500 relative">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-brand-700">現在（Antigravity × AI社員期）★イマココ</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-brand-600 text-white font-bold">分業・半自動</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-800 font-medium">複数のAIエージェントが裏側で収集・作成・検品まで完了させ、人間は「最終承認」だけを行う部署運営スタイル。</p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500">将来（自律組織オペレーション期）</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">完全自律・例外対応</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700">定常業務はAI部署が24時間自律稼働し、異常値やクレームなど「例外事象」が発生した時だけ人間にエスカレーション。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 導入3ステップ -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Rollout Roadmap</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-0.5 mb-4">失敗しない「1部署AI化」の3ステップ</h3>
+                <div class="space-y-3.5">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-7 h-7 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">一番時間がかかる「1つの定型作業」だけSkill化する</h4>
+                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">いきなり部署丸ごとではなく、「日報の集計」や「記事の下書き」など1つの作業だけを <code class="bg-slate-100 px-1 rounded">SKILL.md</code> に書いて任せる。</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-7 h-7 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">「検品担当（Auditor）」のSkillを追加して品質を安定させる</h4>
+                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">作るAIとチェックするAIを分ける（ダブルチェック体制）ことで、人間の手直し時間を劇的に減らす。</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">AutomationsやGAS/Pythonと繋いで「朝イチで完了」にする</h4>
+                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">トリガーを自動化し、人間が出社した時には「承認待ちの成果物（Artifact）」が机の上に並んでいる状態を作る。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
+        Google Antigravity &amp; Gemini Agentic Workflow Architecture Guide
+    </footer>
+
+    <script>
+        // 部署ごとのデータ定義（事務・データ集計部署 / 広報・Web運用部署）
+        const DEPT_DATA = {
+            backoffice: {
+                badge: "モデルA：バックオフィス業務の半自動化",
+                title: "営業日報・売上データの自動集計＆異常値チェック部署",
+                desc: "毎朝指定フォルダに届くCSVやGoogleスプレッドシートをAI社員が自動収集・集計。前月比の異常値や入力漏れを検品した状態で「承認用レポート（Artifact）」を作成し、人間がOKを押すだけで関係者へ配信します。",
+                approvalDesc: "「日次売上サマリー＆異常値検知レポート（output/artifact_report.md）」が生成されました。内容を確認し、社内チャット・メールへ配信しますか？",
+                steps: [
+                    {
+                        id: "step-0",
+                        tag: "トリガー (自動)",
+                        type: "auto",
+                        icon: "⏰",
+                        title: "定時起動 / CSV投下検知",
+                        role: "Automations / trigger.py",
+                        desc: "毎朝8:30に自動起動。共有フォルダ内の最新売上CSVとGoogleフォーム回答を取得。",
+                        log: "[08:30:01] Automations起動: input/sales_20261217.csv を検知しました。"
+                    },
+                    {
+                        id: "step-1",
+                        tag: "① 受付・仕分け (自動)",
+                        type: "auto",
+                        icon: "🧭",
+                        title: "データ形式の検証とタスク分割",
+                        role: "Manager Agent (01_intake)",
+                        desc: "文字コード・必須列を検証し、集計担当と過去データ比較担当へ作業を割り振り。",
+                        log: "[08:30:05] Manager Agent: データ欠損なしを確認。サブエージェント2体に並列タスクを割り当て。"
+                    },
+                    {
+                        id: "step-2",
+                        tag: "② 収集・比較 (自動)",
+                        type: "auto",
+                        icon: "🔍",
+                        title: "過去実績・予算データの照合",
+                        role: "Subagent 1 (Data Fetcher)",
+                        desc: "先月・前年同月のスプレッドシート実績を参照し、乖離率（±20%以上）を自動計算。",
+                        log: "[08:30:12] Subagent 1: 過去実績との照合完了。大阪支店の粗利率に-22%の変動を検出。"
+                    },
+                    {
+                        id: "step-3",
+                        tag: "③ 資料作成 (自動)",
+                        type: "auto",
+                        icon: "📊",
+                        title: "経営報告サマリーの作成",
+                        role: "Subagent 2 (02_creator)",
+                        desc: "集計表と「なぜ数値が動いたか」の要因コメントをMarkdown形式でドラフト作成。",
+                        log: "[08:30:19] Subagent 2: サマリーレポート作成完了 (output/artifact_report.md)。"
+                    },
+                    {
+                        id: "step-4",
+                        tag: "④ セルフ検品 (自動)",
+                        type: "auto",
+                        icon: "🛡️",
+                        title: "計算検算＆個人情報マスキング",
+                        role: "Subagent 3 (03_auditor)",
+                        desc: "合計値の検算と、顧客の個人名・電話番号が含まれていないかルールに基づき監査。",
+                        log: "[08:30:24] Subagent 3 (Auditor): 検算OK。個人情報マスキング確認済み。承認ゲートへ提出。"
+                    },
+                    {
+                        id: "step-5",
+                        tag: "⑤ 人間の承認 (半自動)",
+                        type: "human",
+                        icon: "🙋‍♂️",
+                        title: "マネージャーの最終確認・配信承認",
+                        role: "Human-in-the-Loop",
+                        desc: "人間がArtifact（レポート）を目視確認し、「承認」を押すと関係者へ自動送信して完了。",
+                        log: "[08:30:25] ⏸️ 人間の承認待ち: Artifactの確認が完了したら承認ボタンを押してください。"
+                    }
+                ],
+                files: [
+                    {
+                        name: "GEMINI.md",
+                        path: "GEMINI.md",
+                        icon: "📘",
+                        role: "部署全体の就業規則・共通ルール",
+                        content: `# 営業事務・データ集計部署 共通ルール (GEMINI.md)
+
+## 1. 部署のミッション
+当部署の役割は、日々の売上・日報データを正確に集計し、経営陣および現場マネージャーが即座に意思決定できる「異常値ハイライト付きレポート」を毎朝9:00までに準備することである。
+
+## 2. 絶対遵守事項（セキュリティ・コンプライアンス）
+- **個人情報の保護**: 出力するレポート（Artifact）には、個人の氏名・電話番号・メールアドレスを絶対に記載しないこと（例：「株式会社〇〇 担当者様」のようにマスキングする）。
+- **数値の捏造禁止**: データが欠損している場合は推測で埋めず、必ず \`[データ未入力]\` と明記して人間に報告すること。
+- **外部送信の制限**: メール送信やチャット投稿などの外部アクションは、必ず人間の承認（Approval）を得た後にのみ実行すること。
+
+## 3. 出力トーン＆フォーマット
+- 文体は「です・ます調」で簡潔に記述する。
+- 数値は3桁カンマ区切り（例：1,250,000円）で統一する。`
+                    },
+                    {
+                        name: "daily_dept_flow.md",
+                        path: ".agents/workflows/daily_dept_flow.md",
+                        icon: "🔄",
+                        role: "部署の標準業務フロー定義",
+                        content: `---
+description: 毎朝の日次売上集計および異常値レポート作成の標準ワークフロー
+---
+
+# 日次集計ワークフロー実行手順
+
+1. **入力データの受付・検証**
+   - \`01_intake\` スキルを使用し、\`input/\` フォルダ内の最新CSVを読み込む。
+   - 必須カラム（日付, 拠点, 売上金額, 粗利, 担当者ID）が揃っているか確認する。
+
+2. **並列データ分析とドラフト作成**
+   - 過去の基準データ（\`data/monthly_target.csv\`）と照合する。
+   - \`02_creator\` スキルを使用し、拠点別集計表と前月比±20%以上の異常値コメントを作成する。
+
+3. **ダブルチェック（セルフ検品）**
+   - \`03_auditor\` スキルを起動し、作成したドラフトの合計値検算と個人情報チェックを行う。
+   - 修正が必要な場合はステップ2へ差し戻す。
+
+4. **成果物（Artifact）の出力と承認依頼**
+   - 最終版を \`output/artifact_report.md\` に保存し、人間マネージャーにレビューを依頼する。`
+                    },
+                    {
+                        name: "01_intake/SKILL.md",
+                        path: ".agents/skills/01_intake/SKILL.md",
+                        icon: "📥",
+                        role: "受付・仕分け担当マニュアル",
+                        content: `---
+name: intake-validator
+description: 入力されたCSVやフォームデータの形式チェックとクレンジングを行うスキル
+---
+
+# 受付・データ検証マニュアル (01_intake)
+
+## 役割
+部署に届いた生データ（Raw Data）を最初に受け取り、後続のエージェントが処理しやすい綺麗な状態に整えます。
+
+## 手順
+1. \`input/\` ディレクトリ内の対象ファイルを確認する。
+2. 文字コードが Shift-JIS の場合は UTF-8 に変換して読み込む。
+3. 以下の異常があれば処理を中断し、ログにエラーを記録する：
+   - ファイルサイズが 0KB の場合
+   - 売上金額に数値以外の文字列が含まれている場合
+4. 問題がなければ \`temp/cleaned_data.json\` に正規化データを出力し、次の担当へ引き継ぐ。`
+                    },
+                    {
+                        name: "02_creator/SKILL.md",
+                        path: ".agents/skills/02_creator/SKILL.md",
+                        icon: "✍️",
+                        role: "集計・レポート作成担当マニュアル",
+                        content: `---
+name: report-creator
+description: 正規化データから拠点別集計と異常値分析レポートを作成するスキル
+---
+
+# 集計・資料作成マニュアル (02_creator)
+
+## 役割
+\`temp/cleaned_data.json\` をもとに、人間が一目で状況を把握できる日次レポートを作成します。
+
+## レポート構成テンプレート
+1. **エグゼクティブサマリー**（3行以内で本日の結論を記載）
+2. **拠点別 売上・粗利一覧表**（Markdownテーブル形式）
+3. **要確認アラート（異常値検知）**
+   - 目標達成率が 80% 未満、または前週比 -20% 以上の項目を抽出し、備考欄のテキストから要因を要約する。`
+                    },
+                    {
+                        name: "03_auditor/SKILL.md",
+                        path: ".agents/skills/03_auditor/SKILL.md",
+                        icon: "🛡️",
+                        role: "検品・監査担当マニュアル",
+                        content: `---
+name: quality-auditor
+description: 作成されたレポートの数値整合性とルール違反を検査する検品スキル
+---
+
+# セルフ検品・監査マニュアル (03_auditor)
+
+## 役割
+作成担当（02_creator）が作った資料を第三者の視点で厳しくチェックし、人間の手戻りをゼロにします。
+
+## チェックリスト
+- [ ] 各拠点の売上合計と、全体の総計金額が1円単位で一致しているか？
+- [ ] \`GEMINI.md\` で禁止されている個人情報（氏名・連絡先）が混入していないか？
+- [ ] 異常値（-20%以上の変動）が見落とされずにアラート欄に記載されているか？
+
+※1つでもNGがある場合は、具体的な修正箇所を指摘して作成担当へ差し戻すこと。`
+                    },
+                    {
+                        name: "trigger.py",
+                        path: "scripts/trigger.py",
+                        icon: "🐍",
+                        role: "定時実行・ログ管理スクリプト",
+                        content: `import os
+import datetime
+import subprocess
+
+# 仮想環境 (.venv) から定期実行されるエントリポイント例
+LOG_DIR = "log/debug_log"
+os.makedirs(LOG_DIR, exist_ok=True)
+
+def run_daily_department():
+    now = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_file = os.path.join(LOG_DIR, f"dept_run_{now}.log")
+    
+    # 入力CSVの存在チェック
+    if not os.path.exists("input/sales_latest.csv"):
+        with open(log_file, "w", encoding="utf-8") as f:
+            f.write(f"[{now}] SKIP: 入力CSVが見つかりません。\\n")
+        return
+
+    # Antigravity CLI / エージェントワークフローの呼び出しイメージ
+    with open(log_file, "w", encoding="utf-8") as f:
+        f.write(f"[{now}] START: 日次集計部署ワークフローを開始します。\\n")
+    
+    print(f"Workflow triggered. Log saved at {log_file}")
+
+if __name__ == "__main__":
+    run_daily_department()`
+                    },
+                    {
+                        name: "artifact_report.md",
+                        path: "output/artifact_report.md",
+                        icon: "✨",
+                        role: "AIが生成する承認用成果物サンプル",
+                        content: `# 【承認依頼】2026年12月17日 日次売上サマリー
+
+> **検品ステータス**: ✅ 03_auditor による検算・個人情報チェック完了
+
+## 1. 本日のサマリー
+- 全社合計売上は **1,480,000円**（予算比 104.2%）と好調に推移しています。
+- 東京・名古屋拠点が目標を超過した一方、**大阪支店の粗利率が前週比 -22.0%** となっており確認が必要です。
+
+## 2. 拠点別実績一覧
+| 拠点名 | 売上金額 | 粗利金額 | 粗利率 | 予算達成率 | ステータス |
+| :--- | ---: | ---: | ---: | ---: | :---: |
+| 東京本社 | 820,000円 | 369,000円 | 45.0% | 112.0% | 🟢 順調 |
+| 大阪支店 | 340,000円 | 95,200円 | 28.0% | 85.0% | 🟡 要確認 |
+| 名古屋支店 | 320,000円 | 140,800円 | 44.0% | 106.7% | 🟢 順調 |
+
+## 3. 異常値アラート詳細
+- **大阪支店（粗利率 28.0%）**: 日報備考欄より「大口案件の初期値引き対応（15%OFF）」が影響していると推測されます。`
+                    }
+                ]
+            },
+            pr: {
+                badge: "モデルB：広報・Webコンテンツ運用の半自動化",
+                title: "業界ニュース収集・ブログ記事＆SNS告知文の作成部署",
+                desc: "指定した業界メディアや社内メモをもとに、AI社員が毎朝トレンドを調査。SEO構成案から記事ドラフト、X/LinkedIn用告知文まで一括作成し、法務・炎上リスク検品を経て人間が公開ボタンを押すだけの状態にします。",
+                approvalDesc: "「最新AIトレンド解説記事＆SNS投稿セット（output/artifact_report.md）」が完成しました。内容を確認し、CMS下書き登録＆SNS予約投稿を行いますか？",
+                steps: [
+                    {
+                        id: "step-0",
+                        tag: "トリガー (自動)",
+                        type: "auto",
+                        icon: "📡",
+                        title: "ネタメモ投入 / 定期トレンド巡回",
+                        role: "Automations / RSS Webhook",
+                        desc: "Googleドキュメントの「企画メモ」更新、または毎朝9:00の業界ニュース巡回を検知。",
+                        log: "[09:00:02] トリガー検知: 企画メモ「2026年後半の業務自動化トレンド」を受信。"
+                    },
+                    {
+                        id: "step-1",
+                        tag: "① 企画・構成 (自動)",
+                        type: "auto",
+                        icon: "🧭",
+                        title: "ターゲット設定と見出し構成案作成",
+                        role: "Manager Agent (01_intake)",
+                        desc: "読者ペルソナと検索キーワードを整理し、記事の見出し構成（H2/H3）を設計。",
+                        log: "[09:00:08] Manager Agent: 読者層を「中小企業DX担当者」に設定。構成案を作成。"
+                    },
+                    {
+                        id: "step-2",
+                        tag: "② 事実調査 (自動)",
+                        type: "auto",
+                        icon: "🌐",
+                        title: "一次情報・統計データの裏付け調査",
+                        role: "Subagent 1 (Fact Researcher)",
+                        desc: "ブラウザ操作や検索ツールを使い、公的機関の統計データや最新事例のURLを収集。",
+                        log: "[09:00:18] Subagent 1: 関連する公的調査データ2件と公式ドキュメントURLを取得。"
+                    },
+                    {
+                        id: "step-3",
+                        tag: "③ 執筆・展開 (自動)",
+                        type: "auto",
+                        icon: "✍️",
+                        title: "記事本文＆SNS告知文の同時生成",
+                        role: "Subagent 2 (02_creator)",
+                        desc: "約2,500字のWeb記事ドラフトと、SNS拡散用の短文ポスト3パターンを一括執筆。",
+                        log: "[09:00:29] Subagent 2: Web記事ドラフト(2,480字)とSNS投稿文3案を生成完了。"
+                    },
+                    {
+                        id: "step-4",
+                        tag: "④ 広報検品 (自動)",
+                        type: "auto",
+                        icon: "🛡️",
+                        title: "著作権・誇大表現・ブランド規定チェック",
+                        role: "Subagent 3 (03_auditor)",
+                        desc: "「絶対・100%」などの薬機法/景表法リスク表現や、他社批判がないかを自動検品。",
+                        log: "[09:00:35] Subagent 3 (Auditor): NGワード0件、出典URLリンク切れなし。承認待ちへ移行。"
+                    },
+                    {
+                        id: "step-5",
+                        tag: "⑤ 人間の承認 (半自動)",
+                        type: "human",
+                        icon: "🙋‍♂️",
+                        title: "広報担当者の最終レビュー・公開承認",
+                        role: "Human-in-the-Loop",
+                        desc: "人間がニュアンスやトーンを確認して「承認」を押すと、CMSへの下書き入稿が完了。",
+                        log: "[09:00:36] ⏸️ 人間の承認待ち: 記事ドラフトを確認し、承認ボタンを押してください。"
+                    }
+                ],
+                files: [
+                    {
+                        name: "GEMINI.md",
+                        path: "GEMINI.md",
+                        icon: "📘",
+                        role: "広報部署のブランドガイドライン",
+                        content: `# 広報・Webコンテンツ運用部署 共通ルール (GEMINI.md)
+
+## 1. 部署のミッション
+専門的なテクノロジーや業務改善の知見を、非エンジニアのビジネスパーソンにも分かりやすく伝え、自社への信頼と問い合わせにつなげること。
+
+## 2. ブランドトーン＆マナー
+- **語り口**: 丁寧で親しみやすい「です・ます調」。専門用語を使う場合は必ずカッコ書きで噛み砕いた説明を添える。
+- **禁止表現（リスク管理）**:
+  - 「業界No.1」「絶対に失敗しない」「100%自動化できる」などの断定・誇大表現は禁止。
+  - 競合他社を貶めるような比較表現は禁止。
+
+## 3. 出典・ファクトチェック基準
+- 数値データや法改正に言及する場合は、必ず一次情報（官公庁・公式発表）のURLを併記すること。`
+                    },
+                    {
+                        name: "daily_dept_flow.md",
+                        path: ".agents/workflows/daily_dept_flow.md",
+                        icon: "🔄",
+                        role: "コンテンツ制作標準フロー",
+                        content: `---
+description: 企画メモからWeb記事およびSNS告知文を作成・検品する標準ワークフロー
+---
+
+# コンテンツ制作ワークフロー実行手順
+
+1. **企画要件の整理と構成案作成**
+   - \`01_intake\` スキルを使用し、\`input/topic_memo.md\` からテーマとターゲット読者を抽出する。
+
+2. **ファクト調査と執筆**
+   - 一次情報のURLをリサーチする。
+   - \`02_creator\` スキルを使用し、Web記事本文（Markdown）とSNS告知文3パターンを作成する。
+
+3. **広報・法務リスク検品**
+   - \`03_auditor\` スキルを起動し、誇大表現・NGワード・リンク切れをチェックする。
+
+4. **承認用Artifactの提出**
+   - \`output/artifact_report.md\` に一式をまとめ、広報担当者の承認を待つ。`
+                    },
+                    {
+                        name: "01_intake/SKILL.md",
+                        path: ".agents/skills/01_intake/SKILL.md",
+                        icon: "📥",
+                        role: "企画・構成設計担当マニュアル",
+                        content: `---
+name: content-planner
+description: 断片的なメモからSEOと読者ニーズを満たす記事構成案を作成するスキル
+---
+
+# 企画・構成設計マニュアル (01_intake)
+
+## 手順
+1. \`input/topic_memo.md\` の内容を読み込む。
+2. 読者が抱えている「悩み（Before）」と記事を読んだ後の「理想状態（After）」を定義する。
+3. 結論ファーストの論理構成（導入 → 課題 → 解決策 → 具体例 → まとめ）で見出し案（H2/H3）を出力する。`
+                    },
+                    {
+                        name: "02_creator/SKILL.md",
+                        path: ".agents/skills/02_creator/SKILL.md",
+                        icon: "✍️",
+                        role: "ライター・SNS担当マニュアル",
+                        content: `---
+name: multi-channel-writer
+description: 構成案をもとにWeb記事とSNS投稿文を同時に執筆するスキル
+---
+
+# 記事・SNS執筆マニュアル (02_creator)
+
+## 出力要件
+1. **Web記事本編**: 2,000〜3,000字程度。箇条書きや太字を適切に使い、スマホでも読みやすい改行を入れる。
+2. **X (旧Twitter) 用告知文**: 140字以内で、フック（興味づけ）＋要約＋URLプレースホルダーを含める（2パターン）。
+3. **ビジネスSNS用告知文**: 少し落ち着いたトーンで、経営層・マネージャー層に向けた課題提起型で作成する（1パターン）。`
+                    },
+                    {
+                        name: "03_auditor/SKILL.md",
+                        path: ".agents/skills/03_auditor/SKILL.md",
+                        icon: "🛡️",
+                        role: "校閲・炎上リスク検品マニュアル",
+                        content: `---
+name: pr-compliance-auditor
+description: 公開前の記事に対して誤字脱字・誇大表現・炎上リスクを検査するスキル
+---
+
+# 広報検品・校閲マニュアル (03_auditor)
+
+## チェック項目
+- [ ] 「絶対」「100%」「日本一」などの根拠なき誇大表現が含まれていないか？
+- [ ] 特定の個人・企業・属性に対する偏見や攻撃的な表現がないか？
+- [ ] 専門用語が初心者にも理解できる言葉で補足されているか？
+- [ ] 引用元のURLが正しく記載されているか？`
+                    },
+                    {
+                        name: "trigger.py",
+                        path: "scripts/trigger.py",
+                        icon: "🐍",
+                        role: "企画メモ監視・実行スクリプト",
+                        content: `import os
+import datetime
+
+LOG_DIR = "log/debug_log"
+os.makedirs(LOG_DIR, exist_ok=True)
+
+def check_new_memo():
+    now = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    memo_path = "input/topic_memo.md"
+    
+    if os.path.exists(memo_path):
+        log_file = os.path.join(LOG_DIR, f"pr_flow_{now}.log")
+        with open(log_file, "w", encoding="utf-8") as f:
+            f.write(f"[{now}] TRIGGER: 新規企画メモを検知。広報ワークフローを起動します。\\n")
+        print("PR Agent Workflow started.")
+
+if __name__ == "__main__":
+    check_new_memo()`
+                    },
+                    {
+                        name: "artifact_report.md",
+                        path: "output/artifact_report.md",
+                        icon: "✨",
+                        role: "AIが生成する承認用成果物サンプル",
+                        content: `# 【承認依頼】Web記事ドラフト＆SNS告知セット
+
+> **検品ステータス**: ✅ 03_auditor による誇大表現・校閲チェック通過済み
+
+## 1. Web記事タイトル案
+**「1人事務でも無理なく回る！AIエージェントを『新入社員』として部署に迎える3つの手順」**
+
+## 2. 記事リード文（抜粋）
+「毎日のデータ集計や定型メールの対応だけで午前中が終わってしまう……」そんな悩みを抱える現場が増えています。これまでのチャットAIは毎回指示を出す必要がありましたが、現在は「業務マニュアル（SKILL.md）」を渡すことで、AIが自律的に下準備から検品まで行う運用が可能になっています。
+
+---
+
+## 3. SNS告知文（X用・128文字）
+毎日の定型業務、まだ毎回チャットAIに指示を出していませんか？
+業務マニュアル（SKILL.md）を覚えさせたAIエージェントを「部署の一員」として配置し、人間は最終承認だけを行う新しい働き方の設計図を公開しました👇
+[記事URL]`
+                    }
+                ]
+            }
+        };
+
+        // 状態管理
+        let currentDept = 'backoffice';
+        let currentFileIndex = 0;
+        let simTimer = null;
+        let simRunning = false;
+        let simStepIndex = 0;
+
+        // 初期化
+        window.onload = function() {
+            renderAll();
+        };
+
+        // 部署切り替え
+        function switchDept(deptKey) {
+            if (currentDept === deptKey) return;
+            currentDept = deptKey;
+            currentFileIndex = 0;
+
+            // タブの見た目更新
+            const tabBack = document.getElementById('tab-backoffice');
+            const tabPr = document.getElementById('tab-pr');
+            if (deptKey === 'backoffice') {
+                tabBack.className = "flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm cursor-pointer";
+                tabPr.className = "flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+            } else {
+                tabPr.className = "flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm cursor-pointer";
+                tabBack.className = "flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+            }
+
+            resetSimulation();
+            renderAll();
+        }
+
+        // 画面全体の再描画
+        function renderAll() {
+            const data = DEPT_DATA[currentDept];
+            document.getElementById('dept-badge').textContent = data.badge;
+            document.getElementById('dept-title').textContent = data.title;
+            document.getElementById('dept-desc').textContent = data.desc;
+            document.getElementById('approval-desc').textContent = data.approvalDesc;
+
+            renderPipeline();
+            renderFileTree();
+            selectFile(0);
+        }
+
+        // パイプラインカードの描画
+        function renderPipeline() {
+            const data = DEPT_DATA[currentDept];
+            const grid = document.getElementById('pipeline-grid');
+            grid.innerHTML = '';
+
+            data.steps.forEach((step, idx) => {
+                const isHuman = step.type === 'human';
+                const badgeClass = isHuman
+                    ? 'bg-amber-100 text-amber-800 border-amber-200'
+                    : 'bg-indigo-50 text-indigo-700 border-indigo-100';
+
+                const card = document.createElement('div');
+                card.id = `card-${idx}`;
+                card.className = "bg-white rounded-xl border-2 border-slate-200 p-4 transition-all duration-300 flex flex-col justify-between shadow-xs";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${badgeClass}">
+                                ${step.tag}
+                            </span>
+                            <span id="status-icon-${idx}" class="text-xs font-mono text-slate-400">待機</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 mt-1">
+                            <span class="text-xl">${step.icon}</span>
+                            <h4 class="text-sm font-bold text-slate-900 leading-snug">${step.title}</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${step.desc}</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>担当: ${step.role}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // シミュレーション開始
+        function startSimulation() {
+            if (simRunning) return;
+            resetSimulation();
+            simRunning = true;
+
+            const btnRun = document.getElementById('btn-run-sim');
+            const btnReset = document.getElementById('btn-reset-sim');
+            const statusBadge = document.getElementById('sim-status-badge');
+            const logsEl = document.getElementById('sim-logs');
+
+            btnRun.disabled = true;
+            btnRun.classList.add('opacity-50', 'cursor-not-allowed');
+            btnReset.classList.remove('hidden');
+            statusBadge.textContent = "稼働中 (RUNNING)";
+            statusBadge.className = "text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30";
+
+            logsEl.innerHTML = '';
+            const steps = DEPT_DATA[currentDept].steps;
+            simStepIndex = 0;
+
+            function runNextStep() {
+                if (simStepIndex >= steps.length) return;
+
+                const step = steps[simStepIndex];
+                const card = document.getElementById(`card-${simStepIndex}`);
+                const statusIcon = document.getElementById(`status-icon-${simStepIndex}`);
+
+                // 前のステップを完了状態に
+                if (simStepIndex > 0) {
+                    const prevCard = document.getElementById(`card-${simStepIndex - 1}`);
+                    const prevIcon = document.getElementById(`status-icon-${simStepIndex - 1}`);
+                    prevCard.classList.remove('step-active');
+                    prevCard.classList.add('step-done');
+                    prevIcon.textContent = "✅ 完了";
+                    prevIcon.className = "text-xs font-mono font-bold text-emerald-600";
+                }
+
+                // ログ追加
+                const logLine = document.createElement('div');
+                logLine.className = step.type === 'human' ? "text-amber-300 font-bold" : "text-slate-200";
+                logLine.textContent = step.log;
+                logsEl.appendChild(logLine);
+                logsEl.scrollTop = logsEl.scrollHeight;
+
+                if (step.type === 'human') {
+                    // 人間の承認ゲートで一時停止
+                    card.classList.add('step-waiting');
+                    statusIcon.textContent = "⏸️ 承認待ち";
+                    statusIcon.className = "text-xs font-mono font-bold text-amber-600";
+
+                    statusBadge.textContent = "承認待ち (WAITING HUMAN)";
+                    statusBadge.className = "text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30";
+
+                    document.getElementById('human-approval-box').classList.remove('hidden');
+                    simRunning = false;
+                } else {
+                    // AIエージェント自動処理中
+                    card.classList.add('step-active');
+                    statusIcon.textContent = "⚡ 処理中...";
+                    statusIcon.className = "text-xs font-mono font-bold text-brand-600";
+
+                    simStepIndex++;
+                    simTimer = setTimeout(runNextStep, 1100);
+                }
+            }
+
+            runNextStep();
+        }
+
+        // 人間の承認ボタン押下時
+        function approveWorkflow() {
+            const steps = DEPT_DATA[currentDept].steps;
+            const lastIdx = steps.length - 1;
+            const card = document.getElementById(`card-${lastIdx}`);
+            const statusIcon = document.getElementById(`status-icon-${lastIdx}`);
+            const logsEl = document.getElementById('sim-logs');
+            const statusBadge = document.getElementById('sim-status-badge');
+
+            card.classList.remove('step-waiting');
+            card.classList.add('step-done');
+            statusIcon.textContent = "✅ 承認完了";
+            statusIcon.className = "text-xs font-mono font-bold text-emerald-600";
+
+            document.getElementById('human-approval-box').classList.add('hidden');
+
+            const doneLine = document.createElement('div');
+            doneLine.className = "text-emerald-400 font-bold";
+            doneLine.textContent = "[承認完了] ✅ 人間マネージャーの承認を確認。外部配信・完了処理を実行し、全工程が正常終了しました！";
+            logsEl.appendChild(doneLine);
+            logsEl.scrollTop = logsEl.scrollHeight;
+
+            statusBadge.textContent = "完了 (COMPLETED)";
+            statusBadge.className = "text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+
+            const btnRun = document.getElementById('btn-run-sim');
+            btnRun.disabled = false;
+            btnRun.classList.remove('opacity-50', 'cursor-not-allowed');
+            showToast("✅ 承認が完了し、部署の業務フローが正常終了しました！");
+        }
+
+        // シミュレーションリセット
+        function resetSimulation() {
+            if (simTimer) clearTimeout(simTimer);
+            simRunning = false;
+            simStepIndex = 0;
+
+            const btnRun = document.getElementById('btn-run-sim');
+            const btnReset = document.getElementById('btn-reset-sim');
+            const statusBadge = document.getElementById('sim-status-badge');
+            const logsEl = document.getElementById('sim-logs');
+
+            btnRun.disabled = false;
+            btnRun.classList.remove('opacity-50', 'cursor-not-allowed');
+            btnReset.classList.add('hidden');
+            document.getElementById('human-approval-box').classList.add('hidden');
+
+            statusBadge.textContent = "待機中 (IDLE)";
+            statusBadge.className = "text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+            logsEl.innerHTML = '<div class="text-slate-500">&gt; 「▶ シミュレーション実行」ボタンを押すと、部署の自動業務が開始されます...</div>';
+
+            renderPipeline();
+        }
+
+        // ファイルツリーの描画
+        function renderFileTree() {
+            const files = DEPT_DATA[currentDept].files;
+            const treeEl = document.getElementById('file-tree');
+            treeEl.innerHTML = '';
+
+            // ルートフォルダ表示
+            const rootHeader = document.createElement('div');
+            rootHeader.className = "text-slate-700 font-bold pb-1 flex items-center gap-1.5";
+            rootHeader.innerHTML = `<span>📂</span><span>ai-department-workspace/</span>`;
+            treeEl.appendChild(rootHeader);
+
+            files.forEach((file, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `file-btn-${idx}`;
+                btn.onclick = () => selectFile(idx);
+                btn.className = "w-full text-left px-3 py-2 rounded-lg flex items-center justify-between gap-2 transition-all cursor-pointer text-slate-700 hover:bg-slate-200/70";
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-slate-400">├─</span>
+                        <span>${file.icon}</span>
+                        <span class="truncate font-medium">${file.path}</span>
+                    </div>
+                `;
+                treeEl.appendChild(btn);
+            });
+        }
+
+        // ファイル選択時の表示切り替え
+        function selectFile(idx) {
+            currentFileIndex = idx;
+            const files = DEPT_DATA[currentDept].files;
+            const file = files[idx];
+
+            files.forEach((_, i) => {
+                const btn = document.getElementById(`file-btn-${i}`);
+                if (!btn) return;
+                if (i === idx) {
+                    btn.className = "w-full text-left px-3 py-2 rounded-lg flex items-center justify-between gap-2 transition-all cursor-pointer bg-brand-600 text-white shadow-xs";
+                } else {
+                    btn.className = "w-full text-left px-3 py-2 rounded-lg flex items-center justify-between gap-2 transition-all cursor-pointer text-slate-700 hover:bg-slate-200/70";
+                }
+            });
+
+            document.getElementById('viewer-icon').textContent = file.icon;
+            document.getElementById('viewer-filename').textContent = file.path;
+            document.getElementById('viewer-role').textContent = file.role;
+            document.getElementById('viewer-content').textContent = file.content;
+        }
+
+        // クリップボードコピー（iFrame制限対策でexecCommandを使用）
+        function copyFileContent() {
+            const text = document.getElementById('viewer-content').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("📋 ファイルの内容をコピーしました！");
+            } catch (err) {
+                showToast("⚠️ コピーに失敗しました");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // トースト通知表示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
