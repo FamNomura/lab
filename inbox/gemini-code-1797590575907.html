@@ -1,0 +1,1065 @@
+<div class="mc-guide-wrap">
+  <style>
+    .mc-guide-wrap {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      color: #222222;
+      line-height: 1.7;
+      font-size: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    .mc-guide-wrap *,
+    .mc-guide-wrap *::before,
+    .mc-guide-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    /* SWELL見出し装飾の打ち消しと独自スタイル */
+    .mc-guide-wrap h2,
+    .mc-guide-wrap h3 {
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #1e293b !important;
+      line-height: 1.4 !important;
+    }
+    .mc-guide-wrap h2::before,
+    .mc-guide-wrap h2::after,
+    .mc-guide-wrap h3::before,
+    .mc-guide-wrap h3::after {
+      content: none !important;
+      display: none !important;
+    }
+    .mc-guide-wrap h2 {
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      border-left: 5px solid #2e7d32 !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+      padding: 6px 0 6px 12px !important;
+      margin: 36px 0 16px !important;
+    }
+    .mc-guide-wrap h3 {
+      font-size: 17px !important;
+      font-weight: 700 !important;
+      background-color: #f1f5f9 !important;
+      border-left: 4px solid #475569 !important;
+      padding: 8px 12px !important;
+      margin: 24px 0 12px !important;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* パーツ1: クイック概要カード */
+    .mc-guide-wrap .mc-spec-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0 24px;
+    }
+    .mc-guide-wrap .mc-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .mc-guide-wrap .mc-spec-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+    .mc-guide-wrap .mc-spec-label {
+      display: block;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .mc-guide-wrap .mc-spec-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .mc-guide-wrap .mc-spec-note {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    /* 軽量3D完成図ビューア */
+    .mc-guide-wrap .mc-3d-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px 0 28px;
+    }
+    .mc-guide-wrap .mc-3d-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: radial-gradient(circle at 50% 35%, #f1f5f9 0%, #e2e8f0 100%);
+      border-bottom: 1px solid #cbd5e1;
+      user-select: none;
+    }
+    .mc-guide-wrap canvas.mc-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .mc-guide-wrap canvas.mc-3d-canvas:active {
+      cursor: grabbing;
+    }
+    .mc-guide-wrap .mc-3d-hint {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .mc-guide-wrap .mc-3d-zoom {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      gap: 4px;
+    }
+    .mc-guide-wrap .mc-3d-icon-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .mc-guide-wrap .mc-3d-controls {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mc-guide-wrap .mc-3d-layer-bar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .mc-guide-wrap .mc-3d-layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .mc-guide-wrap .mc-3d-layer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .mc-guide-wrap .mc-3d-layer-title span {
+      color: #2e7d32;
+    }
+    .mc-guide-wrap .mc-3d-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .mc-guide-wrap .mc-3d-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .mc-guide-wrap .mc-3d-btn.active {
+      background: #2e7d32;
+      border-color: #2e7d32;
+      color: #ffffff;
+    }
+    .mc-guide-wrap .mc-3d-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .mc-guide-wrap .mc-3d-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mc-guide-wrap .mc-3d-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #2e7d32;
+      cursor: pointer;
+    }
+    .mc-guide-wrap .mc-3d-edge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .mc-guide-wrap .mc-3d-view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mc-guide-wrap .mc-3d-info {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-left: 4px solid #2e7d32;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .mc-guide-wrap .mc-3d-info-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #14532d;
+    }
+    .mc-guide-wrap .mc-3d-info-body {
+      margin: 0;
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    /* テーブル共通（材料・トラブル対処） */
+    .mc-guide-wrap .mc-table-scroll {
+      overflow-x: auto;
+      margin: 12px 0 20px;
+    }
+    .mc-guide-wrap table.mc-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 14px;
+      margin: 0 !important;
+    }
+    .mc-guide-wrap table.mc-table th,
+    .mc-guide-wrap table.mc-table td {
+      border: 1px solid #cbd5e1 !important;
+      padding: 8px 10px !important;
+      text-align: left;
+      vertical-align: top;
+      background: transparent;
+    }
+    .mc-guide-wrap table.mc-table th {
+      background: #e2e8f0 !important;
+      font-weight: 700;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    /* パーツ3: 注意点ボックス */
+    .mc-guide-wrap .mc-warn-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 16px 0 24px;
+    }
+    .mc-guide-wrap .mc-warn-title {
+      font-weight: 700;
+      color: #92400e;
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-warn-box ul {
+      margin: 0 !important;
+      padding-left: 20px !important;
+    }
+    .mc-guide-wrap .mc-warn-box li {
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: #451a03;
+    }
+
+    /* パーツ4: 仕組みボックス */
+    .mc-guide-wrap .mc-mech-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 12px 0 20px;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-mech-box p {
+      margin: 0;
+    }
+
+    /* パーツ5: 2D図解ブロック＋1対1解説ブロック */
+    .mc-guide-wrap .mc-diagram-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 14px 0 10px;
+    }
+    .mc-guide-wrap .mc-diagram-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      margin: 0 0 10px;
+    }
+    .mc-guide-wrap .mc-diagram-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .mc-guide-wrap .mc-grid {
+      display: grid;
+      gap: 2px;
+      background: #94a3b8;
+      border: 2px solid #475569;
+      width: max-content;
+      margin: 0 auto;
+    }
+    .mc-guide-wrap .mc-cell {
+      width: 68px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+      user-select: none;
+    }
+    .mc-guide-wrap .mc-row-label {
+      width: 48px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+    }
+    .mc-guide-wrap .c-air { background: #ffffff; color: #cbd5e1; }
+    .mc-guide-wrap .c-chest { background: #d97706; color: #ffffff; }
+    .mc-guide-wrap .c-hopper { background: #475569; color: #ffffff; }
+    .mc-guide-wrap .c-furnace { background: #334155; color: #fde047; }
+
+    .mc-guide-wrap .mc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #475569;
+      justify-content: center;
+    }
+    .mc-guide-wrap .mc-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mc-guide-wrap .mc-swatch {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #64748b;
+      display: inline-block;
+    }
+
+    .mc-guide-wrap .mc-step-explain {
+      background: #f8fafc;
+      border-left: 3px solid #2e7d32;
+      padding: 12px 14px;
+      margin: 0 0 22px;
+      border-radius: 0 6px 6px 0;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-step-explain ol,
+    .mc-guide-wrap .mc-step-explain ul {
+      margin: 0 !important;
+      padding-left: 20px !important;
+    }
+    .mc-guide-wrap .mc-step-explain li {
+      margin-bottom: 6px;
+    }
+    .mc-guide-wrap .mc-step-explain li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* パーツ6・7 */
+    .mc-guide-wrap .mc-simple-list {
+      margin: 8px 0 18px !important;
+      padding-left: 22px !important;
+    }
+    .mc-guide-wrap .mc-simple-list li {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .mc-guide-wrap .mc-spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .mc-guide-wrap .mc-3d-stage {
+        height: 310px;
+      }
+      .mc-guide-wrap .mc-cell {
+        width: 60px;
+        height: 40px;
+        font-size: 10px;
+      }
+    }
+  </style>
+
+  <!-- 【画像挿入アイデア: 完成した1連自動かまどを正面から見たスクショ（各チェストに額縁が付いているとわかりやすい）】 -->
+
+  <!-- パーツ1: クイック概要カード -->
+  <div class="mc-spec-card">
+    <div class="mc-spec-grid">
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">対応エディション・Ver</span>
+        <span class="mc-spec-val">統合版・Java版 共通</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">難易度</span>
+        <span class="mc-spec-val">簡単</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">必要な広さ</span>
+        <span class="mc-spec-val">幅2 × 奥行1 × 高さ5マス</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">主な特徴</span>
+        <span class="mc-spec-val">材料と燃料を入れて放置で精錬</span>
+      </div>
+    </div>
+    <p class="mc-spec-note">焼きたいアイテムと燃料をチェストにまとめて入れておくだけで、焼き上がったアイテムが自動で下のチェストに溜まります。</p>
+  </div>
+
+  <!-- パーツ1.5: 3D完成図ビューア -->
+  <h2>3D完成図（回転・段数確認）</h2>
+  <div class="mc-3d-box">
+    <div class="mc-3d-stage">
+      <canvas class="mc-3d-canvas" aria-label="1連自動かまどの3D完成図"></canvas>
+      <div class="mc-3d-hint">ドラッグで回転 ／ ブロックをクリックで説明表示</div>
+      <div class="mc-3d-zoom">
+        <button type="button" class="mc-3d-icon-btn js-zoom-out" title="縮小" aria-label="縮小">−</button>
+        <button type="button" class="mc-3d-icon-btn js-zoom-in" title="拡大" aria-label="拡大">＋</button>
+      </div>
+    </div>
+    <div class="mc-3d-controls">
+      <div class="mc-3d-layer-bar">
+        <div class="mc-3d-layer-head">
+          <div class="mc-3d-layer-title">表示段数：<span class="js-layer-readout">5段目まで（完成）</span></div>
+          <div class="mc-3d-btn-group">
+            <button type="button" class="mc-3d-btn js-layer-prev">1段下げる</button>
+            <button type="button" class="mc-3d-btn js-layer-next">1段上げる</button>
+          </div>
+        </div>
+        <div class="mc-3d-slider-row">
+          <span class="mc-3d-edge js-min-edge">1段目</span>
+          <input type="range" class="js-layer-slider" min="1" max="5" step="1" value="5" aria-label="表示する段数">
+          <span class="mc-3d-edge js-max-edge">5段目</span>
+        </div>
+      </div>
+      <div class="mc-3d-view-bar">
+        <div class="mc-3d-btn-group">
+          <button type="button" class="mc-3d-btn active js-view-btn" data-view="iso">ななめ</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="front">正面</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="back">後ろ</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="top">上から</button>
+        </div>
+        <button type="button" class="mc-3d-btn active js-toggle-labels">ラベル表示：ON</button>
+      </div>
+      <div class="mc-3d-info">
+        <p class="mc-3d-info-title js-info-title"></p>
+        <p class="mc-3d-info-body js-info-body"></p>
+      </div>
+      <div class="mc-legend">
+        <span class="mc-legend-item"><span class="mc-swatch c-chest"></span>チェスト ×3</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-hopper"></span>ホッパー ×3（青い管が接続先）</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-furnace"></span>かまど ×1</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- パーツ2: 必要な材料リスト -->
+  <h2>必要な材料</h2>
+  <div class="mc-table-scroll">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>アイテム名</th>
+          <th>必要数</th>
+          <th>補足・代用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>かまど</td>
+          <td>1個</td>
+          <td>溶鉱炉（鉱石用）や燻製器（食料用）に置き換え可</td>
+        </tr>
+        <tr>
+          <td>チェスト</td>
+          <td>3個</td>
+          <td>ラージチェストにする場合は6個</td>
+        </tr>
+        <tr>
+          <td>ホッパー</td>
+          <td>3個</td>
+          <td>鉄インゴット15個＋チェスト3個で作成</td>
+        </tr>
+        <tr>
+          <td>額縁（任意）</td>
+          <td>3個</td>
+          <td>「材料・燃料・完成品」の目印用</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- パーツ3: 作る前の注意点ボックス -->
+  <div class="mc-warn-box">
+    <p class="mc-warn-title">⚠️ 作る前の注意点</p>
+    <ul>
+      <li>チェストやかまどの上にホッパー・チェストを置くときは、必ず<strong>しゃがみながら（スニーク状態）</strong>設置する。</li>
+      <li>かまどは<strong>上＝焼くもの、横＝燃料、下＝完成品</strong>と役割が決まっているため、ホッパーを刺す面を間違えない。</li>
+      <li>一番上のチェストまで高さ5マスあるため、低めにしたい場合は1段目のチェストを地面に1マス埋めて設置する。</li>
+    </ul>
+  </div>
+
+  <!-- パーツ4: 仕組みのひとこと解説 -->
+  <h2>この施設の仕組み</h2>
+  <div class="mc-mech-box">
+    <p>上のホッパーから「焼くもの」、横のホッパーから「燃料」がかまどへ自動供給され、焼き上がったアイテムは下のホッパーに吸い込まれて下のチェストへ運ばれます。</p>
+  </div>
+
+  <!-- パーツ5: ステップ別・作り方ガイド -->
+  <h2>作り方手順</h2>
+
+  <h3>ステップ1：完成品チェスト・かまど・燃料ホッパーを置く（1〜3段目）</h3>
+
+  <!-- 図解1（平面図：3段目の横接続） -->
+  <div class="mc-diagram-card">
+    <p class="mc-diagram-title">【平面図】3段目の配置（上から見た図：幅2 × 奥行1）</p>
+    <div class="mc-diagram-scroll">
+      <div class="mc-grid" style="grid-template-columns: repeat(2, auto);">
+        <div class="mc-cell c-furnace">かまど</div>
+        <div class="mc-cell c-hopper">←ホッパー<br>(燃料)</div>
+      </div>
+    </div>
+    <div class="mc-legend">
+      <span class="mc-legend-item"><span class="mc-swatch c-furnace"></span>かまど</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-hopper"></span>ホッパー（矢印が接続先）</span>
+    </div>
+  </div>
+  <!-- 図解1に対応する1対1解説 -->
+  <div class="mc-step-explain">
+    <ol>
+      <li>3段目では、左のかまどの右側面に向かって、しゃがみながら燃料用ホッパーを繋げる。</li>
+      <li>ホッパーの細い管がかまどの横腹に刺さっていることを確認する。</li>
+    </ol>
+  </div>
+
+  <!-- 図解2（断面図：1〜3段目の積み上げ） -->
+  <div class="mc-diagram-card">
+    <p class="mc-diagram-title">【断面図】1〜3段目を正面から見た図（幅2 × 高さ3）</p>
+    <div class="mc-diagram-scroll">
+      <div class="mc-grid" style="grid-template-columns: repeat(3, auto);">
+        <div class="mc-cell mc-row-label">3段目</div>
+        <div class="mc-cell c-furnace">かまど</div>
+        <div class="mc-cell c-hopper">←ホッパー<br>(燃料)</div>
+
+        <div class="mc-cell mc-row-label">2段目</div>
+        <div class="mc-cell c-hopper">ホッパー↓<br>(回収)</div>
+        <div class="mc-cell c-air">・</div>
+
+        <div class="mc-cell mc-row-label">1段目</div>
+        <div class="mc-cell c-chest">チェスト<br>(完成品)</div>
+        <div class="mc-cell c-air">・</div>
+      </div>
+    </div>
+    <div class="mc-legend">
+      <span class="mc-legend-item"><span class="mc-swatch c-chest"></span>チェスト</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-hopper"></span>ホッパー</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-furnace"></span>かまど</span>
+    </div>
+  </div>
+  <!-- 図解2に対応する1対1解説 -->
+  <div class="mc-step-explain">
+    <ol>
+      <li>1段目の左に、焼き上がったアイテムを受け取るチェストを置く。</li>
+      <li>チェストの上面に向かって、しゃがみながら2段目の回収ホッパーを繋げる。</li>
+      <li>回収ホッパーの上に、しゃがみながら3段目のかまどを置き、その右側面に燃料ホッパーを繋げる。</li>
+    </ol>
+  </div>
+
+  <!-- 【画像挿入アイデア: 1〜3段目を組み上げた状態の正面スクショ（かまどの下と横にホッパーが刺さっている様子）】 -->
+
+  <h3>ステップ2：材料ホッパーと2つのチェストを載せる（4〜5段目）</h3>
+
+  <!-- 図解3（断面図：完成形1〜5段目） -->
+  <div class="mc-diagram-card">
+    <p class="mc-diagram-title">【断面図】完成形を正面から見た図（幅2 × 高さ5）</p>
+    <div class="mc-diagram-scroll">
+      <div class="mc-grid" style="grid-template-columns: repeat(3, auto);">
+        <div class="mc-cell mc-row-label">5段目</div>
+        <div class="mc-cell c-chest">チェスト<br>(焼くもの)</div>
+        <div class="mc-cell c-air">・</div>
+
+        <div class="mc-cell mc-row-label">4段目</div>
+        <div class="mc-cell c-hopper">ホッパー↓<br>(焼くもの)</div>
+        <div class="mc-cell c-chest">チェスト<br>(燃料)</div>
+
+        <div class="mc-cell mc-row-label">3段目</div>
+        <div class="mc-cell c-furnace">かまど</div>
+        <div class="mc-cell c-hopper">←ホッパー<br>(燃料)</div>
+
+        <div class="mc-cell mc-row-label">2段目</div>
+        <div class="mc-cell c-hopper">ホッパー↓<br>(回収)</div>
+        <div class="mc-cell c-air">・</div>
+
+        <div class="mc-cell mc-row-label">1段目</div>
+        <div class="mc-cell c-chest">チェスト<br>(完成品)</div>
+        <div class="mc-cell c-air">・</div>
+      </div>
+    </div>
+    <div class="mc-legend">
+      <span class="mc-legend-item"><span class="mc-swatch c-chest"></span>チェスト</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-hopper"></span>ホッパー</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-furnace"></span>かまど</span>
+    </div>
+  </div>
+  <!-- 図解3に対応する1対1解説 -->
+  <div class="mc-step-explain">
+    <ol>
+      <li>3段目のかまどの上面に向かって、しゃがみながら4段目のホッパー（焼くもの用）を繋げる。</li>
+      <li>4段目の右（燃料ホッパーの上）に、しゃがみながら燃料用チェストを置く。</li>
+      <li>5段目の左（焼くもの用ホッパーの上）に、しゃがみながら焼くもの用チェストを置いて完成。</li>
+    </ol>
+  </div>
+
+  <!-- 【画像挿入アイデア: 5段目まで組み上げた完成状態の斜め前スクショ（チェストが開く空間があることもわかる角度）】 -->
+
+  <!-- パーツ6: 動作確認＆トラブル対処 -->
+  <h2>動作確認とよくあるトラブル</h2>
+  <ul class="mc-simple-list">
+    <li><strong>動作確認：</strong>上のチェストに丸石（または原鉄）を1個、右のチェストに石炭を1個入れ、数秒後に一番下のチェストへ完成品が入れば成功です。</li>
+  </ul>
+
+  <div class="mc-table-scroll">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>起きている症状</th>
+          <th>原因と直し方</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>焼くもの・燃料がかまどに入らない</td>
+          <td>ホッパーの向きがずれています。かまどの上面（焼くもの）または側面（燃料）に向かってしゃがみながら置き直してください。</td>
+        </tr>
+        <tr>
+          <td>完成品が一番下のチェストに落ちない</td>
+          <td>2段目の回収ホッパーが1段目のチェストに繋がっていません。チェストの上面に向かって置き直してください。</td>
+        </tr>
+        <tr>
+          <td>チェストが開かない</td>
+          <td>チェストの真上に不透過ブロック（天井など）があると開きません。真上を1マス空けるか、ガラス・階段ブロックに変えてください。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- パーツ7: 拡張・アレンジのヒント -->
+  <h2>拡張・アレンジのヒント</h2>
+  <ul class="mc-simple-list">
+    <li><strong>経験値を取り出したいとき：</strong>かまどの横にレバーを付けてONにすると、2段目の回収ホッパーが止まります。その状態でかまどから直接アイテムを1個取り出すと、これまで溜まった経験値をまとめて回収できます。</li>
+    <li><strong>容量を2倍にする：</strong>各チェストを奥または横に2個並べてラージチェストにすると、大量の丸石や鉱石を一気にセットできます。</li>
+    <li><strong>用途別に並べる：</strong>同じ形を横に3つ並べ、かまど部分を「通常かまど・溶鉱炉・燻製器」に分けると拠点の精錬作業が格段に速くなります。</li>
+  </ul>
+
+  <!-- 軽量3Dビューア スクリプト -->
+  <script>
+    (function () {
+      const root = document.currentScript.closest(".mc-guide-wrap");
+      if (!root) return;
+      const box = root.querySelector(".mc-3d-box");
+      if (!box) return;
+
+      const BLOCKS = [
+        {
+          id: "out_chest", x: 0, y: 0, z: 0, layer: 1, type: "chest",
+          shortLabel: "完成品",
+          title: "1段目：完成品チェスト",
+          desc: "焼き上がったアイテムが自動で溜まるチェストです。高さが気になる場合は、このチェストを地面に1マス埋めても動きます。"
+        },
+        {
+          id: "out_hopper", x: 0, y: 1, z: 0, layer: 2, type: "hopper", dir: "down",
+          shortLabel: "回収ホッパー↓",
+          title: "2段目：回収ホッパー（下向き）",
+          desc: "1段目の完成品チェストの上面に向かって、しゃがみながら（スニーク状態で）設置します。"
+        },
+        {
+          id: "furnace", x: 0, y: 2, z: 0, layer: 3, type: "furnace",
+          shortLabel: "かまど",
+          title: "3段目：かまど（本体）",
+          desc: "2段目の回収ホッパーの上にしゃがみながら置きます。用途に合わせて溶鉱炉や燻製器に置き換え可能です。"
+        },
+        {
+          id: "fuel_hopper", x: 1, y: 2, z: 0, layer: 3, type: "hopper", dir: "left",
+          shortLabel: "燃料ホッパー←",
+          title: "3段目：燃料ホッパー（左向き）",
+          desc: "かまどの右側面に向かって、しゃがみながら接続します。ホッパーの細い管がかまどの横腹に刺さっていればOKです。"
+        },
+        {
+          id: "in_hopper", x: 0, y: 3, z: 0, layer: 4, type: "hopper", dir: "down",
+          shortLabel: "材料ホッパー↓",
+          title: "4段目：焼くもの用ホッパー（下向き）",
+          desc: "3段目のかまどの上面に向かって、しゃがみながら設置します。"
+        },
+        {
+          id: "fuel_chest", x: 1, y: 3, z: 0, layer: 4, type: "chest",
+          shortLabel: "燃料チェスト",
+          title: "4段目：燃料チェスト",
+          desc: "3段目の燃料ホッパーの上にしゃがみながら置きます。石炭・木炭・溶岩バケツなどをここに入れます。"
+        },
+        {
+          id: "in_chest", x: 0, y: 4, z: 0, layer: 5, type: "chest",
+          shortLabel: "焼くものチェスト",
+          title: "5段目：焼くものチェスト",
+          desc: "4段目の材料ホッパーの上にしゃがみながら置きます。丸石・原鉄・生肉など焼きたいものをまとめて入れます。"
+        }
+      ];
+
+      const LAYER_NOTES = {
+        1: { title: "1段目：完成品チェストを置く", body: "焼き上がったアイテムを受け取るチェストを地面に置きます。" },
+        2: { title: "2段目：回収ホッパーを繋げる", body: "完成品チェストの上面に向かって、しゃがみながらホッパーを1つ繋げます（接続向きは下↓）。" },
+        3: { title: "3段目：かまどと燃料ホッパーを置く", body: "回収ホッパーの上にかまどを置き、かまどの右側面に向かってしゃがみながら燃料用ホッパーを繋げます（接続向きは左←）。" },
+        4: { title: "4段目：材料ホッパーと燃料チェストを置く", body: "かまどの上に焼くもの用ホッパー（下向き↓）、右の燃料ホッパーの上に燃料用チェストをそれぞれしゃがみながら置きます。" },
+        5: { title: "5段目：焼くものチェストを載せて完成", body: "4段目の材料ホッパーの上にしゃがみながらチェストを置きます。上のチェストに焼くもの、右のチェストに燃料を入れれば稼働します。" }
+      };
+
+      const canvas = box.querySelector(".mc-3d-canvas");
+      const ctx = canvas.getContext("2d");
+      const slider = box.querySelector(".js-layer-slider");
+      const readout = box.querySelector(".js-layer-readout");
+      const minEdge = box.querySelector(".js-min-edge");
+      const maxEdge = box.querySelector(".js-max-edge");
+      const btnPrev = box.querySelector(".js-layer-prev");
+      const btnNext = box.querySelector(".js-layer-next");
+      const btnLabels = box.querySelector(".js-toggle-labels");
+      const infoTitle = box.querySelector(".js-info-title");
+      const infoBody = box.querySelector(".js-info-body");
+      const viewBtns = Array.from(box.querySelectorAll(".js-view-btn"));
+
+      const layers = BLOCKS.map((b) => b.layer);
+      const MIN_LAYER = Math.min(...layers);
+      const MAX_LAYER = Math.max(...layers);
+      slider.min = String(MIN_LAYER);
+      slider.max = String(MAX_LAYER);
+      slider.value = String(MAX_LAYER);
+      minEdge.textContent = MIN_LAYER + "段目";
+      maxEdge.textContent = MAX_LAYER + "段目";
+
+      const xs = BLOCKS.map((b) => b.x);
+      const ys = BLOCKS.map((b) => b.y);
+      const zs = BLOCKS.map((b) => b.z);
+      const CENTER = {
+        x: (Math.min(...xs) + Math.max(...xs)) / 2,
+        y: (Math.min(...ys) + Math.max(...ys)) / 2,
+        z: (Math.min(...zs) + Math.max(...zs)) / 2
+      };
+      const SPAN = Math.max(
+        Math.max(...xs) - Math.min(...xs) + 1,
+        Math.max(...ys) - Math.min(...ys) + 1,
+        Math.max(...zs) - Math.min(...zs) + 1,
+        3
+      );
+
+      const state = {
+        maxLayer: MAX_LAYER,
+        showLabels: true,
+        selectedId: null,
+        yaw: -0.58,
+        pitch: 0.36,
+        targetYaw: -0.58,
+        targetPitch: 0.36,
+        zoom: 1.0,
+        dragging: false,
+        dragMoved: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      const PALETTE = {
+        chest:    { top: "#f59e0b", front: "#d97706", side: "#b45309", bottom: "#92400e", stroke: "#78350f" },
+        hopper:   { top: "#94a3b8", front: "#64748b", side: "#475569", bottom: "#334155", stroke: "#1e293b" },
+        furnace:  { top: "#9ca3af", front: "#4b5563", side: "#6b7280", bottom: "#374151", stroke: "#1f2937" },
+        block:    { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", bottom: "#64748b", stroke: "#475569" }
+      };
+
+      let hitPolygons = [];
+
+      function project(px, py, pz, w, h) {
+        const x0 = px - CENTER.x, y0 = py - CENTER.y, z0 = pz - CENTER.z;
+        const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+        const x1 = x0 * cy - z0 * sy, z1 = x0 * sy + z0 * cy;
+        const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+        const y2 = y0 * cp - z1 * sp, z2 = y0 * sp + z1 * cp;
+        const baseScale = (Math.min(w, h) * 0.68 / SPAN) * state.zoom;
+        const camDist = SPAN * 2.4 + 4;
+        const persp = camDist / (camDist - z2);
+        return { sx: w * 0.5 + x1 * baseScale * persp, sy: h * 0.52 - y2 * baseScale * persp, depth: z2 };
+      }
+
+      function makeBoxFaces(b, col, meta, extra) {
+        const v = [
+          [b.x0, b.y0, b.z0], [b.x1, b.y0, b.z0], [b.x1, b.y1, b.z0], [b.x0, b.y1, b.z0],
+          [b.x0, b.y0, b.z1], [b.x1, b.y0, b.z1], [b.x1, b.y1, b.z1], [b.x0, b.y1, b.z1]
+        ];
+        const defs = [
+          { idx: [3, 2, 6, 7], color: col.top },
+          { idx: [4, 5, 6, 7], color: col.front },
+          { idx: [1, 0, 3, 2], color: col.side },
+          { idx: [5, 1, 2, 6], color: col.side },
+          { idx: [0, 4, 7, 3], color: col.side },
+          { idx: [0, 1, 5, 4], color: col.bottom }
+        ];
+        return defs.map((d) => ({ pts: d.idx.map((i) => v[i]), color: d.color, stroke: col.stroke, block: meta, extra: extra || null }));
+      }
+
+      function buildBlockFaces(block) {
+        const cx = block.x, cy = block.y, cz = block.z;
+        const col = PALETTE[block.type] || PALETTE.block;
+        const faces = [];
+
+        if (block.type === "chest") {
+          const p = 0.06;
+          faces.push(...makeBoxFaces({ x0: cx - 0.5 + p, x1: cx + 0.5 - p, y0: cy - 0.5, y1: cy + 0.5 - p * 1.4, z0: cz - 0.5 + p, z1: cz + 0.5 - p }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.09, x1: cx + 0.09, y0: cy + 0.02, y1: cy + 0.22, z0: cz + 0.5 - p - 0.02, z1: cz + 0.5 - p + 0.05 }, { top: "#fef08a", front: "#facc15", side: "#eab308", bottom: "#ca8a04", stroke: "#854d0e" }, block, "detail"));
+        } else if (block.type === "hopper") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.48, x1: cx + 0.48, y0: cy + 0.08, y1: cy + 0.48, z0: cz - 0.48, z1: cz + 0.48 }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.26, x1: cx + 0.26, y0: cy - 0.24, y1: cy + 0.08, z0: cz - 0.26, z1: cz + 0.26 }, col, block));
+          const spoutCol = { top: "#38bdf8", front: "#0284c7", side: "#0369a1", bottom: "#075985", stroke: "#0c4a6e" };
+          const dir = block.dir || "down";
+          if (dir === "down") faces.push(...makeBoxFaces({ x0: cx - 0.14, x1: cx + 0.14, y0: cy - 0.5, y1: cy - 0.24, z0: cz - 0.14, z1: cz + 0.14 }, spoutCol, block));
+          else if (dir === "left") faces.push(...makeBoxFaces({ x0: cx - 0.52, x1: cx - 0.24, y0: cy - 0.22, y1: cy + 0.02, z0: cz - 0.13, z1: cz + 0.13 }, spoutCol, block));
+        } else if (block.type === "furnace") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.5, x1: cx + 0.5, y0: cy - 0.5, y1: cy + 0.5, z0: cz - 0.5, z1: cz + 0.5 }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.28, x1: cx + 0.28, y0: cy - 0.34, y1: cy - 0.06, z0: cz + 0.48, z1: cz + 0.52 }, { top: "#fb923c", front: "#f97316", side: "#ea580c", bottom: "#c2410c", stroke: "#7c2d12" }, block, "detail"));
+          faces.push(...makeBoxFaces({ x0: cx - 0.30, x1: cx + 0.30, y0: cy + 0.14, y1: cy + 0.30, z0: cz + 0.48, z1: cz + 0.52 }, { top: "#374151", front: "#111827", side: "#1f2937", bottom: "#111827", stroke: "#030712" }, block, "detail"));
+        } else {
+          faces.push(...makeBoxFaces({ x0: cx - 0.5, x1: cx + 0.5, y0: cy - 0.5, y1: cy + 0.5, z0: cz - 0.5, z1: cz + 0.5 }, col, block));
+        }
+        return faces;
+      }
+
+      function render() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        if (!w || !h) return;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const yFloor = Math.min(...ys) - 0.5;
+        const gxMin = Math.floor(Math.min(...xs)) - 1, gxMax = Math.ceil(Math.max(...xs)) + 1;
+        const gzMin = Math.floor(Math.min(...zs)) - 1, gzMax = Math.ceil(Math.max(...zs)) + 1;
+        ctx.save();
+        ctx.strokeStyle = "rgba(100,116,139,0.28)";
+        ctx.lineWidth = 1;
+        for (let gx = gxMin; gx <= gxMax + 1; gx++) {
+          const a = project(gx - 0.5, yFloor, gzMin - 0.5, w, h);
+          const b = project(gx - 0.5, yFloor, gzMax + 0.5, w, h);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+        for (let gz = gzMin; gz <= gzMax + 1; gz++) {
+          const a = project(gxMin - 0.5, yFloor, gz - 0.5, w, h);
+          const b = project(gxMax + 0.5, yFloor, gz - 0.5, w, h);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+        const fLbl = project(CENTER.x, yFloor, gzMax + 0.2, w, h);
+        ctx.fillStyle = "rgba(71,85,105,0.7)";
+        ctx.font = "700 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("▲ 正面", fLbl.sx, fLbl.sy + 4);
+        ctx.restore();
+
+        const visible = BLOCKS.filter((b) => b.layer <= state.maxLayer);
+        const allFaces = [];
+        visible.forEach((b) => {
+          buildBlockFaces(b).forEach((f) => {
+            const proj = f.pts.map((p) => project(p[0], p[1], p[2], w, h));
+            const avgDepth = proj.reduce((acc, p) => acc + p.depth, 0) / proj.length;
+            allFaces.push({ proj, depth: avgDepth + (f.extra === "detail" ? 0.08 : 0), color: f.color, stroke: f.stroke, block: f.block });
+          });
+        });
+        allFaces.sort((a, b) => a.depth - b.depth);
+
+        hitPolygons = [];
+        allFaces.forEach((f) => {
+          const isSel = state.selectedId === f.block.id;
+          const isTop = f.block.layer === state.maxLayer && state.maxLayer < MAX_LAYER;
+          ctx.beginPath();
+          ctx.moveTo(f.proj[0].sx, f.proj[0].sy);
+          for (let i = 1; i < f.proj.length; i++) ctx.lineTo(f.proj[i].sx, f.proj[i].sy);
+          ctx.closePath();
+          ctx.fillStyle = f.color;
+          ctx.fill();
+          ctx.strokeStyle = isSel ? "#22c55e" : (isTop ? "#facc15" : f.stroke);
+          ctx.lineWidth = isSel ? 2.4 : (isTop ? 1.8 : 1.1);
+          ctx.stroke();
+          hitPolygons.push({ proj: f.proj, block: f.block });
+        });
+
+        if (state.showLabels) {
+          visible.forEach((b) => {
+            if (!b.shortLabel) return;
+            const anchor = project(b.x, b.y, b.z, w, h);
+            const sideDir = b.x <= CENTER.x ? -1 : 1;
+            const lx = Math.max(54, Math.min(w - 54, anchor.sx + sideDir * 72 * state.zoom));
+            const ly = anchor.sy;
+            ctx.save();
+            ctx.strokeStyle = "rgba(30,41,59,0.5)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(anchor.sx, anchor.sy); ctx.lineTo(lx, ly); ctx.stroke();
+            ctx.font = "700 11px sans-serif";
+            const tw = ctx.measureText(b.shortLabel).width;
+            const bw = tw + 14, bh = 22;
+            ctx.fillStyle = state.selectedId === b.id ? "#166534" : "rgba(15,23,42,0.84)";
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, 5);
+            else ctx.rect(lx - bw / 2, ly - bh / 2, bw, bh);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(b.shortLabel, lx, ly + 0.5);
+            ctx.restore();
+          });
+        }
+      }
+
+      function tick() {
+        if (!state.dragging) {
+          const dy = state.targetYaw - state.yaw, dp = state.targetPitch - state.pitch;
+          if (Math.abs(dy) > 0.002 || Math.abs(dp) > 0.002) {
+            state.yaw += dy * 0.16; state.pitch += dp * 0.16; render();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function pointInPoly(px, py, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i].sx, yi = poly[i].sy, xj = poly[j].sx, yj = poly[j].sy;
+          if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 0.0001) + xi)) inside = !inside;
+        }
+        return inside;
+      }
+
+      function updateInfo() {
+        if (state.selectedId) {
+          const blk = BLOCKS.find((b) => b.id === state.selectedId && b.layer <= state.maxLayer);
+          if (blk) { infoTitle.textContent = "選択中：" + blk.title; infoBody.textContent = blk.desc; return; }
+          state.selectedId = null;
+        }
+        const note = LAYER_NOTES[state.maxLayer] || { title: state.maxLayer + "段目", body: "" };
+        infoTitle.textContent = note.title;
+        infoBody.textContent = note.body;
+      }
+
+      function setLayer(val) {
+        state.maxLayer = Math.max(MIN_LAYER, Math.min(MAX_LAYER, Number(val)));
+        slider.value = String(state.maxLayer);
+        readout.textContent = state.maxLayer === MAX_LAYER ? state.maxLayer + "段目まで（完成）" : state.maxLayer + "段目まで表示";
+        btnPrev.disabled = state.maxLayer <= MIN_LAYER;
+        btnNext.disabled = state.maxLayer >= MAX_LAYER;
+        state.selectedId = null;
+        updateInfo();
+        render();
+      }
+
+      slider.addEventListener("input", (e) => setLayer(e.target.value));
+      btnPrev.addEventListener("click", () => setLayer(state.maxLayer - 1));
+      btnNext.addEventListener("click", () => setLayer(state.maxLayer + 1));
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const presets = { iso: [-0.58, 0.36], front: [0, 0.1], back: [Math.PI, 0.25], top: [0, 1.38] };
+          const p = presets[btn.dataset.view];
+          if (!p) return;
+          state.targetYaw = p[0]; state.targetPitch = p[1];
+          viewBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      btnLabels.addEventListener("click", () => {
+        state.showLabels = !state.showLabels;
+        btnLabels.classList.toggle("active", state.showLabels);
+        btnLabels.textContent = state.showLabels ? "ラベル表示：ON" : "ラベル表示：OFF";
+        render();
+      });
+
+      box.querySelector(".js-zoom-in").addEventListener("click", () => { state.zoom = Math.min(1.6, state.zoom + 0.15); render(); });
+      box.querySelector(".js-zoom-out").addEventListener("click", () => { state.zoom = Math.max(0.65, state.zoom - 0.15); render(); });
+
+      function pDown(x, y) { state.dragging = true; state.dragMoved = false; state.lastX = x; state.lastY = y; }
+      function pMove(x, y) {
+        if (!state.dragging) return;
+        const dx = x - state.lastX, dy = y - state.lastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) state.dragMoved = true;
+        state.lastX = x; state.lastY = y;
+        state.yaw += dx * 0.012;
+        state.pitch = Math.max(-0.4, Math.min(1.48, state.pitch + dy * 0.012));
+        state.targetYaw = state.yaw; state.targetPitch = state.pitch;
+        viewBtns.forEach((b) => b.classList.remove("active"));
+        render();
+      }
+      function pUp(x, y) {
+        if (!state.dragging) return;
+        state.dragging = false;
+        if (!state.dragMoved) {
+          const rect = canvas.getBoundingClientRect();
+          const px = x - rect.left, py = y - rect.top;
+          let picked = null;
+          for (let i = hitPolygons.length - 1; i >= 0; i--) {
+            if (pointInPoly(px, py, hitPolygons[i].proj)) { picked = hitPolygons[i].block; break; }
+          }
+          state.selectedId = picked ? picked.id : null;
+          updateInfo(); render();
+        }
+      }
+
+      canvas.addEventListener("mousedown", (e) => pDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => pMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", (e) => pUp(e.clientX, e.clientY));
+      canvas.addEventListener("touchstart", (e) => { if (e.touches.length === 1) pDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      canvas.addEventListener("touchmove", (e) => { if (e.touches.length === 1) pMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      canvas.addEventListener("touchend", (e) => { if (e.changedTouches.length === 1) pUp(e.changedTouches[0].clientX, e.changedTouches[0].clientY); });
+      canvas.addEventListener("wheel", (e) => { e.preventDefault(); state.zoom = Math.max(0.65, Math.min(1.6, state.zoom + (e.deltaY > 0 ? -0.08 : 0.08))); render(); }, { passive: false });
+      window.addEventListener("resize", render);
+
+      setLayer(MAX_LAYER);
+      tick();
+    })();
+  </script>
+</div>
