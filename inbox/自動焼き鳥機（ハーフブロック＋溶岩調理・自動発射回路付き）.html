@@ -1,0 +1,1100 @@
+<div class="mc-guide-wrap">
+  <style>
+    .mc-guide-wrap {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      color: #222222;
+      line-height: 1.7;
+      font-size: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    .mc-guide-wrap *,
+    .mc-guide-wrap *::before,
+    .mc-guide-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    /* SWELL見出し装飾の打ち消しと独自スタイル */
+    .mc-guide-wrap h2,
+    .mc-guide-wrap h3 {
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #1e293b !important;
+      line-height: 1.4 !important;
+    }
+    .mc-guide-wrap h2::before,
+    .mc-guide-wrap h2::after,
+    .mc-guide-wrap h3::before,
+    .mc-guide-wrap h3::after {
+      content: none !important;
+      display: none !important;
+    }
+    .mc-guide-wrap h2 {
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      border-left: 5px solid #2e7d32 !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+      padding: 6px 0 6px 12px !important;
+      margin: 36px 0 16px !important;
+    }
+    .mc-guide-wrap h3 {
+      font-size: 17px !important;
+      font-weight: 700 !important;
+      background-color: #f1f5f9 !important;
+      border-left: 4px solid #475569 !important;
+      padding: 8px 12px !important;
+      margin: 24px 0 12px !important;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* パーツ1: クイック概要カード */
+    .mc-guide-wrap .mc-spec-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0 24px;
+    }
+    .mc-guide-wrap .mc-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .mc-guide-wrap .mc-spec-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+    .mc-guide-wrap .mc-spec-label {
+      display: block;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .mc-guide-wrap .mc-spec-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .mc-guide-wrap .mc-spec-note {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    /* 軽量3D完成図ビューア */
+    .mc-guide-wrap .mc-3d-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px 0 28px;
+    }
+    .mc-guide-wrap .mc-3d-stage {
+      position: relative;
+      width: 100%;
+      height: 370px;
+      background: radial-gradient(circle at 50% 35%, #f1f5f9 0%, #e2e8f0 100%);
+      border-bottom: 1px solid #cbd5e1;
+      user-select: none;
+    }
+    .mc-guide-wrap canvas.mc-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .mc-guide-wrap canvas.mc-3d-canvas:active {
+      cursor: grabbing;
+    }
+    .mc-guide-wrap .mc-3d-hint {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .mc-guide-wrap .mc-3d-zoom {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      gap: 4px;
+    }
+    .mc-guide-wrap .mc-3d-icon-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .mc-guide-wrap .mc-3d-controls {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mc-guide-wrap .mc-3d-layer-bar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .mc-guide-wrap .mc-3d-layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .mc-guide-wrap .mc-3d-layer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .mc-guide-wrap .mc-3d-layer-title span {
+      color: #2e7d32;
+    }
+    .mc-guide-wrap .mc-3d-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .mc-guide-wrap .mc-3d-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .mc-guide-wrap .mc-3d-btn.active {
+      background: #2e7d32;
+      border-color: #2e7d32;
+      color: #ffffff;
+    }
+    .mc-guide-wrap .mc-3d-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .mc-guide-wrap .mc-3d-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mc-guide-wrap .mc-3d-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #2e7d32;
+      cursor: pointer;
+    }
+    .mc-guide-wrap .mc-3d-edge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .mc-guide-wrap .mc-3d-view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mc-guide-wrap .mc-3d-info {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-left: 4px solid #2e7d32;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .mc-guide-wrap .mc-3d-info-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #14532d;
+    }
+    .mc-guide-wrap .mc-3d-info-body {
+      margin: 0;
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    /* テーブル共通 */
+    .mc-guide-wrap .mc-table-scroll {
+      overflow-x: auto;
+      margin: 12px 0 20px;
+    }
+    .mc-guide-wrap table.mc-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 14px;
+      margin: 0 !important;
+    }
+    .mc-guide-wrap table.mc-table th,
+    .mc-guide-wrap table.mc-table td {
+      border: 1px solid #cbd5e1 !important;
+      padding: 8px 10px !important;
+      text-align: left;
+      vertical-align: top;
+      background: transparent;
+    }
+    .mc-guide-wrap table.mc-table th {
+      background: #e2e8f0 !important;
+      font-weight: 700;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    /* 注意点ボックス */
+    .mc-guide-wrap .mc-warn-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 16px 0 24px;
+    }
+    .mc-guide-wrap .mc-warn-title {
+      font-weight: 700;
+      color: #92400e;
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-warn-box ul {
+      margin: 0 !important;
+      padding-left: 20px !important;
+    }
+    .mc-guide-wrap .mc-warn-box li {
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: #451a03;
+    }
+
+    /* 仕組みボックス */
+    .mc-guide-wrap .mc-mech-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 12px 0 20px;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-mech-box p {
+      margin: 0;
+    }
+
+    /* 2D図解ブロック＋1対1解説ブロック */
+    .mc-guide-wrap .mc-diagram-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 14px 0 10px;
+    }
+    .mc-guide-wrap .mc-diagram-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      margin: 0 0 10px;
+    }
+    .mc-guide-wrap .mc-diagram-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .mc-guide-wrap .mc-grid {
+      display: grid;
+      gap: 2px;
+      background: #94a3b8;
+      border: 2px solid #475569;
+      width: max-content;
+      margin: 0 auto;
+    }
+    .mc-guide-wrap .mc-cell {
+      width: 68px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      user-select: none;
+    }
+    .mc-guide-wrap .mc-row-label {
+      width: 48px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+    }
+    .mc-guide-wrap .c-air { background: #ffffff; color: #cbd5e1; }
+    .mc-guide-wrap .c-block { background: #cbd5e1; color: #1e293b; }
+    .mc-guide-wrap .c-slab { background: #94a3b8; color: #ffffff; }
+    .mc-guide-wrap .c-glass { background: #e0f2fe; color: #0369a1; }
+    .mc-guide-wrap .c-lava { background: #ea580c; color: #ffffff; }
+    .mc-guide-wrap .c-disp { background: #334155; color: #ffffff; }
+    .mc-guide-wrap .c-rs { background: #ef4444; color: #ffffff; }
+    .mc-guide-wrap .c-hopper { background: #475569; color: #ffffff; }
+    .mc-guide-wrap .c-chest { background: #d97706; color: #ffffff; }
+    .mc-guide-wrap .c-chicken { background: #fef9c3; color: #854d0e; }
+
+    .mc-guide-wrap .mc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #475569;
+      justify-content: center;
+    }
+    .mc-guide-wrap .mc-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mc-guide-wrap .mc-swatch {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #64748b;
+      display: inline-block;
+    }
+
+    .mc-guide-wrap .mc-step-explain {
+      background: #f8fafc;
+      border-left: 3px solid #2e7d32;
+      padding: 12px 14px;
+      margin: 0 0 22px;
+      border-radius: 0 6px 6px 0;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-step-explain ol,
+    .mc-guide-wrap .mc-step-explain ul {
+      margin: 0 !important;
+      padding-left: 20px !important;
+    }
+    .mc-guide-wrap .mc-step-explain li {
+      margin-bottom: 6px;
+    }
+    .mc-guide-wrap .mc-step-explain li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* パーツ6・7 */
+    .mc-guide-wrap .mc-simple-list {
+      margin: 8px 0 18px !important;
+      padding-left: 22px !important;
+    }
+    .mc-guide-wrap .mc-simple-list li {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .mc-guide-wrap .mc-spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .mc-guide-wrap .mc-3d-stage {
+        height: 310px;
+      }
+      .mc-guide-wrap .mc-cell {
+        width: 54px;
+        height: 36px;
+        font-size: 10px;
+      }
+    }
+  </style>
+
+  <!-- 【画像挿入アイデア: 完成した自動焼き鳥機の正面スクショ（ガラスの中に溶岩とヒヨコ、上に親ニワトリが見える状態）】 -->
+
+  <!-- パーツ1: クイック概要カード -->
+  <div class="mc-spec-card">
+    <div class="mc-spec-grid">
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">対応エディション・Ver</span>
+        <span class="mc-spec-val">統合版・Java版 共通</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">難易度</span>
+        <span class="mc-spec-val">普通</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">必要な広さ</span>
+        <span class="mc-spec-val">幅4 × 奥行5 × 高さ4マス</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">主な特徴</span>
+        <span class="mc-spec-val">放置で焼き鳥（食料）と羽根を自動量産</span>
+      </div>
+    </div>
+    <p class="mc-spec-note">上の部屋に入れた親ニワトリが卵を産むと、自動で割ってヒヨコを孵化させ、大人になった瞬間に溶岩で調理してチェストへ回収します。</p>
+  </div>
+
+  <!-- パーツ1.5: 3D完成図ビューア -->
+  <h2>3D完成図（回転・段数確認）</h2>
+  <div class="mc-3d-box">
+    <div class="mc-3d-stage">
+      <canvas class="mc-3d-canvas" aria-label="自動焼き鳥機の3D完成図"></canvas>
+      <div class="mc-3d-hint">ドラッグで回転 ／ ブロックをクリックで説明表示</div>
+      <div class="mc-3d-zoom">
+        <button type="button" class="mc-3d-icon-btn js-zoom-out" title="縮小" aria-label="縮小">−</button>
+        <button type="button" class="mc-3d-icon-btn js-zoom-in" title="拡大" aria-label="拡大">＋</button>
+      </div>
+    </div>
+    <div class="mc-3d-controls">
+      <div class="mc-3d-layer-bar">
+        <div class="mc-3d-layer-head">
+          <div class="mc-3d-layer-title">表示段数：<span class="js-layer-readout">4段目まで（完成）</span></div>
+          <div class="mc-3d-btn-group">
+            <button type="button" class="mc-3d-btn js-layer-prev">1段下げる</button>
+            <button type="button" class="mc-3d-btn js-layer-next">1段上げる</button>
+          </div>
+        </div>
+        <div class="mc-3d-slider-row">
+          <span class="mc-3d-edge js-min-edge">1段目</span>
+          <input type="range" class="js-layer-slider" min="1" max="4" step="1" value="4" aria-label="表示する段数">
+          <span class="mc-3d-edge js-max-edge">4段目</span>
+        </div>
+      </div>
+      <div class="mc-3d-view-bar">
+        <div class="mc-3d-btn-group">
+          <button type="button" class="mc-3d-btn active js-view-btn" data-view="iso">ななめ</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="front">正面</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="back">後ろ</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="top">上から</button>
+        </div>
+        <button type="button" class="mc-3d-btn active js-toggle-labels">ラベル表示：ON</button>
+      </div>
+      <div class="mc-3d-info">
+        <p class="mc-3d-info-title js-info-title"></p>
+        <p class="mc-3d-info-body js-info-body"></p>
+      </div>
+      <div class="mc-legend">
+        <span class="mc-legend-item"><span class="mc-swatch c-chicken"></span>親ニワトリ部屋</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-lava"></span>溶岩（調理室）</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-slab"></span>下付きハーフブロック</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-disp"></span>ディスペンサー</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-rs"></span>自動発射回路</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-chest"></span>回収チェスト</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- パーツ2: 必要な材料リスト -->
+  <h2>必要な材料</h2>
+  <div class="mc-table-scroll">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>アイテム名</th>
+          <th>必要数</th>
+          <th>補足・代用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>チェスト</td>
+          <td>1個</td>
+          <td>焼き鳥と羽根の回収用</td>
+        </tr>
+        <tr>
+          <td>ホッパー</td>
+          <td>2個</td>
+          <td>回収用1個＋親ニワトリの産卵用1個</td>
+        </tr>
+        <tr>
+          <td>ディスペンサー（発射装置）</td>
+          <td>1個</td>
+          <td>卵を割るため必ずディスペンサーを使う</td>
+        </tr>
+        <tr>
+          <td>下付きハーフブロック</td>
+          <td>1個</td>
+          <td>丸石・石など<strong>燃えない素材</strong></td>
+        </tr>
+        <tr>
+          <td>溶岩入りバケツ</td>
+          <td>1個</td>
+          <td>大人になったニワトリを自動調理</td>
+        </tr>
+        <tr>
+          <td>レッドストーンコンパレーター</td>
+          <td>1個</td>
+          <td>設置後に1回押して<strong>先端のランプを点灯（減算ON）</strong></td>
+        </tr>
+        <tr>
+          <td>レッドストーンリピーター</td>
+          <td>2個</td>
+          <td>遅延は初期状態のままでOK</td>
+        </tr>
+        <tr>
+          <td>レッドストーンダスト</td>
+          <td>4個</td>
+          <td>自動発射回路の配線用</td>
+        </tr>
+        <tr>
+          <td>ガラス</td>
+          <td>約15個</td>
+          <td>調理室と親ニワトリ部屋の囲い（燃えないブロック可）</td>
+        </tr>
+        <tr>
+          <td>燃えない建築ブロック</td>
+          <td>約15個</td>
+          <td>回路の土台＋信号伝達用1個（丸石・石など）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- パーツ3: 作る前の注意点ボックス -->
+  <div class="mc-warn-box">
+    <p class="mc-warn-title">⚠️ 作る前の注意点</p>
+    <ul>
+      <li>溶岩を使うため、ハーフブロック・囲い・周囲の床には<strong>木材やカーペットなどの燃える素材を使わない</strong>。</li>
+      <li>卵を割って孵化させるため、ドロッパーではなく必ず<strong>ディスペンサー（発射装置）</strong>を使う。</li>
+      <li>2段目のコンパレーターは、設置後に1回押して<strong>先端のランプを赤く点灯（減算モード）</strong>にする。</li>
+    </ul>
+  </div>
+
+  <!-- パーツ4: 仕組みのひとこと解説 -->
+  <h2>この施設の仕組み</h2>
+  <div class="mc-mech-box">
+    <p>上の親ニワトリが産んだ卵がホッパー経由でディスペンサーに入ると、自動でハーフブロック上へ発射されてヒヨコが生まれます。ヒヨコは背が低いため上の溶岩に触れず、20分後に大人へ成長した瞬間に溶岩へ触れて焼き鳥と羽根に変わり、下のホッパーへ回収されます。</p>
+  </div>
+
+  <!-- パーツ5: ステップ別・作り方ガイド -->
+  <h2>作り方手順</h2>
+
+  <h3>ステップ1：回収チェスト・ハーフブロック・自動発射回路を組む（1〜2段目）</h3>
+
+  <!-- 図解1（平面図：2段目の回路とディスペンサー） -->
+  <div class="mc-diagram-card">
+    <p class="mc-diagram-title">【平面図】2段目の回路と処理床（上から見た図：幅4 × 奥行5）</p>
+    <div class="mc-diagram-scroll">
+      <div class="mc-grid" style="grid-template-columns: repeat(4, auto);">
+        <div class="mc-cell c-rs">ダスト</div>
+        <div class="mc-cell c-rs">←リピーター<br>(左向き)</div>
+        <div class="mc-cell c-block">不透過<br>ブロック</div>
+        <div class="mc-cell c-air">・</div>
+
+        <div class="mc-cell c-rs">ダスト</div>
+        <div class="mc-cell c-rs">ダスト</div>
+        <div class="mc-cell c-rs">コンパレ↑<br>(ランプON)</div>
+        <div class="mc-cell c-air">・</div>
+
+        <div class="mc-cell c-rs">ダスト</div>
+        <div class="mc-cell c-rs">リピーター→<br>(右向き)</div>
+        <div class="mc-cell c-disp">ディスペ↓<br>(手前向き)</div>
+        <div class="mc-cell c-air">・</div>
+
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-glass">ガラス</div>
+        <div class="mc-cell c-slab">下ハーフ<br>(下ホッパー)</div>
+        <div class="mc-cell c-glass">ガラス</div>
+
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-glass">ガラス<br>(下チェスト)</div>
+        <div class="mc-cell c-air">・</div>
+      </div>
+    </div>
+    <div class="mc-legend">
+      <span class="mc-legend-item"><span class="mc-swatch c-disp"></span>ディスペンサー（手前向き）</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-slab"></span>下付きハーフブロック（真下に回収ホッパー）</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-rs"></span>コンパレーター（減算ON）・リピーター・ダスト</span>
+    </div>
+  </div>
+  <!-- 図解1に対応する1対1解説 -->
+  <div class="mc-step-explain">
+    <ol>
+      <li>1段目に<strong>回収チェスト</strong>（手前）を置き、奥側からチェストへ向けてしゃがみながら<strong>回収ホッパー</strong>を繋げる。回路側（3×3マス）にも1段目の土台ブロックを敷く。</li>
+      <li>2段目の回収ホッパーの上に、しゃがみながら<strong>石の下付きハーフブロック</strong>を置き、その奥に手前向きで<strong>ディスペンサー</strong>を置く。</li>
+      <li>ディスペンサーの後ろに<strong>コンパレーター（奥向き↑・ランプON）</strong>と不透過ブロックを置き、図の通りリピーター2個とダスト4個を繋ぐ。</li>
+    </ol>
+  </div>
+
+  <!-- 【画像挿入アイデア: 2段目の自動発射回路とハーフブロック・ディスペンサーを斜め上から見たスクショ】 -->
+
+  <h3>ステップ2：溶岩の調理室と親ニワトリ部屋を作る（3〜4段目）</h3>
+
+  <!-- 図解2（断面図：本体列を横から見た図） -->
+  <div class="mc-diagram-card">
+    <p class="mc-diagram-title">【断面図】本体列を横から見た図（左＝後ろ、右＝手前：奥行5 × 高さ4）</p>
+    <div class="mc-diagram-scroll">
+      <div class="mc-grid" style="grid-template-columns: repeat(6, auto);">
+        <div class="mc-cell mc-row-label">4段目</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-glass">ガラス</div>
+        <div class="mc-cell c-chicken">親ニワトリ<br>(部屋)</div>
+        <div class="mc-cell c-glass">ガラス</div>
+        <div class="mc-cell c-air">・</div>
+
+        <div class="mc-cell mc-row-label">3段目</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-hopper">産卵ホッパー↓</div>
+        <div class="mc-cell c-lava">溶岩源</div>
+        <div class="mc-cell c-glass">ガラス</div>
+
+        <div class="mc-cell mc-row-label">2段目</div>
+        <div class="mc-cell c-block">不透過<br>ブロック</div>
+        <div class="mc-cell c-rs">コンパレ←<br>(奥向き)</div>
+        <div class="mc-cell c-disp">ディスペ→<br>(手前向き)</div>
+        <div class="mc-cell c-slab">下ハーフ<br>(ヒヨコ)</div>
+        <div class="mc-cell c-glass">ガラス</div>
+
+        <div class="mc-cell mc-row-label">1段目</div>
+        <div class="mc-cell c-block">土台</div>
+        <div class="mc-cell c-block">土台</div>
+        <div class="mc-cell c-block">土台</div>
+        <div class="mc-cell c-hopper">回収ホッパー→</div>
+        <div class="mc-cell c-chest">回収チェスト</div>
+      </div>
+    </div>
+    <div class="mc-legend">
+      <span class="mc-legend-item"><span class="mc-swatch c-chicken"></span>親ニワトリ部屋（周囲をガラスで囲う）</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-lava"></span>溶岩源（ハーフブロックの真上）</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-glass"></span>ガラス（チェストの上もガラスなら開く）</span>
+    </div>
+  </div>
+  <!-- 図解2に対応する1対1解説 -->
+  <div class="mc-step-explain">
+    <ol>
+      <li>2段目のディスペンサーの上面に向かって、しゃがみながら3段目の<strong>産卵用ホッパー</strong>を繋げる。</li>
+      <li>ハーフブロックの周囲（左右・手前）を3段目までガラスで囲い、ハーフブロックの真上（3段目）に<strong>溶岩を1杯</strong>入れ、溶岩の真上（4段目）にもガラスでフタをする。</li>
+      <li>産卵用ホッパーの上（4段目）の4方向をガラスで囲って1×1マスの小部屋を作り、中に<strong>親ニワトリ（5〜10羽ほど）</strong>を入れて上にフタをすれば完成。</li>
+    </ol>
+  </div>
+
+  <!-- 【画像挿入アイデア: 4段目の親ニワトリ部屋に種でニワトリを誘導、または卵を投げ入れているスクショ】 -->
+
+  <!-- パーツ6: 動作確認＆トラブル対処 -->
+  <h2>動作確認とよくあるトラブル</h2>
+  <ul class="mc-simple-list">
+    <li><strong>動作確認：</strong>産卵用ホッパーに試しに卵を1個落とすと、ディスペンサーから「カチッ」と発射されてハーフブロック上に割れる音（確率でヒヨコ誕生）がすれば成功です。</li>
+  </ul>
+
+  <div class="mc-table-scroll">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>起きている症状</th>
+          <th>原因と直し方</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>卵が発射されずディスペンサーに溜まる</td>
+          <td>コンパレーターの先端ランプが消えているか、リピーター2個の向きが逆です。ランプを赤く点灯させ、向きを図と照合してください。</td>
+        </tr>
+        <tr>
+          <td>焼き鳥がなかなかチェストに増えない</td>
+          <td>ヒヨコが大人になるまで約20分かかります。親ニワトリを増やす（10〜20羽程度）と卵のペースが上がり効率が良くなります。</td>
+        </tr>
+        <tr>
+          <td>ヒヨコがすぐ死んでしまう</td>
+          <td>ハーフブロックが「上付き」になっているか、通常のフルブロックになっています。必ずホッパーのすぐ上に「下付きハーフブロック」を置いてください。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- パーツ7: 拡張・アレンジのヒント -->
+  <h2>拡張・アレンジのヒント</h2>
+  <ul class="mc-simple-list">
+    <li><strong>親ニワトリを簡単に増やすコツ：</strong>外からニワトリを連れてこなくても、手持ちの卵を4段目の小部屋へ投げ込むだけで簡単に親ニワトリを増やせます（種を与えて繁殖させてもOK）。</li>
+    <li><strong>羽根の活用先：</strong>副産物の羽根は矢師の村人とのエメラルド交易や、矢のクラフト材料としてそのまま役立ちます。</li>
+  </ul>
+
+  <!-- 軽量3Dビューア スクリプト -->
+  <script>
+    (function () {
+      const root = document.currentScript.closest(".mc-guide-wrap");
+      if (!root) return;
+      const box = root.querySelector(".mc-3d-box");
+      if (!box) return;
+
+      const BLOCKS = [
+        // 1段目：回収チェスト・回収ホッパー・回路土台
+        { id: "chest", x: 2, y: 0, z: 4, layer: 1, type: "chest", shortLabel: "回収チェスト", title: "1段目：回収チェスト", desc: "焼き鳥と羽根が自動で溜まります。" },
+        { id: "h_out", x: 2, y: 0, z: 3, layer: 1, type: "hopper", dir: "front", shortLabel: "回収ホッパー↓", title: "1段目：回収ホッパー", desc: "手前のチェストへ向けてしゃがみながら接続します。" }
+      ];
+      for (let x = 0; x <= 2; x++) {
+        for (let z = 0; z <= 2; z++) {
+          BLOCKS.push({
+            id: "t1_" + x + "_" + z, x, y: 0, z, layer: 1, type: "block",
+            shortLabel: "", title: "1段目：回路土台", desc: "2段目のディスペンサーと回路を載せる土台です。"
+          });
+        }
+      }
+
+      // 2段目：ハーフブロック・ディスペンサー・自動発射回路・処理室ガラス
+      BLOCKS.push(
+        { id: "slab", x: 2, y: 1, z: 3, layer: 2, type: "slab", shortLabel: "下ハーフ", title: "2段目：下付きハーフブロック", desc: "ヒヨコが立つ床です。背が低いため上の溶岩に触れず、成長すると焼けてアイテム化します。" },
+        { id: "disp", x: 2, y: 1, z: 2, layer: 2, type: "disp", shortLabel: "ディスペンサー", title: "2段目：ディスペンサー（手前向き）", desc: "卵をハーフブロック上へ向けて発射します。" },
+        { id: "comp", x: 2, y: 1, z: 1, layer: 2, type: "comp", shortLabel: "コンパレ(ON)", title: "2段目：コンパレーター（奥向き・減算ON）", desc: "卵が入ると検知します。設置後に1回押して先端のランプを点灯させてください。" },
+        { id: "rs_b", x: 2, y: 1, z: 0, layer: 2, type: "block", shortLabel: "", title: "2段目：不透過ブロック", desc: "コンパレーターの信号を左のリピーターへ伝えます。" },
+        { id: "rep1", x: 1, y: 1, z: 0, layer: 2, type: "rep", shortLabel: "", title: "2段目：リピーター（左向き←）", desc: "信号を増幅して左のダストへ送ります。" },
+        { id: "d1", x: 0, y: 1, z: 0, layer: 2, type: "dust", shortLabel: "", title: "2段目：ダスト", desc: "回路配線です。" },
+        { id: "d2", x: 0, y: 1, z: 1, layer: 2, type: "dust", shortLabel: "自動発射回路", title: "2段目：ダスト", desc: "信号をコンパレーター側面と手前リピーターへ分岐します。" },
+        { id: "d3", x: 1, y: 1, z: 1, layer: 2, type: "dust", shortLabel: "", title: "2段目：ダスト", desc: "コンパレーター側面へ戻して連射させます。" },
+        { id: "d4", x: 0, y: 1, z: 2, layer: 2, type: "dust", shortLabel: "", title: "2段目：ダスト", desc: "手前のリピーターへ繋ぎます。" },
+        { id: "rep2", x: 1, y: 1, z: 2, layer: 2, type: "rep", shortLabel: "", title: "2段目：リピーター（右向き→）", desc: "ディスペンサーへ確実に給電します。" },
+        { id: "g2_l", x: 1, y: 1, z: 3, layer: 2, type: "glass", shortLabel: "", title: "2段目：処理室ガラス", desc: "ヒヨコが飛び出さないように囲います。" },
+        { id: "g2_r", x: 3, y: 1, z: 3, layer: 2, type: "glass", shortLabel: "", title: "2段目：処理室ガラス", desc: "ヒヨコが飛び出さないように囲います。" },
+        { id: "g2_f", x: 2, y: 1, z: 4, layer: 2, type: "glass", shortLabel: "", title: "2段目：手前ガラス", desc: "ガラスなので下のチェストが開きます。" }
+      );
+
+      // 3段目：産卵ホッパー・溶岩源・ガラス囲い
+      BLOCKS.push(
+        { id: "h_in", x: 2, y: 2, z: 2, layer: 3, type: "hopper", dir: "down", shortLabel: "産卵ホッパー↓", title: "3段目：産卵用ホッパー（下向き）", desc: "2段目のディスペンサーの上面に向かってしゃがみながら繋げます。" },
+        { id: "lava", x: 2, y: 2, z: 3, layer: 3, type: "lava", shortLabel: "溶岩（調理室）", title: "3段目：溶岩源", desc: "ハーフブロックの真上に1杯入れます。大人になったニワトリだけを自動で調理します。" },
+        { id: "g3_l", x: 1, y: 2, z: 3, layer: 3, type: "glass", shortLabel: "", title: "3段目：調理室ガラス", desc: "溶岩を囲うガラスです。" },
+        { id: "g3_r", x: 3, y: 2, z: 3, layer: 3, type: "glass", shortLabel: "", title: "3段目：調理室ガラス", desc: "溶岩を囲うガラスです。" },
+        { id: "g3_f", x: 2, y: 2, z: 4, layer: 3, type: "glass", shortLabel: "", title: "3段目：調理室手前ガラス", desc: "溶岩を囲うガラスです。" }
+      );
+
+      // 4段目：親ニワトリ部屋＋溶岩のフタ
+      BLOCKS.push(
+        { id: "chick", x: 2, y: 3, z: 2, layer: 4, type: "chicken", shortLabel: "親ニワトリ部屋", title: "4段目：親ニワトリ部屋", desc: "産卵ホッパーの上に親ニワトリを数羽入れます。" },
+        { id: "g4_b", x: 2, y: 3, z: 1, layer: 4, type: "glass", shortLabel: "", title: "4段目：親部屋ガラス", desc: "ニワトリが逃げないように囲います。" },
+        { id: "g4_l", x: 1, y: 3, z: 2, layer: 4, type: "glass", shortLabel: "", title: "4段目：親部屋ガラス", desc: "ニワトリが逃げないように囲います。" },
+        { id: "g4_r", x: 3, y: 3, z: 2, layer: 4, type: "glass", shortLabel: "", title: "4段目：親部屋ガラス", desc: "ニワトリが逃げないように囲います。" },
+        { id: "g4_f", x: 2, y: 3, z: 3, layer: 4, type: "glass", shortLabel: "", title: "4段目：溶岩のフタ＆仕切り", desc: "溶岩の真上を塞ぎ、親ニワトリが溶岩に落ちるのを防ぎます。" }
+      );
+
+      const LAYER_NOTES = {
+        1: { title: "1段目：回収チェスト・ホッパー・土台を置く", body: "手前に回収チェストとホッパーを繋ぎ、後ろ側に3×3マスの土台ブロックを敷きます。" },
+        2: { title: "2段目：ハーフブロック・ディスペンサー・回路を組む", body: "回収ホッパー上に下付きハーフブロック、奥に手前向きディスペンサーを置き、減算ONのコンパレーターで自動発射回路を組みます。" },
+        3: { title: "3段目：産卵ホッパーと溶岩の調理室を作る", body: "ディスペンサー上に産卵ホッパーを繋ぎ、ハーフブロックの周囲をガラスで囲って真上に溶岩を1杯入れます。" },
+        4: { title: "4段目：親ニワトリ部屋を作って完成", body: "溶岩の上をガラスで塞ぎ、産卵ホッパーの周囲をガラスで囲って親ニワトリを入れれば完成です。" }
+      };
+
+      const canvas = box.querySelector(".mc-3d-canvas");
+      const ctx = canvas.getContext("2d");
+      const slider = box.querySelector(".js-layer-slider");
+      const readout = box.querySelector(".js-layer-readout");
+      const btnPrev = box.querySelector(".js-layer-prev");
+      const btnNext = box.querySelector(".js-layer-next");
+      const btnLabels = box.querySelector(".js-toggle-labels");
+      const infoTitle = box.querySelector(".js-info-title");
+      const infoBody = box.querySelector(".js-info-body");
+      const viewBtns = Array.from(box.querySelectorAll(".js-view-btn"));
+
+      const MIN_LAYER = 1, MAX_LAYER = 4;
+      const CENTER = { x: 1.5, y: 1.5, z: 2.0 };
+      const SPAN = 6.2;
+
+      const state = {
+        maxLayer: MAX_LAYER,
+        showLabels: true,
+        selectedId: null,
+        yaw: -0.62,
+        pitch: 0.40,
+        targetYaw: -0.62,
+        targetPitch: 0.40,
+        zoom: 1.0,
+        dragging: false,
+        dragMoved: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      const PALETTE = {
+        block:   { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", bottom: "#64748b", stroke: "#475569" },
+        slab:    { top: "#cbd5e1", front: "#94a3b8", side: "#64748b", bottom: "#475569", stroke: "#334155" },
+        glass:   { top: "rgba(186,230,253,0.34)", front: "rgba(125,211,252,0.24)", side: "rgba(56,189,248,0.24)", bottom: "rgba(56,189,248,0.24)", stroke: "#0284c7" },
+        lava:    { top: "#fb923c", front: "#ea580c", side: "#c2410c", bottom: "#9a3412", stroke: "#7c2d12" },
+        disp:    { top: "#64748b", front: "#334155", side: "#475569", bottom: "#1e293b", stroke: "#0f172a" },
+        hopper:  { top: "#94a3b8", front: "#64748b", side: "#475569", bottom: "#334155", stroke: "#1e293b" },
+        chest:   { top: "#f59e0b", front: "#d97706", side: "#b45309", bottom: "#92400e", stroke: "#78350f" },
+        comp:    { top: "#fca5a5", front: "#ef4444", side: "#dc2626", bottom: "#991b1b", stroke: "#7f1d1d" },
+        rep:     { top: "#f87171", front: "#dc2626", side: "#b91c1c", bottom: "#7f1d1d", stroke: "#7f1d1d" },
+        dust:    { top: "#ef4444", front: "#dc2626", side: "#b91c1c", bottom: "#991b1b", stroke: "#7f1d1d" },
+        chicken: { top: "#ffffff", front: "#f8fafc", side: "#e2e8f0", bottom: "#cbd5e1", stroke: "#64748b" }
+      };
+
+      let hitPolygons = [];
+
+      function project(px, py, pz, w, h) {
+        const x0 = px - CENTER.x, y0 = py - CENTER.y, z0 = pz - CENTER.z;
+        const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+        const x1 = x0 * cy - z0 * sy, z1 = x0 * sy + z0 * cy;
+        const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+        const y2 = y0 * cp - z1 * sp, z2 = y0 * sp + z1 * cp;
+        const baseScale = (Math.min(w, h) * 0.74 / SPAN) * state.zoom;
+        const camDist = 19;
+        const persp = camDist / (camDist - z2);
+        return { sx: w * 0.5 + x1 * baseScale * persp, sy: h * 0.54 - y2 * baseScale * persp, depth: z2 };
+      }
+
+      function makeBoxFaces(b, col, meta, extra) {
+        const v = [
+          [b.x0, b.y0, b.z0], [b.x1, b.y0, b.z0], [b.x1, b.y1, b.z0], [b.x0, b.y1, b.z0],
+          [b.x0, b.y0, b.z1], [b.x1, b.y0, b.z1], [b.x1, b.y1, b.z1], [b.x0, b.y1, b.z1]
+        ];
+        const defs = [
+          { idx: [3, 2, 6, 7], color: col.top },
+          { idx: [4, 5, 6, 7], color: col.front },
+          { idx: [1, 0, 3, 2], color: col.side },
+          { idx: [5, 1, 2, 6], color: col.side },
+          { idx: [0, 4, 7, 3], color: col.side },
+          { idx: [0, 1, 5, 4], color: col.bottom }
+        ];
+        return defs.map((d) => ({ pts: d.idx.map((i) => v[i]), color: d.color, stroke: col.stroke, block: meta, extra: extra || null }));
+      }
+
+      function buildBlockFaces(block) {
+        const cx = block.x, cy = block.y, cz = block.z;
+        const col = PALETTE[block.type] || PALETTE.block;
+        const faces = [];
+
+        if (block.type === "slab") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.5, x1: cx + 0.5, y0: cy - 0.5, y1: cy, z0: cz - 0.5, z1: cz + 0.5 }, col, block));
+        } else if (block.type === "chest") {
+          const p = 0.06;
+          faces.push(...makeBoxFaces({ x0: cx - 0.5 + p, x1: cx + 0.5 - p, y0: cy - 0.5, y1: cy + 0.5 - p * 1.4, z0: cz - 0.5 + p, z1: cz + 0.5 - p }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.09, x1: cx + 0.09, y0: cy + 0.02, y1: cy + 0.22, z0: cz + 0.5 - p - 0.02, z1: cz + 0.5 - p + 0.05 }, { top: "#fef08a", front: "#facc15", side: "#eab308", bottom: "#ca8a04", stroke: "#854d0e" }, block, "detail"));
+        } else if (block.type === "hopper") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.48, x1: cx + 0.48, y0: cy + 0.08, y1: cy + 0.48, z0: cz - 0.48, z1: cz + 0.48 }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.26, x1: cx + 0.26, y0: cy - 0.24, y1: cy + 0.08, z0: cz - 0.26, z1: cz + 0.26 }, col, block));
+          const spoutCol = { top: "#38bdf8", front: "#0284c7", side: "#0369a1", bottom: "#075985", stroke: "#0c4a6e" };
+          if (block.dir === "front") faces.push(...makeBoxFaces({ x0: cx - 0.13, x1: cx + 0.13, y0: cy - 0.22, y1: cy + 0.02, z0: cz + 0.24, z1: cz + 0.52 }, spoutCol, block));
+          else faces.push(...makeBoxFaces({ x0: cx - 0.14, x1: cx + 0.14, y0: cy - 0.5, y1: cy - 0.24, z0: cz - 0.14, z1: cz + 0.14 }, spoutCol, block));
+        } else if (block.type === "chicken") {
+          // 簡易ニワトリ造形（白い体＋黄色いくちばし）
+          faces.push(...makeBoxFaces({ x0: cx - 0.26, x1: cx + 0.26, y0: cy - 0.42, y1: cy + 0.06, z0: cz - 0.30, z1: cz + 0.26 }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.16, x1: cx + 0.16, y0: cy + 0.02, y1: cy + 0.36, z0: cz + 0.06, z1: cz + 0.34 }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.10, x1: cx + 0.10, y0: cy + 0.10, y1: cy + 0.22, z0: cz + 0.32, z1: cz + 0.46 }, { top: "#fde047", front: "#eab308", side: "#ca8a04", bottom: "#a16207", stroke: "#713f12" }, block, "detail"));
+        } else if (block.type === "comp" || block.type === "rep") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.48, x1: cx + 0.48, y0: cy - 0.5, y1: cy - 0.34, z0: cz - 0.48, z1: cz + 0.48 }, PALETTE.block, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.16, x1: cx + 0.16, y0: cy - 0.34, y1: cy - 0.12, z0: cz - 0.16, z1: cz + 0.16 }, col, block, "detail"));
+        } else if (block.type === "dust") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.34, x1: cx + 0.34, y0: cy - 0.5, y1: cy - 0.40, z0: cz - 0.34, z1: cz + 0.34 }, col, block));
+        } else if (block.type === "lava") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.48, x1: cx + 0.48, y0: cy - 0.48, y1: cy + 0.36, z0: cz - 0.48, z1: cz + 0.48 }, col, block));
+        } else {
+          faces.push(...makeBoxFaces({ x0: cx - 0.5, x1: cx + 0.5, y0: cy - 0.5, y1: cy + 0.5, z0: cz - 0.5, z1: cz + 0.5 }, col, block));
+        }
+        return faces;
+      }
+
+      function render() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        if (!w || !h) return;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const yFloor = -0.5;
+        ctx.save();
+        ctx.strokeStyle = "rgba(100,116,139,0.24)";
+        ctx.lineWidth = 1;
+        for (let gx = -1; gx <= 5; gx++) {
+          const a = project(gx - 0.5, yFloor, -1.5, w, h);
+          const b = project(gx - 0.5, yFloor, 5.5, w, h);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+        for (let gz = -1; gz <= 6; gz++) {
+          const a = project(-1.5, yFloor, gz - 0.5, w, h);
+          const b = project(4.5, yFloor, gz - 0.5, w, h);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+        const fLbl = project(CENTER.x, yFloor, 5.1, w, h);
+        ctx.fillStyle = "rgba(71,85,105,0.7)";
+        ctx.font = "700 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("▲ 正面（チェスト側）", fLbl.sx, fLbl.sy + 4);
+        ctx.restore();
+
+        const visible = BLOCKS.filter((b) => b.layer <= state.maxLayer);
+        const allFaces = [];
+        visible.forEach((b) => {
+          buildBlockFaces(b).forEach((f) => {
+            const proj = f.pts.map((p) => project(p[0], p[1], p[2], w, h));
+            const avgDepth = proj.reduce((acc, p) => acc + p.depth, 0) / proj.length;
+            const bias = f.extra === "detail" ? 0.08 : (b.type === "glass" ? 0.06 : 0);
+            allFaces.push({ proj, depth: avgDepth + bias, color: f.color, stroke: f.stroke, block: f.block });
+          });
+        });
+        allFaces.sort((a, b) => a.depth - b.depth);
+
+        hitPolygons = [];
+        allFaces.forEach((f) => {
+          const isSel = state.selectedId === f.block.id;
+          const isTop = f.block.layer === state.maxLayer && state.maxLayer < MAX_LAYER;
+          ctx.beginPath();
+          ctx.moveTo(f.proj[0].sx, f.proj[0].sy);
+          for (let i = 1; i < f.proj.length; i++) ctx.lineTo(f.proj[i].sx, f.proj[i].sy);
+          ctx.closePath();
+          ctx.fillStyle = f.color;
+          ctx.fill();
+          ctx.strokeStyle = isSel ? "#22c55e" : (isTop ? "#facc15" : f.stroke);
+          ctx.lineWidth = isSel ? 2.4 : (isTop ? 1.8 : 1.0);
+          ctx.stroke();
+          if (f.block.type !== "glass") {
+            hitPolygons.push({ proj: f.proj, block: f.block });
+          }
+        });
+
+        if (state.showLabels) {
+          visible.forEach((b) => {
+            if (!b.shortLabel) return;
+            const anchor = project(b.x, b.y, b.z, w, h);
+            const sideDir = b.x <= 1 ? -1 : 1;
+            const lx = Math.max(54, Math.min(w - 54, anchor.sx + sideDir * 96 * state.zoom));
+            const ly = anchor.sy;
+            ctx.save();
+            ctx.strokeStyle = "rgba(30,41,59,0.5)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(anchor.sx, anchor.sy); ctx.lineTo(lx, ly); ctx.stroke();
+            ctx.font = "700 11px sans-serif";
+            const tw = ctx.measureText(b.shortLabel).width;
+            const bw = tw + 14, bh = 22;
+            ctx.fillStyle = state.selectedId === b.id ? "#166534" : "rgba(15,23,42,0.84)";
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, 5);
+            else ctx.rect(lx - bw / 2, ly - bh / 2, bw, bh);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(b.shortLabel, lx, ly + 0.5);
+            ctx.restore();
+          });
+        }
+      }
+
+      function tick() {
+        if (!state.dragging) {
+          const dy = state.targetYaw - state.yaw, dp = state.targetPitch - state.pitch;
+          if (Math.abs(dy) > 0.002 || Math.abs(dp) > 0.002) {
+            state.yaw += dy * 0.16; state.pitch += dp * 0.16; render();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function pointInPoly(px, py, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i].sx, yi = poly[i].sy, xj = poly[j].sx, yj = poly[j].sy;
+          if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 0.0001) + xi)) inside = !inside;
+        }
+        return inside;
+      }
+
+      function updateInfo() {
+        if (state.selectedId) {
+          const blk = BLOCKS.find((b) => b.id === state.selectedId && b.layer <= state.maxLayer);
+          if (blk) { infoTitle.textContent = "選択中：" + blk.title; infoBody.textContent = blk.desc; return; }
+          state.selectedId = null;
+        }
+        const note = LAYER_NOTES[state.maxLayer];
+        infoTitle.textContent = note.title;
+        infoBody.textContent = note.body;
+      }
+
+      function setLayer(val) {
+        state.maxLayer = Math.max(MIN_LAYER, Math.min(MAX_LAYER, Number(val)));
+        slider.value = String(state.maxLayer);
+        readout.textContent = state.maxLayer === MAX_LAYER ? "4段目まで（完成）" : state.maxLayer + "段目まで表示";
+        btnPrev.disabled = state.maxLayer <= MIN_LAYER;
+        btnNext.disabled = state.maxLayer >= MAX_LAYER;
+        state.selectedId = null;
+        updateInfo();
+        render();
+      }
+
+      slider.addEventListener("input", (e) => setLayer(e.target.value));
+      btnPrev.addEventListener("click", () => setLayer(state.maxLayer - 1));
+      btnNext.addEventListener("click", () => setLayer(state.maxLayer + 1));
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const presets = { iso: [-0.62, 0.40], front: [0, 0.16], back: [Math.PI, 0.30], top: [0, 1.42] };
+          const p = presets[btn.dataset.view];
+          if (!p) return;
+          state.targetYaw = p[0]; state.targetPitch = p[1];
+          viewBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      btnLabels.addEventListener("click", () => {
+        state.showLabels = !state.showLabels;
+        btnLabels.classList.toggle("active", state.showLabels);
+        btnLabels.textContent = state.showLabels ? "ラベル表示：ON" : "ラベル表示：OFF";
+        render();
+      });
+
+      box.querySelector(".js-zoom-in").addEventListener("click", () => { state.zoom = Math.min(1.6, state.zoom + 0.15); render(); });
+      box.querySelector(".js-zoom-out").addEventListener("click", () => { state.zoom = Math.max(0.65, state.zoom - 0.15); render(); });
+
+      function pDown(x, y) { state.dragging = true; state.dragMoved = false; state.lastX = x; state.lastY = y; }
+      function pMove(x, y) {
+        if (!state.dragging) return;
+        const dx = x - state.lastX, dy = y - state.lastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) state.dragMoved = true;
+        state.lastX = x; state.lastY = y;
+        state.yaw += dx * 0.012;
+        state.pitch = Math.max(-0.2, Math.min(1.48, state.pitch + dy * 0.012));
+        state.targetYaw = state.yaw; state.targetPitch = state.pitch;
+        viewBtns.forEach((b) => b.classList.remove("active"));
+        render();
+      }
+      function pUp(x, y) {
+        if (!state.dragging) return;
+        state.dragging = false;
+        if (!state.dragMoved) {
+          const rect = canvas.getBoundingClientRect();
+          const px = x - rect.left, py = y - rect.top;
+          let picked = null;
+          for (let i = hitPolygons.length - 1; i >= 0; i--) {
+            if (pointInPoly(px, py, hitPolygons[i].proj)) { picked = hitPolygons[i].block; break; }
+          }
+          state.selectedId = picked ? picked.id : null;
+          updateInfo(); render();
+        }
+      }
+
+      canvas.addEventListener("mousedown", (e) => pDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => pMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", (e) => pUp(e.clientX, e.clientY));
+      canvas.addEventListener("touchstart", (e) => { if (e.touches.length === 1) pDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      canvas.addEventListener("touchmove", (e) => { if (e.touches.length === 1) pMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      canvas.addEventListener("touchend", (e) => { if (e.changedTouches.length === 1) pUp(e.changedTouches[0].clientX, e.changedTouches[0].clientY); });
+      canvas.addEventListener("wheel", (e) => { e.preventDefault(); state.zoom = Math.max(0.65, Math.min(1.6, state.zoom + (e.deltaY > 0 ? -0.08 : 0.08))); render(); }, { passive: false });
+      window.addEventListener("resize", render);
+
+      setLayer(MAX_LAYER);
+      tick();
+    })();
+  </script>
+</div>
