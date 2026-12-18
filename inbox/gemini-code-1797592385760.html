@@ -1,0 +1,1092 @@
+<div class="mc-guide-wrap">
+  <style>
+    .mc-guide-wrap {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      color: #222222;
+      line-height: 1.7;
+      font-size: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    .mc-guide-wrap *,
+    .mc-guide-wrap *::before,
+    .mc-guide-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    /* SWELL見出し装飾の打ち消しと独自スタイル */
+    .mc-guide-wrap h2,
+    .mc-guide-wrap h3 {
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: #1e293b !important;
+      line-height: 1.4 !important;
+    }
+    .mc-guide-wrap h2::before,
+    .mc-guide-wrap h2::after,
+    .mc-guide-wrap h3::before,
+    .mc-guide-wrap h3::after {
+      content: none !important;
+      display: none !important;
+    }
+    .mc-guide-wrap h2 {
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      border-left: 5px solid #2e7d32 !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+      padding: 6px 0 6px 12px !important;
+      margin: 36px 0 16px !important;
+    }
+    .mc-guide-wrap h3 {
+      font-size: 17px !important;
+      font-weight: 700 !important;
+      background-color: #f1f5f9 !important;
+      border-left: 4px solid #475569 !important;
+      padding: 8px 12px !important;
+      margin: 24px 0 12px !important;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* パーツ1: クイック概要カード */
+    .mc-guide-wrap .mc-spec-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0 24px;
+    }
+    .mc-guide-wrap .mc-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .mc-guide-wrap .mc-spec-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+    .mc-guide-wrap .mc-spec-label {
+      display: block;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .mc-guide-wrap .mc-spec-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .mc-guide-wrap .mc-spec-note {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    /* 軽量3D完成図ビューア */
+    .mc-guide-wrap .mc-3d-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px 0 28px;
+    }
+    .mc-guide-wrap .mc-3d-stage {
+      position: relative;
+      width: 100%;
+      height: 370px;
+      background: radial-gradient(circle at 50% 35%, #f1f5f9 0%, #e2e8f0 100%);
+      border-bottom: 1px solid #cbd5e1;
+      user-select: none;
+    }
+    .mc-guide-wrap canvas.mc-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .mc-guide-wrap canvas.mc-3d-canvas:active {
+      cursor: grabbing;
+    }
+    .mc-guide-wrap .mc-3d-hint {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .mc-guide-wrap .mc-3d-zoom {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      gap: 4px;
+    }
+    .mc-guide-wrap .mc-3d-icon-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .mc-guide-wrap .mc-3d-controls {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mc-guide-wrap .mc-3d-layer-bar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .mc-guide-wrap .mc-3d-layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .mc-guide-wrap .mc-3d-layer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .mc-guide-wrap .mc-3d-layer-title span {
+      color: #2e7d32;
+    }
+    .mc-guide-wrap .mc-3d-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .mc-guide-wrap .mc-3d-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .mc-guide-wrap .mc-3d-btn.active {
+      background: #2e7d32;
+      border-color: #2e7d32;
+      color: #ffffff;
+    }
+    .mc-guide-wrap .mc-3d-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .mc-guide-wrap .mc-3d-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mc-guide-wrap .mc-3d-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #2e7d32;
+      cursor: pointer;
+    }
+    .mc-guide-wrap .mc-3d-edge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .mc-guide-wrap .mc-3d-view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mc-guide-wrap .mc-3d-info {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-left: 4px solid #2e7d32;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .mc-guide-wrap .mc-3d-info-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #14532d;
+    }
+    .mc-guide-wrap .mc-3d-info-body {
+      margin: 0;
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    /* テーブル共通 */
+    .mc-guide-wrap .mc-table-scroll {
+      overflow-x: auto;
+      margin: 12px 0 20px;
+    }
+    .mc-guide-wrap table.mc-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 14px;
+      margin: 0 !important;
+    }
+    .mc-guide-wrap table.mc-table th,
+    .mc-guide-wrap table.mc-table td {
+      border: 1px solid #cbd5e1 !important;
+      padding: 8px 10px !important;
+      text-align: left;
+      vertical-align: top;
+      background: transparent;
+    }
+    .mc-guide-wrap table.mc-table th {
+      background: #e2e8f0 !important;
+      font-weight: 700;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    /* 注意点ボックス */
+    .mc-guide-wrap .mc-warn-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 16px 0 24px;
+    }
+    .mc-guide-wrap .mc-warn-title {
+      font-weight: 700;
+      color: #92400e;
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-warn-box ul {
+      margin: 0 !important;
+      padding-left: 20px !important;
+    }
+    .mc-guide-wrap .mc-warn-box li {
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: #451a03;
+    }
+
+    /* 仕組みボックス */
+    .mc-guide-wrap .mc-mech-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 12px 0 20px;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-mech-box p {
+      margin: 0;
+    }
+
+    /* 2D図解ブロック＋1対1解説ブロック */
+    .mc-guide-wrap .mc-diagram-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 14px 0 10px;
+    }
+    .mc-guide-wrap .mc-diagram-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      margin: 0 0 10px;
+    }
+    .mc-guide-wrap .mc-diagram-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .mc-guide-wrap .mc-grid {
+      display: grid;
+      gap: 2px;
+      background: #94a3b8;
+      border: 2px solid #475569;
+      width: max-content;
+      margin: 0 auto;
+    }
+    .mc-guide-wrap .mc-cell {
+      width: 58px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      user-select: none;
+    }
+    .mc-guide-wrap .mc-row-label {
+      width: 48px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+    }
+    .mc-guide-wrap .c-air { background: #ffffff; color: #cbd5e1; }
+    .mc-guide-wrap .c-block { background: #cbd5e1; color: #1e293b; }
+    .mc-guide-wrap .c-sand { background: #fef08a; color: #713f12; }
+    .mc-guide-wrap .c-water { background: #0ea5e9; color: #ffffff; }
+    .mc-guide-wrap .c-cane { background: #84cc16; color: #1a2e05; }
+    .mc-guide-wrap .c-piston { background: #a16207; color: #fefce8; }
+    .mc-guide-wrap .c-obs { background: #334155; color: #f8fafc; }
+    .mc-guide-wrap .c-rs { background: #ef4444; color: #ffffff; }
+    .mc-guide-wrap .c-glass { background: #e0f2fe; color: #0369a1; }
+    .mc-guide-wrap .c-hopper { background: #475569; color: #ffffff; }
+    .mc-guide-wrap .c-chest { background: #d97706; color: #ffffff; }
+
+    .mc-guide-wrap .mc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #475569;
+      justify-content: center;
+    }
+    .mc-guide-wrap .mc-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mc-guide-wrap .mc-swatch {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #64748b;
+      display: inline-block;
+    }
+
+    .mc-guide-wrap .mc-step-explain {
+      background: #f8fafc;
+      border-left: 3px solid #2e7d32;
+      padding: 12px 14px;
+      margin: 0 0 22px;
+      border-radius: 0 6px 6px 0;
+      font-size: 15px;
+    }
+    .mc-guide-wrap .mc-step-explain ol,
+    .mc-guide-wrap .mc-step-explain ul {
+      margin: 0 !important;
+      padding-left: 20px !important;
+    }
+    .mc-guide-wrap .mc-step-explain li {
+      margin-bottom: 6px;
+    }
+    .mc-guide-wrap .mc-step-explain li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* パーツ6・7 */
+    .mc-guide-wrap .mc-simple-list {
+      margin: 8px 0 18px !important;
+      padding-left: 22px !important;
+    }
+    .mc-guide-wrap .mc-simple-list li {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .mc-guide-wrap .mc-spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .mc-guide-wrap .mc-3d-stage {
+        height: 310px;
+      }
+      .mc-guide-wrap .mc-cell {
+        width: 46px;
+        height: 36px;
+        font-size: 10px;
+      }
+    }
+  </style>
+
+  <!-- 【画像挿入アイデア: 完成した3連自動サトウキビ収穫機を斜め前から見たスクショ（ガラス越しにサトウキビと水流が見える角度）】 -->
+
+  <!-- パーツ1: クイック概要カード -->
+  <div class="mc-spec-card">
+    <div class="mc-spec-grid">
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">対応エディション・Ver</span>
+        <span class="mc-spec-val">統合版・Java版 共通</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">難易度</span>
+        <span class="mc-spec-val">簡単</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">必要な広さ</span>
+        <span class="mc-spec-val">幅5 × 奥行5 × 高さ5マス（3連）</span>
+      </div>
+      <div class="mc-spec-item">
+        <span class="mc-spec-label">主な特徴</span>
+        <span class="mc-spec-val">本棚・司書交易用の紙を完全自動収穫</span>
+      </div>
+    </div>
+    <p class="mc-spec-note">サトウキビが3マス目まで育つと観察者が検知し、ピストンで自動刈り取りして水流でチェストへ回収します。最大7連までそのまま横へ伸ばせます。</p>
+  </div>
+
+  <!-- パーツ1.5: 3D完成図ビューア -->
+  <h2>3D完成図（回転・段数確認）</h2>
+  <div class="mc-3d-box">
+    <div class="mc-3d-stage">
+      <canvas class="mc-3d-canvas" aria-label="自動サトウキビ収穫機の3D完成図"></canvas>
+      <div class="mc-3d-hint">ドラッグで回転 ／ ブロックをクリックで説明表示</div>
+      <div class="mc-3d-zoom">
+        <button type="button" class="mc-3d-icon-btn js-zoom-out" title="縮小" aria-label="縮小">−</button>
+        <button type="button" class="mc-3d-icon-btn js-zoom-in" title="拡大" aria-label="拡大">＋</button>
+      </div>
+    </div>
+    <div class="mc-3d-controls">
+      <div class="mc-3d-layer-bar">
+        <div class="mc-3d-layer-head">
+          <div class="mc-3d-layer-title">表示段数：<span class="js-layer-readout">5段目まで（完成）</span></div>
+          <div class="mc-3d-btn-group">
+            <button type="button" class="mc-3d-btn js-layer-prev">1段下げる</button>
+            <button type="button" class="mc-3d-btn js-layer-next">1段上げる</button>
+          </div>
+        </div>
+        <div class="mc-3d-slider-row">
+          <span class="mc-3d-edge js-min-edge">1段目</span>
+          <input type="range" class="js-layer-slider" min="1" max="5" step="1" value="5" aria-label="表示する段数">
+          <span class="mc-3d-edge js-max-edge">5段目</span>
+        </div>
+      </div>
+      <div class="mc-3d-view-bar">
+        <div class="mc-3d-btn-group">
+          <button type="button" class="mc-3d-btn active js-view-btn" data-view="iso">ななめ</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="front">正面</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="back">後ろ</button>
+          <button type="button" class="mc-3d-btn js-view-btn" data-view="top">上から</button>
+        </div>
+        <button type="button" class="mc-3d-btn active js-toggle-labels">ラベル表示：ON</button>
+      </div>
+      <div class="mc-3d-info">
+        <p class="mc-3d-info-title js-info-title"></p>
+        <p class="mc-3d-info-body js-info-body"></p>
+      </div>
+      <div class="mc-legend">
+        <span class="mc-legend-item"><span class="mc-swatch c-cane"></span>サトウキビ</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-piston"></span>ピストン</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-obs"></span>観察者</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-rs"></span>ダスト</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-water"></span>水流</span>
+        <span class="mc-legend-item"><span class="mc-swatch c-chest"></span>回収チェスト</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- パーツ2: 必要な材料リスト -->
+  <h2>必要な材料（3連の場合）</h2>
+  <div class="mc-table-scroll">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>アイテム名</th>
+          <th>必要数</th>
+          <th>補足・代用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>サトウキビ</td>
+          <td>3個</td>
+          <td>水辺で採取</td>
+        </tr>
+        <tr>
+          <td>砂（または土）</td>
+          <td>3個</td>
+          <td>サトウキビを植える土台（成長速度は同じ）</td>
+        </tr>
+        <tr>
+          <td>ピストン</td>
+          <td>3個</td>
+          <td>通常のピストン（粘着ピストン不要）</td>
+        </tr>
+        <tr>
+          <td>観察者（オブザーバー）</td>
+          <td>3個</td>
+          <td>ネザークォーツ3個＋丸石18個＋レッドストーン6個</td>
+        </tr>
+        <tr>
+          <td>レッドストーンダスト</td>
+          <td>3個</td>
+          <td>観察者の後ろに並べる</td>
+        </tr>
+        <tr>
+          <td>水入りバケツ</td>
+          <td>1個</td>
+          <td>サトウキビの成長条件＋アイテム運搬を兼用</td>
+        </tr>
+        <tr>
+          <td>ホッパー・チェスト</td>
+          <td>各1個</td>
+          <td>水流で運ばれたサトウキビを回収</td>
+        </tr>
+        <tr>
+          <td>ガラス</td>
+          <td>13個</td>
+          <td>手前の飛び散り防止（チェストの上もガラスにすると開く）</td>
+        </tr>
+        <tr>
+          <td>建築ブロック</td>
+          <td>約25個</td>
+          <td>丸石・石など（回路の土台・囲い用）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- パーツ3: 作る前の注意点ボックス -->
+  <div class="mc-warn-box">
+    <p class="mc-warn-title">⚠️ 作る前の注意点</p>
+    <ul>
+      <li><strong>観察者（オブザーバー）の向き</strong>に注意：顔がある面をサトウキビ側（手前）、赤い点がある面を後ろ（ダスト側）へ向ける。</li>
+      <li>回収チェストの真上は<strong>ガラス（または階段・空洞）</strong>にして、チェストが開くようにする。</li>
+      <li>手前にガラス壁を貼らないと、ピストンで弾かれたサトウキビが外へ飛び散って回収できなくなる。</li>
+    </ul>
+  </div>
+
+  <!-- パーツ4: 仕組みのひとこと解説 -->
+  <h2>この施設の仕組み</h2>
+  <div class="mc-mech-box">
+    <p>サトウキビが3マス目まで育つと、5段目の観察者が検知して後ろのレッドストーンダストへ信号を送ります。その信号が真下のブロック経由で4段目のピストンへ伝わり、2段目から上を刈り取って手前の水流でチェストへ運びます。</p>
+  </div>
+
+  <!-- パーツ5: ステップ別・作り方ガイド -->
+  <h2>作り方手順</h2>
+
+  <h3>ステップ1：回収チェスト・水流・砂を配置する（1〜2段目）</h3>
+
+  <!-- 図解1（平面図：2段目の砂と水流） -->
+  <div class="mc-diagram-card">
+    <p class="mc-diagram-title">【平面図】2段目の砂と水流（上から見た図：幅5 × 奥行4）</p>
+    <div class="mc-diagram-scroll">
+      <div class="mc-grid" style="grid-template-columns: repeat(5, auto);">
+        <div class="mc-cell c-block">壁</div>
+        <div class="mc-cell c-block">壁</div>
+        <div class="mc-cell c-block">壁</div>
+        <div class="mc-cell c-block">壁</div>
+        <div class="mc-cell c-block">壁</div>
+
+        <div class="mc-cell c-block">壁</div>
+        <div class="mc-cell c-sand">砂</div>
+        <div class="mc-cell c-sand">砂</div>
+        <div class="mc-cell c-sand">砂</div>
+        <div class="mc-cell c-block">壁</div>
+
+        <div class="mc-cell c-water">水流<br>(下ホッパー)</div>
+        <div class="mc-cell c-water">←水流</div>
+        <div class="mc-cell c-water">←水流</div>
+        <div class="mc-cell c-water">水源</div>
+        <div class="mc-cell c-block">壁</div>
+
+        <div class="mc-cell c-glass">ガラス<br>(下チェスト)</div>
+        <div class="mc-cell c-glass">ガラス</div>
+        <div class="mc-cell c-glass">ガラス</div>
+        <div class="mc-cell c-glass">ガラス</div>
+        <div class="mc-cell c-block">壁</div>
+      </div>
+    </div>
+    <div class="mc-legend">
+      <span class="mc-legend-item"><span class="mc-swatch c-sand"></span>砂（サトウキビを植える）</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-water"></span>右端に水源→左端の下のホッパーへ流す</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-glass"></span>手前ガラス壁</span>
+    </div>
+  </div>
+  <!-- 図解1に対応する1対1解説 -->
+  <div class="mc-step-explain">
+    <ol>
+      <li>1段目の左手前に<strong>チェスト</strong>を置き、その奥にチェストへ向けてしゃがみながら<strong>ホッパー</strong>を繋げる。</li>
+      <li>2段目の周囲をブロック（手前4マスはガラス）で囲い、ホッパーの1マス右から<strong>砂を3個</strong>並べる。</li>
+      <li>水流溝の<strong>右端に水を流す</strong>と、左端のホッパーの上まで水流が届く。</li>
+    </ol>
+  </div>
+
+  <!-- 【画像挿入アイデア: 1〜2段目にチェスト・ホッパー・砂・水流を配置した状態のスクショ】 -->
+
+  <h3>ステップ2：サトウキビ・ピストン・観察者・ダストを設置する（3〜5段目）</h3>
+
+  <!-- 図解2（断面図：中央列を横から見た図） -->
+  <div class="mc-diagram-card">
+    <p class="mc-diagram-title">【断面図】横から見た構造（左＝後ろ、右＝手前：奥行5 × 高さ5）</p>
+    <div class="mc-diagram-scroll">
+      <div class="mc-grid" style="grid-template-columns: repeat(6, auto);">
+        <div class="mc-cell mc-row-label">5段目</div>
+        <div class="mc-cell c-rs">ダスト</div>
+        <div class="mc-cell c-obs">観察者→<br>(顔は右)</div>
+        <div class="mc-cell c-air">成長検知</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-glass">ガラス</div>
+
+        <div class="mc-cell mc-row-label">4段目</div>
+        <div class="mc-cell c-block">不透過<br>ブロック</div>
+        <div class="mc-cell c-piston">ピストン→<br>(手前向き)</div>
+        <div class="mc-cell c-air">刈り取り</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-glass">ガラス</div>
+
+        <div class="mc-cell mc-row-label">3段目</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-block">壁</div>
+        <div class="mc-cell c-cane">サトウキビ</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-glass">ガラス</div>
+
+        <div class="mc-cell mc-row-label">2段目</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-block">壁</div>
+        <div class="mc-cell c-sand">砂</div>
+        <div class="mc-cell c-water">水流</div>
+        <div class="mc-cell c-glass">ガラス</div>
+
+        <div class="mc-cell mc-row-label">1段目</div>
+        <div class="mc-cell c-air">・</div>
+        <div class="mc-cell c-block">土台</div>
+        <div class="mc-cell c-block">土台</div>
+        <div class="mc-cell c-hopper">ホッパー↓<br>(左端のみ)</div>
+        <div class="mc-cell c-chest">チェスト<br>(左端のみ)</div>
+      </div>
+    </div>
+    <div class="mc-legend">
+      <span class="mc-legend-item"><span class="mc-swatch c-obs"></span>観察者（後ろに赤い点）</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-piston"></span>ピストン</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-rs"></span>レッドストーンダスト</span>
+      <span class="mc-legend-item"><span class="mc-swatch c-cane"></span>サトウキビ</span>
+    </div>
+  </div>
+  <!-- 図解2に対応する1対1解説 -->
+  <div class="mc-step-explain">
+    <ol>
+      <li>3段目の砂の上に<strong>サトウキビを3本</strong>植え、後ろを壁ブロックで塞ぐ。</li>
+      <li>4段目に<strong>ピストンを3個（手前向き）</strong>並べ、その真後ろに<strong>不透過ブロックを3個</strong>置く。</li>
+      <li>5段目のピストンの上に、<strong>観察者を3個（顔が手前・赤い点が後ろ）</strong>置き、後ろのブロックの上に<strong>レッドストーンダストを3個</strong>並べる。</li>
+      <li>最後に手前側を5段目までガラスで覆い、左右の壁も5段目まで伸ばせば完成。</li>
+    </ol>
+  </div>
+
+  <!-- 【画像挿入アイデア: 後ろから見た4〜5段目の回路（不透過ブロックの上にレッドストーンダストが3つ並んでいる様子）のスクショ】 -->
+
+  <!-- パーツ6: 動作確認＆トラブル対処 -->
+  <h2>動作確認とよくあるトラブル</h2>
+  <ul class="mc-simple-list">
+    <li><strong>動作確認：</strong>植えたサトウキビの上に手動でサトウキビを2段重ねて3マス目にすると、即座にピストンが動いて2段目から上が刈られ、手前のチェストに入れば成功です。</li>
+  </ul>
+
+  <div class="mc-table-scroll">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>起きている症状</th>
+          <th>原因と直し方</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>サトウキビが伸びてもピストンが動かない</td>
+          <td>観察者の向きが逆になっています。後ろ側に回って「赤い点」がダスト側を向いているか確認してください。</td>
+        </tr>
+        <tr>
+          <td>サトウキビが外へ飛び散る</td>
+          <td>手前側と左右の壁を5段目までガラス等で塞いでください。上からも飛び出す場合は天井を1段フタすると確実です。</td>
+        </tr>
+        <tr>
+          <td>刈ったサトウキビが砂の上に残る</td>
+          <td>水流式では一部が砂の上に残ることがあります（回収率はおおむね7〜8割）。完全回収にしたい場合は下の拡張ヒントを参照してください。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- パーツ7: 拡張・アレンジのヒント -->
+  <h2>拡張・アレンジのヒント</h2>
+  <ul class="mc-simple-list">
+    <li><strong>7連までそのまま横伸ばし：</strong>水は8マス流れるため、左端のホッパーを含めて<strong>サトウキビ7本分（7連）</strong>まで水流1本でそのまま拡張できます。</li>
+    <li><strong>回収率を100%にする：</strong>砂の1段下にホッパー付きトロッコを走らせる構造にアップグレードすると、砂の上に残ったサトウキビもすべて回収できます。</li>
+  </ul>
+
+  <!-- 軽量3Dビューア スクリプト -->
+  <script>
+    (function () {
+      const root = document.currentScript.closest(".mc-guide-wrap");
+      if (!root) return;
+      const box = root.querySelector(".mc-3d-box");
+      if (!box) return;
+
+      const BLOCKS = [
+        // 1段目：回収チェスト＆ホッパー＋最小土台
+        { id: "chest", x: 0, y: 0, z: 4, layer: 1, type: "chest", shortLabel: "回収チェスト", title: "1段目：回収チェスト", desc: "水流で運ばれたサトウキビが溜まります。" },
+        { id: "hopper", x: 0, y: 0, z: 3, layer: 1, type: "hopper", dir: "front", shortLabel: "ホッパー↓", title: "1段目：回収ホッパー", desc: "手前のチェストに向かってしゃがみながら接続します。" }
+      ];
+      for (let x = 1; x <= 3; x++) {
+        BLOCKS.push({ id: "t1_" + x, x, y: 0, z: 2, layer: 1, type: "block", shortLabel: "", title: "1段目：土台", desc: "砂を支える土台ブロックです。" });
+        BLOCKS.push({ id: "t2_" + x, x, y: 0, z: 3, layer: 1, type: "block", shortLabel: "", title: "1段目：水流の底", desc: "水流を流す溝の底ブロックです。" });
+      }
+
+      // 2段目：砂×3、水流×4、手前ガラス×4、左右と奥の壁
+      for (let x = 1; x <= 3; x++) {
+        BLOCKS.push({ id: "sand_" + x, x, y: 1, z: 2, layer: 2, type: "sand", shortLabel: x === 2 ? "砂×3" : "", title: "2段目：砂（または土）", desc: "サトウキビを植えるブロックです。すぐ手前に水流があるため植えられます。" });
+        BLOCKS.push({ id: "water_" + x, x, y: 1, z: 3, layer: 2, type: "water", shortLabel: x === 3 ? "水源" : "", title: x === 3 ? "2段目：水源" : "2段目：水流", desc: x === 3 ? "右端に水を1杯流します。" : "左のホッパーへ向かってアイテムを運びます。" });
+        BLOCKS.push({ id: "g2_" + x, x, y: 1, z: 4, layer: 2, type: "glass", shortLabel: "", title: "2段目：手前ガラス", desc: "水をせき止めるガラス壁です。" });
+      }
+      BLOCKS.push({ id: "water_0", x: 0, y: 1, z: 3, layer: 2, type: "water", shortLabel: "", title: "2段目：水流の終端", desc: "真下のホッパーへアイテムが吸い込まれます。" });
+      BLOCKS.push({ id: "g2_0", x: 0, y: 1, z: 4, layer: 2, type: "glass", shortLabel: "", title: "2段目：チェスト上のガラス", desc: "ガラスにしておくと下のチェストがそのまま開きます。" });
+      BLOCKS.push({ id: "w2_l", x: 0, y: 1, z: 2, layer: 2, type: "block", shortLabel: "", title: "2段目：左の壁", desc: "囲いブロックです。" });
+      BLOCKS.push({ id: "w2_r1", x: 4, y: 1, z: 2, layer: 2, type: "block", shortLabel: "", title: "2段目：右の壁", desc: "囲いブロックです。" });
+      BLOCKS.push({ id: "w2_r2", x: 4, y: 1, z: 3, layer: 2, type: "block", shortLabel: "", title: "2段目：右の壁", desc: "水をせき止める壁です。" });
+
+      // 3段目：サトウキビ×3、後ろ壁×3、手前ガラス×3
+      for (let x = 1; x <= 3; x++) {
+        BLOCKS.push({ id: "cane_" + x, x, y: 2, z: 2, layer: 3, type: "cane", shortLabel: x === 2 ? "サトウキビ" : "", title: "3段目：サトウキビ（1段目）", desc: "砂の上に植えます。この1段目は残して2段目から上を刈ります。" });
+        BLOCKS.push({ id: "b3_" + x, x, y: 2, z: 1, layer: 3, type: "block", shortLabel: "", title: "3段目：後ろの壁", desc: "ピストンの土台になる壁ブロックです。" });
+        BLOCKS.push({ id: "g3_" + x, x, y: 2, z: 4, layer: 3, type: "glass", shortLabel: "", title: "3段目：手前ガラス", desc: "アイテムの飛び散りを防ぐガラスです。" });
+      }
+
+      // 4段目：ピストン×3、後ろの不透過ブロック×3、手前ガラス×3
+      for (let x = 1; x <= 3; x++) {
+        BLOCKS.push({ id: "piston_" + x, x, y: 3, z: 1, layer: 4, type: "piston", shortLabel: x === 1 ? "ピストン×3" : "", title: "4段目：ピストン（手前向き）", desc: "サトウキビの2段目を手前へ押し出して刈り取ります。" });
+        BLOCKS.push({ id: "rb_" + x, x, y: 3, z: 0, layer: 4, type: "block", shortLabel: "", title: "4段目：回路用ブロック", desc: "上のレッドストーンダストからピストンへ信号を伝える不透過ブロックです。" });
+        BLOCKS.push({ id: "g4_" + x, x, y: 3, z: 4, layer: 4, type: "glass", shortLabel: "", title: "4段目：手前ガラス", desc: "飛び散り防止のガラスです。" });
+      }
+
+      // 5段目：観察者×3、レッドストーンダスト×3、手前ガラス×3
+      for (let x = 1; x <= 3; x++) {
+        BLOCKS.push({ id: "obs_" + x, x, y: 4, z: 1, layer: 5, type: "obs", shortLabel: x === 2 ? "観察者×3" : "", title: "5段目：観察者（オブザーバー）", desc: "顔を手前（サトウキビ側）、赤い点を後ろ（ダスト側）に向けて置きます。" });
+        BLOCKS.push({ id: "dust_" + x, x, y: 4, z: 0, layer: 5, type: "dust", shortLabel: x === 3 ? "ダスト×3" : "", title: "5段目：レッドストーンダスト", desc: "観察者の信号を下のブロック経由でピストンへ伝えます。" });
+        BLOCKS.push({ id: "g5_" + x, x, y: 4, z: 4, layer: 5, type: "glass", shortLabel: "", title: "5段目：手前ガラス", desc: "飛び散り防止のガラスです。" });
+      }
+
+      const LAYER_NOTES = {
+        1: { title: "1段目：回収チェストとホッパーを置く", body: "左手前にチェストを置き、奥側からチェストへ向けてしゃがみながらホッパーを繋げます。" },
+        2: { title: "2段目：砂と水流を配置する", body: "砂を3個並べ、手前の溝の右端に水を流して左のホッパーまで水流が届くようにします。" },
+        3: { title: "3段目：サトウキビを植える", body: "砂の上にサトウキビを3本植え、後ろに壁・手前にガラスを置きます。" },
+        4: { title: "4段目：ピストンと後ろのブロックを置く", body: "後ろの壁の上に手前向きでピストンを3個並べ、その真後ろに不透過ブロックを3個置きます。" },
+        5: { title: "5段目：観察者とダストを置いて完成", body: "ピストンの上に顔が手前を向くように観察者を3個置き、後ろのブロックの上にダストを3個並べれば完成です。" }
+      };
+
+      const canvas = box.querySelector(".mc-3d-canvas");
+      const ctx = canvas.getContext("2d");
+      const slider = box.querySelector(".js-layer-slider");
+      const readout = box.querySelector(".js-layer-readout");
+      const btnPrev = box.querySelector(".js-layer-prev");
+      const btnNext = box.querySelector(".js-layer-next");
+      const btnLabels = box.querySelector(".js-toggle-labels");
+      const infoTitle = box.querySelector(".js-info-title");
+      const infoBody = box.querySelector(".js-info-body");
+      const viewBtns = Array.from(box.querySelectorAll(".js-view-btn"));
+
+      const MIN_LAYER = 1, MAX_LAYER = 5;
+      const CENTER = { x: 2.0, y: 2.0, z: 2.0 };
+      const SPAN = 6.6;
+
+      const state = {
+        maxLayer: MAX_LAYER,
+        showLabels: true,
+        selectedId: null,
+        yaw: -0.58,
+        pitch: 0.38,
+        targetYaw: -0.58,
+        targetPitch: 0.38,
+        zoom: 1.0,
+        dragging: false,
+        dragMoved: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      const PALETTE = {
+        block:  { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", bottom: "#64748b", stroke: "#475569" },
+        sand:   { top: "#fef08a", front: "#fde047", side: "#eab308", bottom: "#ca8a04", stroke: "#854d0e" },
+        water:  { top: "rgba(56,189,248,0.85)", front: "rgba(14,165,233,0.8)", side: "rgba(2,132,199,0.8)", bottom: "rgba(3,105,161,0.8)", stroke: "#0369a1" },
+        glass:  { top: "rgba(186,230,253,0.32)", front: "rgba(125,211,252,0.24)", side: "rgba(56,189,248,0.24)", bottom: "rgba(56,189,248,0.24)", stroke: "#0284c7" },
+        cane:   { top: "#a3e635", front: "#84cc16", side: "#65a30d", bottom: "#4d7c0f", stroke: "#365314" },
+        piston: { top: "#94a3b8", front: "#d97706", side: "#64748b", bottom: "#475569", stroke: "#1e293b" },
+        obs:    { top: "#475569", front: "#334155", side: "#1e293b", bottom: "#0f172a", stroke: "#0f172a" },
+        dust:   { top: "#ef4444", front: "#dc2626", side: "#b91c1c", bottom: "#991b1b", stroke: "#7f1d1d" },
+        hopper: { top: "#94a3b8", front: "#64748b", side: "#475569", bottom: "#334155", stroke: "#1e293b" },
+        chest:  { top: "#f59e0b", front: "#d97706", side: "#b45309", bottom: "#92400e", stroke: "#78350f" }
+      };
+
+      let hitPolygons = [];
+
+      function project(px, py, pz, w, h) {
+        const x0 = px - CENTER.x, y0 = py - CENTER.y, z0 = pz - CENTER.z;
+        const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+        const x1 = x0 * cy - z0 * sy, z1 = x0 * sy + z0 * cy;
+        const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+        const y2 = y0 * cp - z1 * sp, z2 = y0 * sp + z1 * cp;
+        const baseScale = (Math.min(w, h) * 0.74 / SPAN) * state.zoom;
+        const camDist = 19;
+        const persp = camDist / (camDist - z2);
+        return { sx: w * 0.5 + x1 * baseScale * persp, sy: h * 0.54 - y2 * baseScale * persp, depth: z2 };
+      }
+
+      function makeBoxFaces(b, col, meta, extra) {
+        const v = [
+          [b.x0, b.y0, b.z0], [b.x1, b.y0, b.z0], [b.x1, b.y1, b.z0], [b.x0, b.y1, b.z0],
+          [b.x0, b.y0, b.z1], [b.x1, b.y0, b.z1], [b.x1, b.y1, b.z1], [b.x0, b.y1, b.z1]
+        ];
+        const defs = [
+          { idx: [3, 2, 6, 7], color: col.top },
+          { idx: [4, 5, 6, 7], color: col.front },
+          { idx: [1, 0, 3, 2], color: col.side },
+          { idx: [5, 1, 2, 6], color: col.side },
+          { idx: [0, 4, 7, 3], color: col.side },
+          { idx: [0, 1, 5, 4], color: col.bottom }
+        ];
+        return defs.map((d) => ({ pts: d.idx.map((i) => v[i]), color: d.color, stroke: col.stroke, block: meta, extra: extra || null }));
+      }
+
+      function buildBlockFaces(block) {
+        const cx = block.x, cy = block.y, cz = block.z;
+        const col = PALETTE[block.type] || PALETTE.block;
+        const faces = [];
+
+        if (block.type === "chest") {
+          const p = 0.06;
+          faces.push(...makeBoxFaces({ x0: cx - 0.5 + p, x1: cx + 0.5 - p, y0: cy - 0.5, y1: cy + 0.5 - p * 1.4, z0: cz - 0.5 + p, z1: cz + 0.5 - p }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.09, x1: cx + 0.09, y0: cy + 0.02, y1: cy + 0.22, z0: cz + 0.5 - p - 0.02, z1: cz + 0.5 - p + 0.05 }, { top: "#fef08a", front: "#facc15", side: "#eab308", bottom: "#ca8a04", stroke: "#854d0e" }, block, "detail"));
+        } else if (block.type === "hopper") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.48, x1: cx + 0.48, y0: cy + 0.08, y1: cy + 0.48, z0: cz - 0.48, z1: cz + 0.48 }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.26, x1: cx + 0.26, y0: cy - 0.24, y1: cy + 0.08, z0: cz - 0.26, z1: cz + 0.26 }, col, block));
+          faces.push(...makeBoxFaces({ x0: cx - 0.13, x1: cx + 0.13, y0: cy - 0.22, y1: cy + 0.02, z0: cz + 0.24, z1: cz + 0.52 }, { top: "#38bdf8", front: "#0284c7", side: "#0369a1", bottom: "#075985", stroke: "#0c4a6e" }, block));
+        } else if (block.type === "cane") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.22, x1: cx + 0.22, y0: cy - 0.5, y1: cy + 0.5, z0: cz - 0.22, z1: cz + 0.22 }, col, block));
+        } else if (block.type === "obs") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.5, x1: cx + 0.5, y0: cy - 0.5, y1: cy + 0.5, z0: cz - 0.5, z1: cz + 0.5 }, col, block));
+          // 背面の赤い出力点
+          faces.push(...makeBoxFaces({ x0: cx - 0.16, x1: cx + 0.16, y0: cy - 0.16, y1: cy + 0.16, z0: cz - 0.53, z1: cz - 0.48 }, PALETTE.dust, block, "detail"));
+        } else if (block.type === "dust") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.36, x1: cx + 0.36, y0: cy - 0.5, y1: cy - 0.40, z0: cz - 0.36, z1: cz + 0.36 }, col, block));
+        } else if (block.type === "water") {
+          faces.push(...makeBoxFaces({ x0: cx - 0.5, x1: cx + 0.5, y0: cy - 0.5, y1: cy + 0.35, z0: cz - 0.5, z1: cz + 0.5 }, col, block));
+        } else {
+          faces.push(...makeBoxFaces({ x0: cx - 0.5, x1: cx + 0.5, y0: cy - 0.5, y1: cy + 0.5, z0: cz - 0.5, z1: cz + 0.5 }, col, block));
+        }
+        return faces;
+      }
+
+      function render() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        if (!w || !h) return;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const yFloor = -0.5;
+        ctx.save();
+        ctx.strokeStyle = "rgba(100,116,139,0.24)";
+        ctx.lineWidth = 1;
+        for (let gx = -1; gx <= 6; gx++) {
+          const a = project(gx - 0.5, yFloor, -1.5, w, h);
+          const b = project(gx - 0.5, yFloor, 5.5, w, h);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+        for (let gz = -1; gz <= 6; gz++) {
+          const a = project(-1.5, yFloor, gz - 0.5, w, h);
+          const b = project(5.5, yFloor, gz - 0.5, w, h);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+        const fLbl = project(CENTER.x, yFloor, 5.1, w, h);
+        ctx.fillStyle = "rgba(71,85,105,0.7)";
+        ctx.font = "700 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("▲ 正面（チェスト側）", fLbl.sx, fLbl.sy + 4);
+        ctx.restore();
+
+        const visible = BLOCKS.filter((b) => b.layer <= state.maxLayer);
+        const allFaces = [];
+        visible.forEach((b) => {
+          buildBlockFaces(b).forEach((f) => {
+            const proj = f.pts.map((p) => project(p[0], p[1], p[2], w, h));
+            const avgDepth = proj.reduce((acc, p) => acc + p.depth, 0) / proj.length;
+            const bias = f.extra === "detail" ? 0.08 : (b.type === "glass" ? 0.06 : 0);
+            allFaces.push({ proj, depth: avgDepth + bias, color: f.color, stroke: f.stroke, block: f.block });
+          });
+        });
+        allFaces.sort((a, b) => a.depth - b.depth);
+
+        hitPolygons = [];
+        allFaces.forEach((f) => {
+          const isSel = state.selectedId === f.block.id;
+          const isTop = f.block.layer === state.maxLayer && state.maxLayer < MAX_LAYER;
+          ctx.beginPath();
+          ctx.moveTo(f.proj[0].sx, f.proj[0].sy);
+          for (let i = 1; i < f.proj.length; i++) ctx.lineTo(f.proj[i].sx, f.proj[i].sy);
+          ctx.closePath();
+          ctx.fillStyle = f.color;
+          ctx.fill();
+          ctx.strokeStyle = isSel ? "#22c55e" : (isTop ? "#facc15" : f.stroke);
+          ctx.lineWidth = isSel ? 2.4 : (isTop ? 1.8 : 1.0);
+          ctx.stroke();
+          if (f.block.type !== "glass") {
+            hitPolygons.push({ proj: f.proj, block: f.block });
+          }
+        });
+
+        if (state.showLabels) {
+          visible.forEach((b) => {
+            if (!b.shortLabel) return;
+            const anchor = project(b.x, b.y, b.z, w, h);
+            const sideDir = b.x <= 1 ? -1 : 1;
+            const lx = Math.max(54, Math.min(w - 54, anchor.sx + sideDir * 96 * state.zoom));
+            const ly = anchor.sy;
+            ctx.save();
+            ctx.strokeStyle = "rgba(30,41,59,0.5)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(anchor.sx, anchor.sy); ctx.lineTo(lx, ly); ctx.stroke();
+            ctx.font = "700 11px sans-serif";
+            const tw = ctx.measureText(b.shortLabel).width;
+            const bw = tw + 14, bh = 22;
+            ctx.fillStyle = state.selectedId === b.id ? "#166534" : "rgba(15,23,42,0.84)";
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, 5);
+            else ctx.rect(lx - bw / 2, ly - bh / 2, bw, bh);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(b.shortLabel, lx, ly + 0.5);
+            ctx.restore();
+          });
+        }
+      }
+
+      function tick() {
+        if (!state.dragging) {
+          const dy = state.targetYaw - state.yaw, dp = state.targetPitch - state.pitch;
+          if (Math.abs(dy) > 0.002 || Math.abs(dp) > 0.002) {
+            state.yaw += dy * 0.16; state.pitch += dp * 0.16; render();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function pointInPoly(px, py, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i].sx, yi = poly[i].sy, xj = poly[j].sx, yj = poly[j].sy;
+          if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 0.0001) + xi)) inside = !inside;
+        }
+        return inside;
+      }
+
+      function updateInfo() {
+        if (state.selectedId) {
+          const blk = BLOCKS.find((b) => b.id === state.selectedId && b.layer <= state.maxLayer);
+          if (blk) { infoTitle.textContent = "選択中：" + blk.title; infoBody.textContent = blk.desc; return; }
+          state.selectedId = null;
+        }
+        const note = LAYER_NOTES[state.maxLayer];
+        infoTitle.textContent = note.title;
+        infoBody.textContent = note.body;
+      }
+
+      function setLayer(val) {
+        state.maxLayer = Math.max(MIN_LAYER, Math.min(MAX_LAYER, Number(val)));
+        slider.value = String(state.maxLayer);
+        readout.textContent = state.maxLayer === MAX_LAYER ? "5段目まで（完成）" : state.maxLayer + "段目まで表示";
+        btnPrev.disabled = state.maxLayer <= MIN_LAYER;
+        btnNext.disabled = state.maxLayer >= MAX_LAYER;
+        state.selectedId = null;
+        updateInfo();
+        render();
+      }
+
+      slider.addEventListener("input", (e) => setLayer(e.target.value));
+      btnPrev.addEventListener("click", () => setLayer(state.maxLayer - 1));
+      btnNext.addEventListener("click", () => setLayer(state.maxLayer + 1));
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const presets = { iso: [-0.58, 0.38], front: [0, 0.16], back: [Math.PI, 0.28], top: [0, 1.42] };
+          const p = presets[btn.dataset.view];
+          if (!p) return;
+          state.targetYaw = p[0]; state.targetPitch = p[1];
+          viewBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      btnLabels.addEventListener("click", () => {
+        state.showLabels = !state.showLabels;
+        btnLabels.classList.toggle("active", state.showLabels);
+        btnLabels.textContent = state.showLabels ? "ラベル表示：ON" : "ラベル表示：OFF";
+        render();
+      });
+
+      box.querySelector(".js-zoom-in").addEventListener("click", () => { state.zoom = Math.min(1.6, state.zoom + 0.15); render(); });
+      box.querySelector(".js-zoom-out").addEventListener("click", () => { state.zoom = Math.max(0.65, state.zoom - 0.15); render(); });
+
+      function pDown(x, y) { state.dragging = true; state.dragMoved = false; state.lastX = x; state.lastY = y; }
+      function pMove(x, y) {
+        if (!state.dragging) return;
+        const dx = x - state.lastX, dy = y - state.lastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) state.dragMoved = true;
+        state.lastX = x; state.lastY = y;
+        state.yaw += dx * 0.012;
+        state.pitch = Math.max(-0.2, Math.min(1.48, state.pitch + dy * 0.012));
+        state.targetYaw = state.yaw; state.targetPitch = state.pitch;
+        viewBtns.forEach((b) => b.classList.remove("active"));
+        render();
+      }
+      function pUp(x, y) {
+        if (!state.dragging) return;
+        state.dragging = false;
+        if (!state.dragMoved) {
+          const rect = canvas.getBoundingClientRect();
+          const px = x - rect.left, py = y - rect.top;
+          let picked = null;
+          for (let i = hitPolygons.length - 1; i >= 0; i--) {
+            if (pointInPoly(px, py, hitPolygons[i].proj)) { picked = hitPolygons[i].block; break; }
+          }
+          state.selectedId = picked ? picked.id : null;
+          updateInfo(); render();
+        }
+      }
+
+      canvas.addEventListener("mousedown", (e) => pDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => pMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", (e) => pUp(e.clientX, e.clientY));
+      canvas.addEventListener("touchstart", (e) => { if (e.touches.length === 1) pDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      canvas.addEventListener("touchmove", (e) => { if (e.touches.length === 1) pMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      canvas.addEventListener("touchend", (e) => { if (e.changedTouches.length === 1) pUp(e.changedTouches[0].clientX, e.changedTouches[0].clientY); });
+      canvas.addEventListener("wheel", (e) => { e.preventDefault(); state.zoom = Math.max(0.65, Math.min(1.6, state.zoom + (e.deltaY > 0 ? -0.08 : 0.08))); render(); }, { passive: false });
+      window.addEventListener("resize", render);
+
+      setLayer(MAX_LAYER);
+      tick();
+    })();
+  </script>
+</div>
