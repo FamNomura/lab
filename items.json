@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-22 08:16 JST",
-  "count": 15,
+  "updated_at": "2026-12-22 08:40 JST",
+  "count": 16,
   "items": [
+    {
+      "title": "特色ある国公立校・公的機関一覧（年間費用概算付き）",
+      "filename": "20261222_gemini-code-1797896395301.html",
+      "date": "2026-12-22",
+      "category": "html",
+      "ext": "HTML",
+      "url": "items/20261222_gemini-code-1797896395301.html",
+      "download_url": "items/20261222_gemini-code-1797896395301.html",
+      "is_image": false,
+      "is_download": false
+    },
     {
       "title": "gemini-code-1797894966372",
       "filename": "20261222_gemini-code-1797894966372.html",
