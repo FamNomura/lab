@@ -1,0 +1,986 @@
+<div class="mc-build-order-wrap">
+  <style>
+    .mc-build-order-wrap {
+      font-family: "BIZ UDPGothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: #222;
+      line-height: 1.65;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 0;
+      box-sizing: border-box;
+    }
+    .mc-build-order-wrap *,
+    .mc-build-order-wrap *::before,
+    .mc-build-order-wrap *::after {
+      box-sizing: border-box;
+    }
+    .mc-build-order-wrap h2,
+    .mc-build-order-wrap h3 {
+      background: none;
+      border: none;
+      margin: 0;
+      padding: 0;
+      color: #1f2937;
+      font-weight: 700;
+    }
+    .mc-build-order-wrap h2::before,
+    .mc-build-order-wrap h2::after,
+    .mc-build-order-wrap h3::before,
+    .mc-build-order-wrap h3::after {
+      content: none;
+      display: none;
+    }
+    .mc-build-order-wrap .mc-lead {
+      background: #f4f7f4;
+      border-left: 4px solid #3c8527;
+      padding: 14px 16px;
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      border-radius: 0 4px 4px 0;
+    }
+    .mc-build-order-wrap .mc-lead p {
+      margin: 0;
+    }
+    .mc-build-order-wrap .mc-toc {
+      background: #fafafa;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 0 0 28px;
+    }
+    .mc-build-order-wrap .mc-toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: #3c8527;
+    }
+    .mc-build-order-wrap .mc-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mc-build-order-wrap .mc-toc-list li {
+      margin: 0;
+      padding: 0;
+    }
+    .mc-build-order-wrap .mc-toc-list a {
+      display: inline-block;
+      padding: 5px 10px;
+      font-size: 13px;
+      color: #1f2937;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .mc-build-order-wrap .mc-toc-list a:hover {
+      background: #eef6ec;
+      border-color: #3c8527;
+      color: #2b631b;
+    }
+    .mc-build-order-wrap .mc-phase {
+      margin: 0 0 36px;
+    }
+    .mc-build-order-wrap h2.mc-phase-title {
+      font-size: 19px;
+      padding: 10px 14px;
+      margin: 0 0 10px;
+      background: #2f5d27;
+      color: #fff;
+      border-radius: 4px;
+      line-height: 1.4;
+    }
+    .mc-build-order-wrap .mc-phase-desc {
+      font-size: 14px;
+      color: #4b5563;
+      margin: 0 0 12px;
+    }
+    .mc-build-order-wrap table.mc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 14px;
+      background: #fff;
+      border: 1px solid #d1d5db;
+    }
+    .mc-build-order-wrap table.mc-table thead th {
+      background: #eef2ee;
+      color: #1f2937;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 2px solid #9ca3af;
+      border-right: 1px solid #d1d5db;
+      white-space: nowrap;
+    }
+    .mc-build-order-wrap table.mc-table thead th:last-child {
+      border-right: none;
+    }
+    .mc-build-order-wrap table.mc-table tbody tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .mc-build-order-wrap table.mc-table tbody tr:nth-child(even) {
+      background: #fafbfa;
+    }
+    .mc-build-order-wrap table.mc-table tbody td {
+      padding: 9px 10px;
+      vertical-align: top;
+      border-right: 1px solid #e5e7eb;
+    }
+    .mc-build-order-wrap table.mc-table tbody td:last-child {
+      border-right: none;
+    }
+    .mc-build-order-wrap .col-no {
+      width: 48px;
+      text-align: center;
+      font-weight: 700;
+      color: #2f5d27;
+      white-space: nowrap;
+    }
+    .mc-build-order-wrap .col-name {
+      width: 26%;
+      font-weight: 700;
+    }
+    .mc-build-order-wrap .col-mat {
+      width: 38%;
+      color: #374151;
+    }
+    .mc-build-order-wrap .col-desc {
+      width: 30%;
+      color: #374151;
+    }
+    .mc-build-order-wrap .mc-rank {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4b5563;
+      background: #e5e7eb;
+      border-radius: 3px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .mc-build-order-wrap .mc-note {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 24px 0 0;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+    .mc-build-order-wrap .mc-note p {
+      margin: 0;
+    }
+    @media (max-width: 767px) {
+      .mc-build-order-wrap h2.mc-phase-title {
+        font-size: 16.5px;
+      }
+      .mc-build-order-wrap table.mc-table,
+      .mc-build-order-wrap table.mc-table thead,
+      .mc-build-order-wrap table.mc-table tbody,
+      .mc-build-order-wrap table.mc-table tr,
+      .mc-build-order-wrap table.mc-table td {
+        display: block;
+        width: 100%;
+      }
+      .mc-build-order-wrap table.mc-table {
+        border: none;
+        background: transparent;
+      }
+      .mc-build-order-wrap table.mc-table thead {
+        display: none;
+      }
+      .mc-build-order-wrap table.mc-table tbody tr {
+        background: #fff !important;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+      }
+      .mc-build-order-wrap table.mc-table tbody td {
+        border: none;
+        padding: 4px 0;
+        width: 100%;
+        text-align: left;
+      }
+      .mc-build-order-wrap .col-no {
+        display: inline-block;
+        width: auto;
+        font-size: 13px;
+        margin-right: 6px;
+      }
+      .mc-build-order-wrap .col-name {
+        display: inline;
+        font-size: 15px;
+      }
+      .mc-build-order-wrap .col-mat,
+      .mc-build-order-wrap .col-desc {
+        margin-top: 6px;
+        padding-top: 6px !important;
+        border-top: 1px dashed #e5e7eb !important;
+        font-size: 13.5px;
+      }
+      .mc-build-order-wrap .col-mat::before,
+      .mc-build-order-wrap .col-desc::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #2f5d27;
+        margin-bottom: 2px;
+      }
+    }
+  </style>
+
+  <div class="mc-lead">
+    <p>先の施設が後の施設の素材を生み出す流れと、序盤での集めやすさを基準にした全100施設の建設ロードマップです。必要素材は標準的な構成の代表例を記載しています。</p>
+  </div>
+
+  <nav class="mc-toc" aria-label="フェーズ目次">
+    <div class="mc-toc-title">フェーズ別ジャンプ</div>
+    <ul class="mc-toc-list">
+      <li><a href="#mc-phase-1">第1段階：最序盤（1〜8）</a></li>
+      <li><a href="#mc-phase-2">第2段階：鉄・村人（9〜19）</a></li>
+      <li><a href="#mc-phase-3">第3段階：拠点・倉庫（20〜33）</a></li>
+      <li><a href="#mc-phase-4">第4段階：ネザー・火薬（34〜44）</a></li>
+      <li><a href="#mc-phase-5">第5段階：エンド・物流（45〜58）</a></li>
+      <li><a href="#mc-phase-6">第6段階：建築材・高難度（59〜92）</a></li>
+      <li><a href="#mc-phase-7">第7段階：いつでも枠（93〜100）</a></li>
+    </ul>
+  </nav>
+
+  <!-- 第1段階 -->
+  <section class="mc-phase" id="mc-phase-1">
+    <h2 class="mc-phase-title">第1段階：最序盤（基本資源・食料・燃料の確保）</h2>
+    <p class="mc-phase-desc">少ない鉄や丸石だけで作れ、以降の建築と採掘を支える土台です。</p>
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th class="col-no">順</th>
+          <th class="col-name">施設名</th>
+          <th class="col-mat">主な必要素材</th>
+          <th class="col-desc">概要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-no">1</td>
+          <td class="col-name">丸石製造機<span class="mc-rank">13位</span></td>
+          <td class="col-mat" data-label="主な必要素材">水入りバケツ、溶岩入りバケツ、石系ブロック、ホッパー（任意）</td>
+          <td class="col-desc" data-label="概要">建築・装置用の石材を確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">2</td>
+          <td class="col-name">自動かまど<span class="mc-rank">4位</span></td>
+          <td class="col-mat" data-label="主な必要素材">かまど、ホッパー×3、チェスト×3〜6</td>
+          <td class="col-desc" data-label="概要">石や鉱石の精錬を自動化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">3</td>
+          <td class="col-name">無限溶岩製造機<span class="mc-rank">8位</span></td>
+          <td class="col-mat" data-label="主な必要素材">大釜、鍾乳石、溶岩入りバケツ、建築ブロック</td>
+          <td class="col-desc" data-label="概要">かまど用の最強燃料を無限化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">4</td>
+          <td class="col-name">自動ゴミ箱<span class="mc-rank">25位</span></td>
+          <td class="col-mat" data-label="主な必要素材">チェスト、ホッパー、ドロッパー、コンパレーター、リピーター、レッドストーンダスト、溶岩入りバケツ（またはサボテン）</td>
+          <td class="col-desc" data-label="概要">採掘や整地の不要品を自動消去。</td>
+        </tr>
+        <tr>
+          <td class="col-no">5</td>
+          <td class="col-name">自動焼き鳥機／自動焼肉製造機<span class="mc-rank">10・33位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ホッパー、チェスト、ガラス、ハーフブロック、ディスペンサー、溶岩入りバケツ、コンパレーター、ニワトリまたは牛</td>
+          <td class="col-desc" data-label="概要">序盤の食料と本棚用の革を確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">6</td>
+          <td class="col-name">サボテン自動収穫機<span class="mc-rank">38位</span></td>
+          <td class="col-mat" data-label="主な必要素材">サボテン、砂、フェンス、水入りバケツ、ホッパー、チェスト、コンポスター（任意）</td>
+          <td class="col-desc" data-label="概要">回路不要。初期の骨粉源や染料に。</td>
+        </tr>
+        <tr>
+          <td class="col-no">7</td>
+          <td class="col-name">自動釣り機<span class="mc-rank">18位</span></td>
+          <td class="col-mat" data-label="主な必要素材">チェスト、ホッパー、鉄のトラップドア、重量感圧板、音ブロック、フェンス、水入りバケツ、釣り竿</td>
+          <td class="col-desc" data-label="概要">序盤の食料・名札・エンチャント本狙い。</td>
+        </tr>
+        <tr>
+          <td class="col-no">8</td>
+          <td class="col-name">村人増殖機<span class="mc-rank">17位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ベッド×3以上、コンポスター、トラップドア、ニンジンまたはジャガイモ、建築ブロック、村人×2</td>
+          <td class="col-desc" data-label="概要">第2段階の鉄・交易に向けた土台。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 第2段階 -->
+  <section class="mc-phase" id="mc-phase-2">
+    <h2 class="mc-phase-title">第2段階：鉄・村人インフラ確立（自動化の心臓部）</h2>
+    <p class="mc-phase-desc">ホッパー量産用の鉄と、作業効率を上げる修繕・ダイヤ装備を無限化します。</p>
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th class="col-no">順</th>
+          <th class="col-name">施設名</th>
+          <th class="col-mat">主な必要素材</th>
+          <th class="col-desc">概要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-no">9</td>
+          <td class="col-name">アイアンゴーレムトラップ<span class="mc-rank">1位</span></td>
+          <td class="col-mat" data-label="主な必要素材">建築ブロック、ベッド（Java3〜／統合20）、職業ブロック、水入りバケツ、溶岩入りバケツ、看板、ホッパー、チェスト、村人</td>
+          <td class="col-desc" data-label="概要">全自動装置の要である鉄を無限化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">10</td>
+          <td class="col-name">村人交易所<span class="mc-rank">2位</span></td>
+          <td class="col-mat" data-label="主な必要素材">書見台など各種職業ブロック、ベッド、トラップドア、建築ブロック、レール・トロッコ（移送用）</td>
+          <td class="col-desc" data-label="概要">ダイヤ装備と重要エンチャント本を確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">11</td>
+          <td class="col-name">村人ゾンビ治療所<span class="mc-rank">81位</span></td>
+          <td class="col-mat" data-label="主な必要素材">名札付きゾンビ、ピストン、レール、トロッコ、弱体化のスプラッシュポーション、金のリンゴ</td>
+          <td class="col-desc" data-label="概要">村人の取引コストを大幅割引。</td>
+        </tr>
+        <tr>
+          <td class="col-no">12</td>
+          <td class="col-name">スポナートラップ<span class="mc-rank">9位</span></td>
+          <td class="col-mat" data-label="主な必要素材">モブスポナー、水入りバケツ、ソウルサンド、看板、ホッパー、チェスト、ハーフブロック、松明</td>
+          <td class="col-desc" data-label="概要">序盤の経験値と農業用の骨（骨粉）を確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">13</td>
+          <td class="col-name">水流エレベーター<span class="mc-rank">7位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ソウルサンド、マグマブロック、昆布、水入りバケツ、看板またはドア、ガラス・建築ブロック</td>
+          <td class="col-desc" data-label="概要">地下や高所トラップへの高速上下移動。</td>
+        </tr>
+        <tr>
+          <td class="col-no">14</td>
+          <td class="col-name">自動収穫畑（竹・サトウキビ・カボチャ等）<span class="mc-rank">6位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ピストン、オブザーバー、レッドストーンダスト、ホッパー付きトロッコ、レール、チェスト、土・砂、各作物</td>
+          <td class="col-desc" data-label="概要">紙・燃料・交易用作物を自動生産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">15</td>
+          <td class="col-name">村人式全自動農場<span class="mc-rank">16位</span></td>
+          <td class="col-mat" data-label="主な必要素材">土、クワ、水入りバケツ、コンポスター、ベッド、ホッパー、チェスト、トラップドア、農民・受け取り用村人</td>
+          <td class="col-desc" data-label="概要">完全放置で食料と交易用作物を量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">16</td>
+          <td class="col-name">羊毛自動回収機<span class="mc-rank">10位</span></td>
+          <td class="col-mat" data-label="主な必要素材">草ブロック、オブザーバー、ディスペンサー、ハサミ、レッドストーンダスト、ホッパー付きトロッコ、レール、チェスト、ガラス、ヒツジ</td>
+          <td class="col-desc" data-label="概要">ベッドや建築用の羊毛を自動化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">17</td>
+          <td class="col-name">スイートベリー自動収穫機<span class="mc-rank">51位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スイートベリー、草ブロック、ホッパー付きトロッコ、レール、パワードレール、チェスト、ガラス、キツネ</td>
+          <td class="col-desc" data-label="概要">肉屋とのエメラルド交易用ベリーを量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">18</td>
+          <td class="col-name">昆布自動収穫機<span class="mc-rank">40位</span></td>
+          <td class="col-mat" data-label="主な必要素材">昆布、ピストン、オブザーバー、レッドストーンダスト、水入りバケツ、ホッパー、チェスト、ガラス</td>
+          <td class="col-desc" data-label="概要">燃料（乾燥昆布）や骨粉の補助に。</td>
+        </tr>
+        <tr>
+          <td class="col-no">19</td>
+          <td class="col-name">かまど経験値バンク<span class="mc-rank">86位</span></td>
+          <td class="col-mat" data-label="主な必要素材">かまど、ホッパー、チェスト、レバー</td>
+          <td class="col-desc" data-label="概要">精錬ついでに経験値を貯蔵・一括回収。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 第3段階 -->
+  <section class="mc-phase" id="mc-phase-3">
+    <h2 class="mc-phase-title">第3段階：拠点の快適化・基本素材量産（倉庫・回路準備）</h2>
+    <p class="mc-phase-desc">潤沢になった鉄を使い、ホッパー多用の倉庫や中盤以降の素材装置を整備します。</p>
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th class="col-no">順</th>
+          <th class="col-name">施設名</th>
+          <th class="col-mat">主な必要素材</th>
+          <th class="col-desc">概要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-no">20</td>
+          <td class="col-name">骨粉製造機<span class="mc-rank">14位</span></td>
+          <td class="col-mat" data-label="主な必要素材">苔ブロック、ピストン、ディスペンサー、コンポスター、ホッパー、チェスト、水・溶岩入りバケツ、クロック回路材</td>
+          <td class="col-desc" data-label="概要">植林・花・農業系すべての効率を底上げ。</td>
+        </tr>
+        <tr>
+          <td class="col-no">21</td>
+          <td class="col-name">原木製造機<span class="mc-rank">27位</span></td>
+          <td class="col-mat" data-label="主な必要素材">苗木、土、ディスペンサー、骨粉、ピストン、オブザーバー、レッドストーン回路材、黒曜石（ストッパー用）</td>
+          <td class="col-desc" data-label="概要">チェストやホッパー用の木材を量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">22</td>
+          <td class="col-name">自動仕分け機付き倉庫<span class="mc-rank">5位</span></td>
+          <td class="col-mat" data-label="主な必要素材">チェスト大量、ホッパー大量、コンパレーター、リピーター、レッドストーントーチ、レッドストーンダスト、名付け用仮ブロック</td>
+          <td class="col-desc" data-label="概要">増え続ける資源の整理を自動化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">23</td>
+          <td class="col-name">自動ブロック圧縮機<span class="mc-rank">67位</span></td>
+          <td class="col-mat" data-label="主な必要素材">クラフター、ホッパー、チェスト、コンパレーター、オブザーバー、レッドストーンダスト</td>
+          <td class="col-desc" data-label="概要">鉄や骨をブロック化して倉庫容量を節約。</td>
+        </tr>
+        <tr>
+          <td class="col-no">24</td>
+          <td class="col-name">スライムトラップ<span class="mc-rank">19位</span></td>
+          <td class="col-mat" data-label="主な必要素材">カボチャのランタン等光源、マグマブロック（またはアイアンゴーレム）、ホッパー付きトロッコ、レール、チェスト</td>
+          <td class="col-desc" data-label="概要">粘着ピストンや高度回路の必須素材を確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">25</td>
+          <td class="col-name">クモ／洞窟グモトラップ<span class="mc-rank">62位</span></td>
+          <td class="col-mat" data-label="主な必要素材">クモスポナー、水入りバケツ、ハーフブロック、トラップドア、ホッパー、チェスト、焚き火（自動処理用）</td>
+          <td class="col-desc" data-label="概要">糸（交易・羊毛用）とクモの目を確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">26</td>
+          <td class="col-name">ドラウンドトラップ<span class="mc-rank">20位</span></td>
+          <td class="col-mat" data-label="主な必要素材">建築ブロック、カメの卵（誘引用）、水入りバケツ、看板、トラップドア、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">銅やトラップ処理層用のトライデントを確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">27</td>
+          <td class="col-name">ハチミツ・ハニカム自動回収機<span class="mc-rank">22位</span></td>
+          <td class="col-mat" data-label="主な必要素材">養蜂箱、花、ディスペンサー、コンパレーター、レッドストーンダスト、ホッパー、チェスト、ガラス瓶またはハサミ、ミツバチ</td>
+          <td class="col-desc" data-label="概要">回路用ハチミツブロックと銅の錆止め用。</td>
+        </tr>
+        <tr>
+          <td class="col-no">28</td>
+          <td class="col-name">鍾乳石自動収穫機<span class="mc-rank">52位</span></td>
+          <td class="col-mat" data-label="主な必要素材">鍾乳石ブロック、鍾乳石、水入りバケツ、ピストン、オブザーバー、ホッパー付きトロッコ、レール、チェスト</td>
+          <td class="col-desc" data-label="概要">溶岩製造機の拡張や処理層用の素材。</td>
+        </tr>
+        <tr>
+          <td class="col-no">29</td>
+          <td class="col-name">氷製造機<span class="mc-rank">43位</span></td>
+          <td class="col-mat" data-label="主な必要素材">建築ブロック、水入りバケツ、ハーフブロック（屋根用）、シルクタッチ付きツルハシ</td>
+          <td class="col-desc" data-label="概要">ネザー高速道路やアイテム輸送路の資材。</td>
+        </tr>
+        <tr>
+          <td class="col-no">30</td>
+          <td class="col-name">エンチャントレベル調整部屋<span class="mc-rank">48位</span></td>
+          <td class="col-mat" data-label="主な必要素材">エンチャントテーブル、本棚×15、粘着ピストン、レッドストーンダスト、リピーター、レバー</td>
+          <td class="col-desc" data-label="概要">低レベルエンチャントを自在に厳選。</td>
+        </tr>
+        <tr>
+          <td class="col-no">31</td>
+          <td class="col-name">自動ドア／隠し扉<span class="mc-rank">36位</span></td>
+          <td class="col-mat" data-label="主な必要素材">粘着ピストン、レッドストーントーチ、レッドストーンダスト、感圧板またはレバー、壁用ブロック</td>
+          <td class="col-desc" data-label="概要">拠点の出入りを快適化・防犯性アップ。</td>
+        </tr>
+        <tr>
+          <td class="col-no">32</td>
+          <td class="col-name">自動防具装着機<span class="mc-rank">47位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ディスペンサー×4〜5、感圧板、レッドストーンダスト、防具一式</td>
+          <td class="col-desc" data-label="概要">踏むだけで防具をワンタッチ装備。</td>
+        </tr>
+        <tr>
+          <td class="col-no">33</td>
+          <td class="col-name">自動照明システム<span class="mc-rank">71位</span></td>
+          <td class="col-mat" data-label="主な必要素材">日照センサー、レッドストーンランプ、フェンス・壁ブロック</td>
+          <td class="col-desc" data-label="概要">夜間の自動点灯で湧き潰しと景観を両立。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 第4段階 -->
+  <section class="mc-phase" id="mc-phase-4">
+    <h2 class="mc-phase-title">第4段階：ネザー進出・経験値＆火薬ブースト</h2>
+    <p class="mc-phase-desc">ネザー素材を解禁し、ポーション・高速移動・エリトラ用の火薬を量産します。</p>
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th class="col-no">順</th>
+          <th class="col-name">施設名</th>
+          <th class="col-mat">主な必要素材</th>
+          <th class="col-desc">概要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-no">34</td>
+          <td class="col-name">ブレイズトラップ<span class="mc-rank">23位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ブレイズスポナー、石系・ガラスブロック、溶岩入りバケツ（誘導用）またはピストン、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">醸造とエンド進出に必須のロッドを確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">35</td>
+          <td class="col-name">ネザーウォート半自動農場<span class="mc-rank">57位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ソウルサンド、ネザーウォート、ディスペンサー、水入りバケツ（現世設置時）、ホッパー、チェスト、ボタン</td>
+          <td class="col-desc" data-label="概要">ポーションの基礎材料を一括収穫。</td>
+        </tr>
+        <tr>
+          <td class="col-no">36</td>
+          <td class="col-name">半自動ポーション醸造機<span class="mc-rank">26位</span></td>
+          <td class="col-mat" data-label="主な必要素材">醸造台、ドロッパー、ホッパー、チェスト、レッドストーンダスト、ボタン、ブレイズパウダー</td>
+          <td class="col-desc" data-label="概要">ボタン操作で定番ポーションを量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">37</td>
+          <td class="col-name">ホグリントラップ<span class="mc-rank">34位</span></td>
+          <td class="col-mat" data-label="主な必要素材">歪んだキノコ、石系ブロック、トラップドア、ハーフブロック、溶岩入りバケツ、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">繁殖不要で焼き豚と革を完全自動化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">38</td>
+          <td class="col-name">ネザー氷ボート高速道路<span class="mc-rank">37位</span></td>
+          <td class="col-mat" data-label="主な必要素材">氷塊または青氷、ボタン・ハーフブロック（湧き潰し用）、ボート、ネザーゲート用黒曜石</td>
+          <td class="col-desc" data-label="概要">離れた施設間を数秒で繋ぐ超高速移動路。</td>
+        </tr>
+        <tr>
+          <td class="col-no">39</td>
+          <td class="col-name">自動架橋機<span class="mc-rank">96位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スライムブロック、ピストン、粘着ピストン、オブザーバー、青氷、ソウルソイル</td>
+          <td class="col-desc" data-label="概要">ネザーの溶岩海に玄武岩の橋を自動生成。</td>
+        </tr>
+        <tr>
+          <td class="col-no">40</td>
+          <td class="col-name">ゾンビピグリントラップ<span class="mc-rank">11位</span></td>
+          <td class="col-mat" data-label="主な必要素材">黒曜石・ディスペンサー・着火装置（統合版）またはマグマブロック・カメの卵（Java版）、トライデント、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">大量の金インゴットと経験値を同時確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">41</td>
+          <td class="col-name">ピグリン自動交易装置<span class="mc-rank">32位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ピグリン、ドロッパー、クロック回路、金インゴット、ホッパー、チェスト、仕分け機用回路</td>
+          <td class="col-desc" data-label="概要">金を投入してクォーツや黒曜石を一括調達。</td>
+        </tr>
+        <tr>
+          <td class="col-no">42</td>
+          <td class="col-name">天空トラップタワー<span class="mc-rank">3位</span></td>
+          <td class="col-mat" data-label="主な必要素材">建築ブロック大量、トラップドア、水入りバケツ、ディスペンサー・クロック回路（水流式の場合）、ホッパー、チェスト、ハーフブロック</td>
+          <td class="col-desc" data-label="概要">火薬・骨・経験値をまとめて確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">43</td>
+          <td class="col-name">クリーパートラップ<span class="mc-rank">15位</span></td>
+          <td class="col-mat" data-label="主な必要素材">建築ブロック大量、トラップドア大量、ボタンまたはカーペット、ネコ（Java版）、焚き火、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">エリトラ用の火薬に特化して大量生産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">44</td>
+          <td class="col-name">完全自動ロケット花火工場<span class="mc-rank">50位</span></td>
+          <td class="col-mat" data-label="主な必要素材">クラフター×2、ホッパー、コンパレーター、レッドストーン回路、サトウキビ収穫機（紙）と火薬供給ライン</td>
+          <td class="col-desc" data-label="概要">紙と火薬からロケット花火を全自動生産。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 第5段階 -->
+  <section class="mc-phase" id="mc-phase-5">
+    <h2 class="mc-phase-title">第5段階：エンド進出・大規模インフラ＆物流網</h2>
+    <p class="mc-phase-desc">エリトラとシュルカーボックスを前提に、輸送・精錬・倉庫を最終形態へ拡張します。</p>
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th class="col-no">順</th>
+          <th class="col-name">施設名</th>
+          <th class="col-mat">主な必要素材</th>
+          <th class="col-desc">概要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-no">45</td>
+          <td class="col-name">エンダーマントラップ<span class="mc-rank">12位</span></td>
+          <td class="col-mat" data-label="主な必要素材">葉ブロック、建築ブロック、トラップドア、カーペット、名札、トロッコ、レール、エンダーパール（エンダーマイト用）</td>
+          <td class="col-desc" data-label="概要">最高効率の経験値稼ぎ・修繕回復拠点。</td>
+        </tr>
+        <tr>
+          <td class="col-no">46</td>
+          <td class="col-name">エリトラ発射台<span class="mc-rank">74位</span></td>
+          <td class="col-mat" data-label="主な必要素材">粘着ピストン、スライムブロック、黒曜石、感圧板またはボタン（または水流エレベーター一式）</td>
+          <td class="col-desc" data-label="概要">花火を節約して高高度へ即離陸。</td>
+        </tr>
+        <tr>
+          <td class="col-no">47</td>
+          <td class="col-name">コーラスフルーツ自動収穫機<span class="mc-rank">59位</span></td>
+          <td class="col-mat" data-label="主な必要素材">エンドストーン、コーラスフラワー、ディスペンサー、水入りバケツ（またはピストン）、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">エンド系建築材の材料を一括回収。</td>
+        </tr>
+        <tr>
+          <td class="col-no">48</td>
+          <td class="col-name">黒曜石製造機<span class="mc-rank">85位</span></td>
+          <td class="col-mat" data-label="主な必要素材">エンドポータル周辺設備、アイテム投入用ドロッパー、ホッパー、チェスト（ウィザー式はウィザー召喚材）</td>
+          <td class="col-desc" data-label="概要">大型ゲートや爆破耐性建築の黒曜石を量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">49</td>
+          <td class="col-name">シュルカートラップ<span class="mc-rank">35位</span></td>
+          <td class="col-mat" data-label="主な必要素材">シュルカー、ネザーゲート用黒曜石、レール・トロッコ、スノーゴーレム（または防具立て）、ボタン、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">シュルカーボックスの殻を無限化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">50</td>
+          <td class="col-name">自動シュルカーボックス充填機<span class="mc-rank">66位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ディスペンサー、ピストン、コンパレーター、オブザーバー、ホッパー、チェスト、空のシュルカーボックス</td>
+          <td class="col-desc" data-label="概要">トラップの大量ドロップ品を自動箱詰め。</td>
+        </tr>
+        <tr>
+          <td class="col-no">51</td>
+          <td class="col-name">探索帰り用「全自動荷下ろしドック」<span class="mc-rank">72位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ディスペンサー、ホッパー、コンパレーター、ピストン、チェスト、自動仕分け機への接続ライン</td>
+          <td class="col-desc" data-label="概要">箱ごと放り込むだけで中身を自動仕分け。</td>
+        </tr>
+        <tr>
+          <td class="col-no">52</td>
+          <td class="col-name">自動駅／トロッコ発着場<span class="mc-rank">55位</span></td>
+          <td class="col-mat" data-label="主な必要素材">レール、パワードレール、ディテクターレール、ディスペンサー、サボテン、ホッパー、ボタン、トロッコ</td>
+          <td class="col-desc" data-label="概要">拠点間の自動発着で鉄道移動を快適化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">53</td>
+          <td class="col-name">チェスト付きトロッコ自動荷降ろし駅<span class="mc-rank">56位</span></td>
+          <td class="col-mat" data-label="主な必要素材">チェスト付きトロッコ、レール、パワードレール、ホッパー、コンパレーター、レッドストーントーチ、チェスト</td>
+          <td class="col-desc" data-label="概要">遠隔トラップから倉庫へアイテムを自動運搬。</td>
+        </tr>
+        <tr>
+          <td class="col-no">54</td>
+          <td class="col-name">アイテム自動運搬パイプライン<span class="mc-rank">73位</span></td>
+          <td class="col-mat" data-label="主な必要素材">氷塊または青氷、水入りバケツ、看板またはボタン、ガラス・壁ブロック、ホッパー</td>
+          <td class="col-desc" data-label="概要">複数トラップの収穫物を中央倉庫へ集約。</td>
+        </tr>
+        <tr>
+          <td class="col-no">55</td>
+          <td class="col-name">超大型スーパーかまど<span class="mc-rank">70位</span></td>
+          <td class="col-mat" data-label="主な必要素材">かまど×16〜64、ホッパー大量、レール、パワードレール、ホッパー付きトロッコ×2、レバー、チェスト</td>
+          <td class="col-desc" data-label="概要">石やガラスを数スタック単位で超高速精錬。</td>
+        </tr>
+        <tr>
+          <td class="col-no">56</td>
+          <td class="col-name">マルチアイテムソーター<span class="mc-rank">92位</span></td>
+          <td class="col-mat" data-label="主な必要素材">チェスト大量、ホッパー大量、ドロッパー、コンパレーター、リピーター、レッドストーントーチ、仮アイテム</td>
+          <td class="col-desc" data-label="概要">1チェスト複数種対応の省スペース倉庫。</td>
+        </tr>
+        <tr>
+          <td class="col-no">57</td>
+          <td class="col-name">アレイ式アイテム自動回収システム<span class="mc-rank">91位</span></td>
+          <td class="col-mat" data-label="主な必要素材">アレイ、音ブロック、クロック回路、ホッパー、チェスト、水流またはドロッパー</td>
+          <td class="col-desc" data-label="概要">防具など非スタック品を自動分類。</td>
+        </tr>
+        <tr>
+          <td class="col-no">58</td>
+          <td class="col-name">エンダーパール・ステイシスチャンバー<span class="mc-rank">82位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ソウルサンド、水入りバケツ、トラップドア、エンダーパール、日照センサーまたはレッドストーン回路</td>
+          <td class="col-desc" data-label="概要">遠隔地から拠点へ瞬間帰還するワープ装置。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 第6段階 -->
+  <section class="mc-phase" id="mc-phase-6">
+    <h2 class="mc-phase-title">第6段階：建築資材・特殊モブ・エンドコンテンツ</h2>
+    <p class="mc-phase-desc">整ったインフラを活かし、建築資材の量産装置や高難易度トラップに挑戦します。</p>
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th class="col-no">順</th>
+          <th class="col-name">施設名</th>
+          <th class="col-mat">主な必要素材</th>
+          <th class="col-desc">概要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-no">59</td>
+          <td class="col-name">スノーゴーレム式雪玉製造機<span class="mc-rank">49位</span></td>
+          <td class="col-mat" data-label="主な必要素材">雪ブロック×2、くり抜かれたカボチャ、フェンスまたはガラス、ホッパー、チェスト、シャベル</td>
+          <td class="col-desc" data-label="概要">白い建築材（雪ブロック）を大量確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">60</td>
+          <td class="col-name">粉雪製造機<span class="mc-rank">45位</span></td>
+          <td class="col-mat" data-label="主な必要素材">大釜複数、空のバケツ（降雪バイオームに設置）</td>
+          <td class="col-desc" data-label="概要">処理層や落下防止用の粉雪を放置回収。</td>
+        </tr>
+        <tr>
+          <td class="col-no">61</td>
+          <td class="col-name">ストレイトラップ<span class="mc-rank">63位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スケルトンスポナー、粉雪入りバケツ、水入りバケツ、看板、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">通常の矢に加え鈍化の矢を無限化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">62</td>
+          <td class="col-name">自動花製造機<span class="mc-rank">42位</span></td>
+          <td class="col-mat" data-label="主な必要素材">草ブロック、ディスペンサー、骨粉、ピストンまたは水入りバケツ、ホッパー付きトロッコ、レール、クロック回路</td>
+          <td class="col-desc" data-label="概要">各種染料を大量生産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">63</td>
+          <td class="col-name">イカ／ヒカリイカトラップ<span class="mc-rank">41位</span></td>
+          <td class="col-mat" data-label="主な必要素材">建築ブロック、水入りバケツ、看板またはフェンスゲート、マグマブロック、ホッパー付きトロッコ、レール</td>
+          <td class="col-desc" data-label="概要">黒の染料と輝くイカスミを安定確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">64</td>
+          <td class="col-name">自動コンクリート製造機<span class="mc-rank">39位</span></td>
+          <td class="col-mat" data-label="主な必要素材">コンクリートパウダー、水入りバケツ、ピストン、オブザーバー、レッドストーンダスト（自動破壊はTNT等）</td>
+          <td class="col-desc" data-label="概要">カラフルなコンクリート建築材を量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">65</td>
+          <td class="col-name">玄武岩／泥・粘土製造機<span class="mc-rank">30位</span></td>
+          <td class="col-mat" data-label="主な必要素材">青氷・ソウルソイル・溶岩（玄武岩用）／土・ディスペンサー・水入り瓶・鍾乳石・ピストン（泥・粘土用）</td>
+          <td class="col-desc" data-label="概要">玄武岩やレンガ・テラコッタ素材を量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">66</td>
+          <td class="col-name">銅の酸化促進場<span class="mc-rank">58位</span></td>
+          <td class="col-mat" data-label="主な必要素材">銅ブロック各種、平坦な整地スペース、ハニカム（錆止め用）</td>
+          <td class="col-desc" data-label="概要">4マス以上離して並べ青緑色の銅を最速量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">67</td>
+          <td class="col-name">アメジスト自動収穫機<span class="mc-rank">53位</span></td>
+          <td class="col-mat" data-label="主な必要素材">芽生えたアメジスト（晶洞）、オブザーバー、ピストン、ホッパー付きトロッコまたはアレイ、チェスト</td>
+          <td class="col-desc" data-label="概要">遮光ガラスやスカルクセンサー素材を確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">68</td>
+          <td class="col-name">グロウベリー／ツル自動収穫機<span class="mc-rank">54位</span></td>
+          <td class="col-mat" data-label="主な必要素材">グロウベリーまたはツル、オブザーバー、ピストン（または骨粉ディスペンサー）、ホッパー、チェスト、ハサミ</td>
+          <td class="col-desc" data-label="概要">光源食料や苔系ブロックの材料を量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">69</td>
+          <td class="col-name">カカオ豆・キノコ半自動収穫機<span class="mc-rank">87位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ジャングルの原木・カカオ豆（または菌糸・キノコ）、水入りバケツまたはピストン、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">茶色染料や醸造用のキノコを確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">70</td>
+          <td class="col-name">スニッファー古代植物回収場<span class="mc-rank">88位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スニッファー、草ブロックまたは苔ブロック、ホッパー付きトロッコ、レール、チェスト、フェンス</td>
+          <td class="col-desc" data-label="概要">トーチフラワー等の古代植物を自動回収。</td>
+        </tr>
+        <tr>
+          <td class="col-no">71</td>
+          <td class="col-name">カメのウロコ自動回収場<span class="mc-rank">68位</span></td>
+          <td class="col-mat" data-label="主な必要素材">カメ、海草、砂、ホッパー付きトロッコ、レール、チェスト、ガラス・フェンス</td>
+          <td class="col-desc" data-label="概要">カメの甲羅を作るウロコを自動回収。</td>
+        </tr>
+        <tr>
+          <td class="col-no">72</td>
+          <td class="col-name">ヤギの角回収施設<span class="mc-rank">69位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ヤギ、丸太または石・鉱石ブロック、ホッパー付きトロッコ、レール、チェスト、ガラス</td>
+          <td class="col-desc" data-label="概要">コレクション・合図用の角（全8種）を回収。</td>
+        </tr>
+        <tr>
+          <td class="col-no">73</td>
+          <td class="col-name">ファントムトラップ<span class="mc-rank">64位</span></td>
+          <td class="col-mat" data-label="主な必要素材">建築ブロック（屋根用）、クモの巣またはボート、マグマブロックまたは焚き火、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">低速落下ポーション・エリトラ修理用皮膜。</td>
+        </tr>
+        <tr>
+          <td class="col-no">74</td>
+          <td class="col-name">ボグドトラップ<span class="mc-rank">90位</span></td>
+          <td class="col-mat" data-label="主な必要素材">建築ブロック（沼地・試練の間）、トラップドア、水入りバケツ、ホッパー、チェスト、ハサミ（キノコ用）</td>
+          <td class="col-desc" data-label="概要">毒の矢とキノコ・骨を安定供給。</td>
+        </tr>
+        <tr>
+          <td class="col-no">75</td>
+          <td class="col-name">ブリーズトラップ<span class="mc-rank">61位</span></td>
+          <td class="col-mat" data-label="主な必要素材">トライアルスポナー（試練の間）、建築ブロック、トラップドア、水入りバケツ、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">ウィンドチャージやメイスの素材を稼ぐ。</td>
+        </tr>
+        <tr>
+          <td class="col-no">76</td>
+          <td class="col-name">クリーキングトラップ<span class="mc-rank">46位</span></td>
+          <td class="col-mat" data-label="主な必要素材">クリーキングの心臓、ペールオークの原木、ピストン、オブザーバー、ホッパー、チェスト、自動攻撃機構</td>
+          <td class="col-desc" data-label="概要">オレンジ色の建築材「樹脂レンガ」を量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">77</td>
+          <td class="col-name">襲撃者トラップ<span class="mc-rank">21位</span></td>
+          <td class="col-mat" data-label="主な必要素材">葉ブロック、建築ブロック、ベッド、村人×1、不吉な瓶、溶岩・水入りバケツ、トライデント（統合版）、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">不死のトーテムとエメラルドを大量確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">78</td>
+          <td class="col-name">ウィザースケルトントラップ<span class="mc-rank">31位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ネザー要塞、ウィザーローズ（Java版）、ハーフブロック大量（湧き潰し用）、ピグリンまたはゴーレム、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">ビーコン用の頭と石炭・骨を大量確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">79</td>
+          <td class="col-name">全自動ビーコンピラミッド建設機<span class="mc-rank">98位</span></td>
+          <td class="col-mat" data-label="主な必要素材">クラフター、ホッパー、コンパレーター、チェスト、ゴーレム・襲撃者トラップの供給ライン</td>
+          <td class="col-desc" data-label="概要">鉄・エメラルドブロックを自動量産し土台を整備。</td>
+        </tr>
+        <tr>
+          <td class="col-no">80</td>
+          <td class="col-name">ビーコン色変更ギミック<span class="mc-rank">77位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ビーコン一式、各種色付きガラス、粘着ピストン、レッドストーン回路、クロックまたはボタン</td>
+          <td class="col-desc" data-label="概要">ビーコンの光の色を自動で切り替え演出。</td>
+        </tr>
+        <tr>
+          <td class="col-no">81</td>
+          <td class="col-name">ガーディアントラップ<span class="mc-rank">24位</span></td>
+          <td class="col-mat" data-label="主な必要素材">海底神殿、スポンジ・砂（水抜き時）、ソウルサンド、フェンスゲート、溶岩・ネザーゲート（またはトライデント処理）、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">最強光源シーランタンと経験値を無限化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">82</td>
+          <td class="col-name">マグマキューブトラップ<span class="mc-rank">65位</span></td>
+          <td class="col-mat" data-label="主な必要素材">マグマキューブスポナー（または玄武岩デルタ）、粉雪またはアイアンゴーレム、ホッパー付きトロッコ、レール、チェスト</td>
+          <td class="col-desc" data-label="概要">耐火ポーション用のマグマクリームを量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">83</td>
+          <td class="col-name">フロッグライトトラップ<span class="mc-rank">28位</span></td>
+          <td class="col-mat" data-label="主な必要素材">カエル3色、アイアンゴーレム、粉雪入りバケツ、ホッパー付きトロッコ、レール、チェスト、ガラス・建築ブロック</td>
+          <td class="col-desc" data-label="概要">3色のパステル光源ブロックを量産。</td>
+        </tr>
+        <tr>
+          <td class="col-no">84</td>
+          <td class="col-name">ウィッチトラップ<span class="mc-rank">29位</span></td>
+          <td class="col-mat" data-label="主な必要素材">魔女の家（沼地）、建築ブロック、ピストン・トリップワイヤー（または水流）、ホッパー、チェスト、湧き潰し用松明</td>
+          <td class="col-desc" data-label="概要">レッドストーンやグロウストーンを放置回収。</td>
+        </tr>
+        <tr>
+          <td class="col-no">85</td>
+          <td class="col-name">ガストトラップ<span class="mc-rank">44位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ソウルサンドの谷、黒曜石（ネザーゲート大量）またはマグマブロック・トロッコ、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">再生ポーション用のガストの涙を安全に確保。</td>
+        </tr>
+        <tr>
+          <td class="col-no">86</td>
+          <td class="col-name">レコード製造機<span class="mc-rank">83位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スケルトン、クリーパー、名札、建築ブロック、トラップドア、感圧板またはピストン、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">スケルトンの矢でクリーパーを倒しレコード収集。</td>
+        </tr>
+        <tr>
+          <td class="col-no">87</td>
+          <td class="col-name">帯電クリーパー製造施設<span class="mc-rank">84位</span></td>
+          <td class="col-mat" data-label="主な必要素材">避雷針、召雷付きトライデント、黒曜石、水入りバケツ、名札、クリーパーと各種モブ</td>
+          <td class="col-desc" data-label="概要">ゾンビやスケルトン等の頭を安全に収集。</td>
+        </tr>
+        <tr>
+          <td class="col-no">88</td>
+          <td class="col-name">スカルク製造機<span class="mc-rank">60位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スカルクカタリスト、石・丸石供給ライン（またはモブ処理層）、シルクタッチ付きクワ</td>
+          <td class="col-desc" data-label="概要">経験値をスカルクブロックとして貯蔵。</td>
+        </tr>
+        <tr>
+          <td class="col-no">89</td>
+          <td class="col-name">全自動ポーション工場<span class="mc-rank">97位</span></td>
+          <td class="col-mat" data-label="主な必要素材">醸造台、ドロッパー、ホッパー、クラフター、コンパレーター、リピーター、チェスト、各種ポーション材料</td>
+          <td class="col-desc" data-label="概要">在庫が減ると自動で調合・補充する上位設備。</td>
+        </tr>
+        <tr>
+          <td class="col-no">90</td>
+          <td class="col-name">ウォーデントラップ<span class="mc-rank">99位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スカルクシュリーカー、建築ブロック、水入りバケツ、エンティティ窒息用トロッコ大量（または落下処理）、ホッパー、チェスト</td>
+          <td class="col-desc" data-label="概要">最強モブを安全に処理しカタリストを回収。</td>
+        </tr>
+        <tr>
+          <td class="col-no">91</td>
+          <td class="col-name">トンネルボーラー<span class="mc-rank">95位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スライムブロック、ハチミツブロック、粘着ピストン、オブザーバー、TNT、サンゴ（Java複製式）またはディスペンサー</td>
+          <td class="col-desc" data-label="概要">古代の残骸や長距離トンネルを自動爆破掘削。</td>
+        </tr>
+        <tr>
+          <td class="col-no">92</td>
+          <td class="col-name">ワールドイーター<span class="mc-rank">100位</span></td>
+          <td class="col-mat" data-label="主な必要素材">スライム・ハチミツブロック大量、粘着ピストン、オブザーバー、黒曜石、TNT、レッドストーン回路材大量</td>
+          <td class="col-desc" data-label="概要">数百マス四方を岩盤まで丸ごと露天掘り。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 第7段階 -->
+  <section class="mc-phase" id="mc-phase-7">
+    <h2 class="mc-phase-title">第7段階：いつでも枠（息抜き・マルチ・趣味ギミック）</h2>
+    <p class="mc-phase-desc">進行度に関係なく、拠点づくりやマルチプレイの息抜きに作れる施設です。</p>
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th class="col-no">順</th>
+          <th class="col-name">施設名</th>
+          <th class="col-mat">主な必要素材</th>
+          <th class="col-desc">概要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-no">93</td>
+          <td class="col-name">ウーパールーパー繁殖・厳選水槽<span class="mc-rank">89位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ガラス、水入りバケツ、ウーパールーパー×2、熱帯魚入りバケツ大量</td>
+          <td class="col-desc" data-label="概要">超低確率の青ウーパールーパーを狙う水槽。</td>
+        </tr>
+        <tr>
+          <td class="col-no">94</td>
+          <td class="col-name">馬のスピード・ジャンプ力測定器<span class="mc-rank">75位</span></td>
+          <td class="col-mat" data-label="主な必要素材">トリップワイヤーフック、糸、レッドストーンランプ、リピーター、建築ブロック（高さ目印用）</td>
+          <td class="col-desc" data-label="概要">最強の馬の移動速度と跳躍力を数値化。</td>
+        </tr>
+        <tr>
+          <td class="col-no">95</td>
+          <td class="col-name">暗証番号付きセキュリティドア<span class="mc-rank">76位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ボタンまたは額縁、コンパレーター、レッドストーントーチ、レッドストーンダスト、鉄のドアまたは粘着ピストン</td>
+          <td class="col-desc" data-label="概要">正しい順番・角度で開く秘密基地ロック。</td>
+        </tr>
+        <tr>
+          <td class="col-no">96</td>
+          <td class="col-name">音ブロック自動演奏装置<span class="mc-rank">78位</span></td>
+          <td class="col-mat" data-label="主な必要素材">音ブロック大量、音色変更用ブロック（金・羊毛・木など）、リピーター、ボタンまたは感圧板</td>
+          <td class="col-desc" data-label="概要">ドアチャイムや好きなBGMを自動再生。</td>
+        </tr>
+        <tr>
+          <td class="col-no">97</td>
+          <td class="col-name">自動花火打ち上げ装置<span class="mc-rank">79位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ディスペンサー複数、オブザーバーまたはクロック回路、レバー、色付きロケット花火大量</td>
+          <td class="col-desc" data-label="概要">記念日や建築完成祝いに夜空へ花火を連続発射。</td>
+        </tr>
+        <tr>
+          <td class="col-no">98</td>
+          <td class="col-name">自動旗・地図アート作成サポート施設<span class="mc-rank">80位</span></td>
+          <td class="col-mat" data-label="主な必要素材">白紙の地図、機織り機、製図台、大量の羊毛・カーペット、各種染料、広大な整地スペース</td>
+          <td class="col-desc" data-label="概要">オリジナル地図アートや旗を制作するアトリエ。</td>
+        </tr>
+        <tr>
+          <td class="col-no">99</td>
+          <td class="col-name">自動アイテム販売機<span class="mc-rank">93位</span></td>
+          <td class="col-mat" data-label="主な必要素材">ホッパー、コンパレーター、ドロッパー、チェスト、レッドストーントーチ、額縁、看板</td>
+          <td class="col-desc" data-label="概要">マルチプレイ用の自動ショップ・ガチャ装置。</td>
+        </tr>
+        <tr>
+          <td class="col-no">100</td>
+          <td class="col-name">的ブロック射撃場・ミニゲーム施設<span class="mc-rank">94位</span></td>
+          <td class="col-mat" data-label="主な必要素材">的ブロック、レッドストーンランプ、レッドストーンダスト、弓・矢、装飾ブロック</td>
+          <td class="col-desc" data-label="概要">命中精度で光る得点板付きの射撃場。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="mc-note">
+    <p>※ 必要素材は代表的な構成の目安です。統合版（Switch等）とJava版で仕様が異なる装置（アイアンゴーレムトラップ・ゾンビピグリントラップ・襲撃者トラップ・TNT複製式など）は、プレイ環境に合わせた設計を選んでください。</p>
+  </div>
+</div>
