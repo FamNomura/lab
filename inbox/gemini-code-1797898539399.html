@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>北海道内 見学を受け入れてくれる施設・学校・穴場リスト（全57件＋相談ジャンル）</title>
+  <style>
+    :root {
+      --primary: #1b4f72;
+      --primary-light: #ebf5fb;
+      --accent: #2e86c1;
+      --border: #d5dbdb;
+      --bg: #f8f9fa;
+      --text: #2c3e50;
+      --muted: #5d6d7e;
+      --badge-free: #1e8449;
+      --badge-free-bg: #eafaf1;
+      --badge-res: #b7950b;
+      --badge-res-bg: #fef9e7;
+      --badge-ask: #7d3c98;
+      --badge-ask-bg: #f5eef8;
+      --badge-kid: #d35400;
+      --badge-kid-bg: #fef5e7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: "BIZ UDPGothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.75rem;
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* 目次ナビゲーション */
+    .toc {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-weight: bold;
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .toc ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: bold;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      margin-top: 40px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.2rem;
+      border-radius: 6px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      background: #eef3f7;
+      color: var(--primary);
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafcfd;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .facility-name {
+      font-weight: bold;
+      color: #1a252f;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .b-free {
+      color: var(--badge-free);
+      background: var(--badge-free-bg);
+      border: 1px solid #a9dfbf;
+    }
+
+    .b-res {
+      color: var(--badge-res);
+      background: var(--badge-res-bg);
+      border: 1px solid #f9e79f;
+    }
+
+    .b-ask {
+      color: var(--badge-ask);
+      background: var(--badge-ask-bg);
+      border: 1px solid #d7bde2;
+    }
+
+    .b-kid {
+      color: var(--badge-kid);
+      background: var(--badge-kid-bg);
+      border: 1px solid #fad7a0;
+    }
+
+    /* 穴場ジャンルカード */
+    .genre-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .genre-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .genre-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--primary);
+      border-bottom: 1px solid #ebedef;
+      padding-bottom: 6px;
+    }
+
+    .genre-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* コツボックス */
+    .tips-box {
+      background: #f4f9f9;
+      border: 1px solid #aed6f1;
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+
+    .tips-box h3 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .tips-box ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .tips-box li {
+      margin-bottom: 8px;
+    }
+
+    .tips-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-footer {
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 18px 14px;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+      h2 {
+        font-size: 1.05rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .table-wrap {
+        overflow: visible;
+      }
+      table {
+        min-width: 0;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>北海道内 見学を受け入れてくれる施設・学校・穴場リスト</h1>
+    <p class="lead">
+      北海道内で公式に見学を受け入れている施設・学校から、事前相談で視察や見学に応じてくれやすい地元企業・研究機関・親子向けスポットまでを網羅した一覧です（具体的な施設・学校：全57件）。
+    </p>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">カテゴリ目次</p>
+      <ul>
+        <li><a href="#cat-food">1. 食品・飲料・お菓子・コスメ工場（29件）</a></li>
+        <li><a href="#cat-craft">2. 新聞印刷・ものづくり・工芸（3件）</a></li>
+        <li><a href="#cat-school">3. 大学・学校・キャンパス施設（3件）</a></li>
+        <li><a href="#cat-research">4. 公的試験場・研究機関（5件）</a></li>
+        <li><a href="#cat-infra">5. 水道・ごみ処理・エネルギー（5件）</a></li>
+        <li><a href="#cat-public">6. 官公庁・消防・警察・自衛隊・乗り物（9件）</a></li>
+        <li><a href="#cat-nature">7. 自然・生き物・農業の学び施設（3件）</a></li>
+        <li><a href="#cat-unlisted">8. 公に枠がなくても相談しやすい穴場ジャンル＆依頼のコツ</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. 食品・飲料・お菓子・コスメ工場 -->
+    <h2 id="cat-food">1. 食品・飲料・お菓子・コスメ・ものづくり工場（29件）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">施設名・区分</th>
+            <th style="width: 13%;">エリア</th>
+            <th style="width: 40%;">見学の特徴・見どころ</th>
+            <th style="width: 23%;">利用・予約の目安</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="facility-name">カルビー㈱ 北海道工場</span>
+              <span class="badge b-res">要予約</span>
+              <span class="badge b-kid">小学生〜OK</span>
+            </td>
+            <td>千歳市</td>
+            <td>じゃがいもの洗浄からフライ工程、ポテトチップスや「じゃがポックル」の製造ラインを窓越しに見学（約90分）。</td>
+            <td>平日 8:00〜16:30（土日休）。事前予約制。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">サッポロビール 北海道工場</span>
+              <span class="badge b-res">要予約</span>
+            </td>
+            <td>恵庭市</td>
+            <td>ガイド案内付きでビールの仕込み〜パッケージングを学ぶ無料ツアー（約60分）。試飲あり。</td>
+            <td>水〜日 10:10〜16:00（月・火休）。WEB・電話予約。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">キリンビール㈱ 北海道千歳工場</span>
+              <span class="badge b-res">要予約</span>
+            </td>
+            <td>千歳市</td>
+            <td>素材選びから仕込み・発酵・パッケージングまでを約90分かけてじっくり見学。</td>
+            <td>水〜日 9:30〜16:00（月・火休）。WEB・電話予約。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">柳月スイートピア・ガーデン</span>
+              <span class="badge b-free">予約不要</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>音更町</td>
+            <td>銘菓「三方六」の白樺模様を描く工程や切り分けを無料の見学コースから自由に観察可能。</td>
+            <td>毎日 9:00〜17:00。見学予約不要（体験教室は要予約）。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">みんなの工場 by SHIRO｜㈱シロ 工場</span>
+              <span class="badge b-free">自由見学あり</span>
+              <span class="badge b-res">ツアー要予約</span>
+            </td>
+            <td>砂川市</td>
+            <td>ガラス張りの研究開発室・調合室・充填室は入館無料で自由見学。有料ツアーや視察コースも用意。</td>
+            <td>施設 10:00〜19:00。工場稼働は平日 10:00〜17:30／土 〜12:30（日祝休み）。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">福山醸造㈱ 札幌醤油工場</span>
+              <span class="badge b-res">要予約</span>
+            </td>
+            <td>札幌市東区</td>
+            <td>北海道遺産の赤レンガ造りの現役醤油蔵で、説明・映像鑑賞と醤油・味噌づくりの現場見学（無料・約60分）。</td>
+            <td>平日 8:30〜17:00（土日休）。WEB・電話予約。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">福山醸造㈱ 本社</span>
+              <span class="badge b-free">直売あり</span>
+              <span class="badge b-ask">視察相談窓口</span>
+            </td>
+            <td>札幌市東区</td>
+            <td>札幌醤油工場と同敷地内の本社・直売ショップ。団体視察や特別な見学相談の連絡窓口としても機能。</td>
+            <td>平日 10:00〜16:00（土日休）。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">高砂酒造㈱</span>
+              <span class="badge b-free">展示自由</span>
+              <span class="badge b-ask">蔵見学要相談</span>
+            </td>
+            <td>旭川市</td>
+            <td>1899年創業「国士無双」の酒蔵。蔵造りの「明治酒蔵」内展示は自由見学可能。</td>
+            <td>毎日 9:00〜17:00。本格的な蔵内見学は事前確認推奨。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">㈱植松電機</span>
+              <span class="badge b-ask">事前相談・予約</span>
+            </td>
+            <td>赤平市</td>
+            <td>マグネット製造と民間ロケット開発の企業。ものづくり見学や教育旅行・企業視察の受け入れ実績が豊富。</td>
+            <td>見学条件・日程は公式サイトまたは電話で事前確認。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">日本醤油工業株式会社直売店</span>
+              <span class="badge b-free">直売あり</span>
+              <span class="badge b-ask">現場は要相談</span>
+            </td>
+            <td>旭川市</td>
+            <td>老舗醤油メーカーの直売拠点。地域に開かれており、学習目的での視察やヒアリング相談がしやすい。</td>
+            <td>直売店 毎日 10:00〜17:30。製造現場の見学可否は事前相談。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">㈱壺屋総本店 本社･忠和工場</span>
+              <span class="badge b-ask">事前相談</span>
+            </td>
+            <td>旭川市</td>
+            <td>旭川の老舗菓子メーカーの店舗併設本社工場。地域学習や職業研究の文脈で相談窓口になりやすい。</td>
+            <td>店舗 毎日 9:00〜19:00。工場内部の見学可否は事前問い合わせ。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">日本ハム北海道ファクトリー㈱ 工場</span>
+              <span class="badge b-ask">事前相談</span>
+            </td>
+            <td>旭川市</td>
+            <td>工業団地内の食品加工・製造拠点。衛生管理上飛び込み不可だが、団体等の社会見学・視察相談候補。</td>
+            <td>受け入れ対象・条件は事前に直接電話確認が必要。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">日本ハム北海道㈱ 本社＆旭川工場</span>
+              <span class="badge b-ask">事前相談</span>
+            </td>
+            <td>旭川市</td>
+            <td>工業団地内の本社機能および工場拠点。企業見学・職場見学・団体視察の相談窓口として確認可能。</td>
+            <td>一般見学の可否・条件は事前に直接確認が必要。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">ロイズカカオ&amp;チョコレートタウン</span>
+              <span class="badge b-res">チケット・予約推奨</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>当別町</td>
+            <td>カカオ農園からチョコ製造工程まで遊びながら学べる体験型工場施設。ワークショップも充実。</td>
+            <td>毎日 10:00〜17:00。体験エリア・WSは事前予約確認推奨。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">ロイズタウン工場直売店</span>
+              <span class="badge b-free">予約不要</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>当別町</td>
+            <td>工場敷地内に併設された直売拠点。工場見学とセットで限定スイーツやできたての雰囲気を楽しめる。</td>
+            <td>毎日 9:00〜18:00。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">ロイズチョコレートワールド</span>
+              <span class="badge b-free">予約不要</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>千歳市<br>（新千歳空港）</td>
+            <td>連絡施設3階にあり、ガラス越しに実際のチョコ製造ラインやデコレーション作業を間近に見学可能。</td>
+            <td>毎日 8:30〜19:00。ふらっと立ち寄りOK。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">ロイズ 新千歳空港店</span>
+              <span class="badge b-free">予約不要</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>千歳市<br>（新千歳空港）</td>
+            <td>国内線ターミナル2階のショップ。空港見学や展望デッキ散策とあわせて立ち寄れる。</td>
+            <td>毎日 8:30〜19:30。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">白い恋人パーク</span>
+              <span class="badge b-free">一部自由</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>札幌市西区</td>
+            <td>製造ライン見学に加え、チョコの歴史展示、お菓子作り体験、中庭や鉄道コンテンツなど子ども向け仕掛けが豊富。</td>
+            <td>毎日 10:00〜19:00（体験・有料エリアはチケット確認）。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">壺屋 き花の杜</span>
+              <span class="badge b-free">予約不要</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>旭川市</td>
+            <td>カフェや庭園を備えた複合施設。木の温もりあふれる空間でスイーツづくりを身近に感じながら過ごせる。</td>
+            <td>毎日 9:30〜18:00。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">雪印メグミルク 酪農と乳の歴史館</span>
+              <span class="badge b-res">要予約</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>札幌市東区</td>
+            <td>約850点の歴史展示と隣接する札幌工場の製造工程を無料見学。自由研究に最適。</td>
+            <td>平日 9:00〜17:00（土日休）。事前予約制。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">よつ葉乳業㈱ 十勝主管工場</span>
+              <span class="badge b-res">要予約</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>音更町</td>
+            <td>「おいしさまっすぐ館」を併設。製造ライン見学、酪農家の仕事紹介、牛のエサ実物展示など体感型展示が充実。</td>
+            <td>平日 8:30〜17:00（土日休）。見学予約は事前確認。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">明治なるほどファクトリー十勝｜㈱明治</span>
+              <span class="badge b-res">完全予約制</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>芽室町</td>
+            <td>ナチュラルチーズ・生クリーム工場の無料見学。製造ライン、トリックアート、巨大カマンベールオブジェあり。</td>
+            <td>平日 8:30〜17:00（土日休）。完全予約制・無料。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">㈱ミルクの郷</span>
+              <span class="badge b-res">事前確認</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>札幌市東区</td>
+            <td>サッポロさとらんど併設。工場見学の「ミルク館」や模擬牛で搾乳体験ができる「牛の館」があり牛乳も味わえる。</td>
+            <td>平日 8:45〜17:30（土日休）。開催日程は事前確認推奨。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">富良野チーズ工房</span>
+              <span class="badge b-free">見学自由</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>富良野市</td>
+            <td>熟成庫・製造室の見学に加え、バター・アイス・チーズの手作り体験やピザ工房があり食育に人気。</td>
+            <td>毎日 9:00〜16:00。手作り体験は予約状況確認推奨。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">かま栄 工場直売店</span>
+              <span class="badge b-free">予約不要</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>小樽市</td>
+            <td>見学通路のガラス越しに職人さんのかまぼこ作りを無料見学。揚げたてのパンロール等も味わえる。</td>
+            <td>毎日 9:00〜18:00。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">㈱布目</span>
+              <span class="badge b-ask">要電話確認</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>函館市</td>
+            <td>「社長のいか塩辛」などの水産加工メーカー。北海道ならではの海産物加工の現場を学べる穴場。</td>
+            <td>平日 8:00〜17:00（土日休）。見学可否・条件は事前電話確認。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">北海道コカ･コーラボトリング㈱ 工場見学窓口</span>
+              <span class="badge b-res">要予約</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>札幌市清田区</td>
+            <td>お茶・コーヒー・炭酸飲料が高速でペットボトルや缶に詰められる迫力あるラインを見学。</td>
+            <td>窓口 平日 9:00〜12:00 / 13:00〜17:00（土日休）。事前予約制。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">ナチュの森</span>
+              <span class="badge b-free">予約不要あり</span>
+              <span class="badge b-kid">子ども向け</span>
+            </td>
+            <td>白老町</td>
+            <td>スキンケアメーカー直営の「工園（工場＋庭園）」。ものづくり見学と自然豊かな外遊び・カフェを両立。</td>
+            <td>金〜火 10:00〜17:00（水・木曜定休）。</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="facility-name">くるるの杜</span>
+              <span class="badge b-res">体験要予約</span>
+              <span class="badge b-kid">子ども向け</span>
