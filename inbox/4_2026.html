@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旭川高専 小学4年生以上向け 年間イベントスケジュール（2026年度）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * Balanced · Education & Personal Planning · Answer-first headline + open metric strip ·
+     * Hero -> Monthly density SVG chart -> Full chronological table -> Grade-level breakdown ->
+     * Outreach (Demae) lectures table -> Middle-school distinction & FY2027 prep -> Sources ·
+     * Fonts: Noto Serif JP (display & pull quote) + Noto Sans JP (body) + JetBrains Mono (data) ·
+     * Palette: Cool slate white (#F7F9FC), deep cobalt (#1D4ED8 / #1E3A8A), teal (#0D9488 / #115E59) ·
+     * Image radius: 0 (no photos) · Emphasis moment: 3-column open metric strip ·
+     * Signature element: Monthly stacked bar SVG chart · Chart types: Stacked vertical bar
+     */
+    :root {
+      --paper: #F7F9FC;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-2: #0D9488;
+      --accent-2-text: #115E59;
+      --pad-x: clamp(24px, 8vw, 112px);
+      --font-display: 'Noto Serif JP', serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 64px var(--pad-x) 92px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-thickness: 2px;
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(28px, 3.6vw, 46px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(24px, 2.8vw, 34px);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h3 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.4;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+
+    .measure {
+      max-width: 68ch;
+    }
+
+    .deck {
+      font-size: clamp(16px, 1.5vw, 19px);
+      line-height: 1.7;
+      color: var(--ink2);
+      max-width: 66ch;
+      margin: 0 0 36px;
+    }
+
+    .sec {
+      margin-top: 84px;
+      padding-top: 32px;
+      border-top: 1px solid var(--hair);
+    }
+
+    /* Hero metric strip (open canvas, hairlines only) */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      padding: 28px 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hair);
+      margin-top: 12px;
+    }
+
+    .metric-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(38px, 4.5vw, 56px);
+      line-height: 1.1;
+      color: var(--accent-text);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .metric-num.teal {
+      color: var(--accent-2-text);
+    }
+
+    .metric-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .metric-note {
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Figures & SVG charts */
+    figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-family: var(--font-body);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0 0 14px;
+      text-wrap: pretty;
+    }
+
+    figcaption {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--ink2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+    }
+
+    /* SVG hover interaction (pure CSS, zero JS) */
+    .bar-group rect {
+      transition: opacity 0.15s ease;
+    }
+
+    svg.monthly-chart:hover .bar-group rect {
+      opacity: 0.45;
+    }
+
+    svg.monthly-chart .bar-group:hover rect {
+      opacity: 1;
+    }
+
+    /* Open tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    thead th {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+      padding: 12px 14px 12px 0;
+      border-bottom: 2px solid var(--ink);
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 13px 14px 13px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    tbody td.col-title {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    tbody td.num,
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .sub-detail {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--mute);
+      margin-top: 3px;
+    }
+
+    .status-done {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mute);
+      white-space: nowrap;
+    }
+
+    .status-upcoming {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    .status-open {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-2-text);
+      white-space: nowrap;
+    }
+
+    /* 3-column open strip for grade tiers */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .col-block {
+      border-top: 2px solid var(--ink);
+      padding-top: 16px;
+    }
+
+    .col-block.accent-top {
+      border-top-color: var(--accent);
+    }
+
+    .col-block.teal-top {
+      border-top-color: var(--accent-2);
+    }
+
+    .col-block ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--ink2);
+      font-size: 14px;
+    }
+
+    .col-block li {
+      margin-bottom: 8px;
+    }
+
+    /* Asymmetric split layout */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Pull quote / takeaway callout (open canvas, left hairline) */
+    .callout {
+      border-left: 3px solid var(--accent);
+      padding-left: 24px;
+      margin: 36px 0 0;
+      max-width: 64ch;
+    }
+
+    .callout p {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2vw, 24px);
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Sources list */
+    .sources-list {
+      margin: 16px 0 0;
+      padding-left: 22px;
+      font-size: 14px;
+      color: var(--ink2);
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    @media screen and (max-width: 820px) {
+      .metric-strip,
+      .three-col,
+      .split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .sec {
+        margin-top: 56px;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      .metric-strip, .three-col, .split { break-inside: avoid; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>旭川高専 小学4年生以上向け 年間スケジュール（2026年度）</h1>
+      <p class="deck">
+        2026年12月22日時点で判明している令和8年度（2026年4月〜2027年3月）の旭川工業高等専門学校における小学生（4年生以上）受け入れイベントを、終了済み・開催予定を含めて整理しました。公開講座は1月の最終回を含め今年度分の申込を締め切っていますが、小学校や地域団体向けの出前講座は翌年1月まで受け付けています。
+      </p>
+
+      <div class="metric-strip">
+        <div>
+          <div class="metric-num">20回</div>
+          <div class="metric-label">年間対象イベント・公開講座（延べ）</div>
+          <p class="metric-note">公開講座15回（小4以上対象分）、学内・地域イベント5件、通年プログラム1件を実施。</p>
+        </div>
+        <div>
+          <div class="metric-num teal">13講座</div>
+          <div class="metric-label">通年受付の出前講座（翌年1月まで）</div>
+          <p class="metric-note">6月〜2月の原則平日に実施。全13講座が小学生以上の対象に含まれます。</p>
+        </div>
+        <div>
+          <div class="metric-num">4月・7月</div>
+          <div class="metric-label">次年度に向けた募集の2大ピーク</div>
+          <p class="metric-note">ジュニアドクター育成塾は4月募集開始、夏休み公開講座は7月上旬〜下旬が締切目安。</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="sec">
+      <figure>
+        <div class="fig-title">小学生向けイベントは7〜8月の夏休みに集中し、秋から冬にかけて体験展示と半導体講座が続く</div>
+        <div class="chart-legend" aria-label="凡例">
+          <span class="legend-item"><span class="legend-swatch" style="background: #1D4ED8;"></span>公開講座（事前申込制）</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: #0D9488;"></span>学内・地域体験イベント（高専祭・ロボコン・出展等）</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: #334155;"></span>ジュニアドクター育成塾2.0（説明会・入塾式）</span>
+        </div>
+        <svg class="monthly-chart" viewBox="0 0 720 380" width="100%" role="img" aria-label="2026年度 月別イベント開催件数グラフ">
+          <!-- Horizontal gridlines (max = 8 events; y from 310 down to 50 -> 32.5px per event) -->
+          <line x1="60" y1="310" x2="690" y2="310" stroke="#0F172A" stroke-width="1.5" />
+          <line x1="60" y1="245" x2="690" y2="245" stroke="#CBD5E1" stroke-width="1" />
+          <line x1="60" y1="180" x2="690" y2="180" stroke="#CBD5E1" stroke-width="1" />
+          <line x1="60" y1="115" x2="690" y2="115" stroke="#CBD5E1" stroke-width="1" />
+          <line x1="60" y1="50" x2="690" y2="50" stroke="#CBD5E1" stroke-width="1" />
+
+          <!-- Y-axis labels -->
+          <text x="48" y="314" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">0</text>
+          <text x="48" y="249" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">2</text>
+          <text x="48" y="184" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">4</text>
+          <text x="48" y="119" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">6</text>
+          <text x="48" y="54" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">8件</text>
+
+          <!-- Current date vertical marker (Dec 22 -> between Dec and Jan) -->
+          <line x1="528" y1="36" x2="528" y2="310" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="4 4" />
+          <text x="534" y="48" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">現在（12/22）</text>
+
+          <!-- Monthly bars: x centers at 86, 138, 190, 242, 294, 346, 398, 450, 502, 554 (adjusted spacing: 52px step starting at 72) -->
+          <!-- 12 months: 4月..3月 -> step = 52px, bar width = 28px -->
+          <!-- 4月 (x=72): 0 (ジュニアドクター募集開始) -->
+          <g class="bar-group">
+            <title>4月: ジュニアドクター育成塾2.0 募集開始（4/1〜）</title>
+            <rect x="72" y="277.5" width="28" height="32.5" fill="#334155" />
+            <text x="86" y="269" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">1</text>
+          </g>
+          <!-- 5月 (x=124): 1 (応募説明会・ミニサイエンスフェスタ) -->
+          <g class="bar-group">
+            <title>5月: ジュニアドクター応募説明会・ミニサイエンスフェスタ（5/15・16）</title>
+            <rect x="124" y="277.5" width="28" height="32.5" fill="#334155" />
+            <text x="138" y="269" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">1</text>
+          </g>
+          <!-- 6月 (x=176): 2 (まちなかキャンパス1 + ジュニアドクター入塾式1) -->
+          <g class="bar-group">
+            <title>6月: まちなかキャンパス2026、ジュニアドクター入塾式（計2件）</title>
+            <rect x="176" y="277.5" width="28" height="32.5" fill="#0D9488" />
+            <rect x="176" y="245" width="28" height="32.5" fill="#334155" />
+            <text x="190" y="237" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">2</text>
+          </g>
+          <!-- 7月 (x=228): 2 (公開講座2) -->
+          <g class="bar-group">
+            <title>7月: 公開講座2件（計算機の中の宇宙、多足ロボット製作）</title>
+            <rect x="228" y="245" width="28" height="65" fill="#1D4ED8" />
+            <text x="242" y="237" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">2</text>
+          </g>
+          <!-- 8月 (x=280): 8 (公開講座7 + サイエンスパーク1) -->
+          <g class="bar-group">
+            <title>8月: 公開講座7件＋2026サイエンスパーク出展（計8件・年間最多）</title>
+            <rect x="280" y="82.5" width="28" height="227.5" fill="#1D4ED8" />
+            <rect x="280" y="50" width="28" height="32.5" fill="#0D9488" />
+            <text x="294" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#1E3A8A">8</text>
+          </g>
+          <!-- 9月 (x=332): 2 (公開講座1 + ロボコン1) -->
+          <g class="bar-group">
+            <title>9月: 公開講座（線香花火）＋高専ロボコン2026北海道地区大会（計2件）</title>
+            <rect x="332" y="277.5" width="28" height="32.5" fill="#1D4ED8" />
+            <rect x="332" y="245" width="28" height="32.5" fill="#0D9488" />
+            <text x="346" y="237" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">2</text>
+          </g>
+          <!-- 10月 (x=384): 1 (高専祭1) -->
+          <g class="bar-group">
+            <title>10月: 第64回高専祭（10/17・18）</title>
+            <rect x="384" y="277.5" width="28" height="32.5" fill="#0D9488" />
+            <text x="398" y="269" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">1</text>
+          </g>
+          <!-- 11月 (x=436): 3 (公開講座2 + サイパル展覧会1) -->
+          <g class="bar-group">
+            <title>11月: 公開講座2件（宇宙膨張・半導体第3回）＋サイパル『夢』の高専展覧会（計3件）</title>
+            <rect x="436" y="245" width="28" height="65" fill="#1D4ED8" />
+            <rect x="436" y="212.5" width="28" height="32.5" fill="#0D9488" />
+            <text x="450" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">3</text>
+          </g>
+          <!-- 12月 (x=488): 2 (公開講座2) -->
+          <g class="bar-group">
+            <title>12月: 公開講座2件（動力自動車・半導体第4回）</title>
+            <rect x="488" y="245" width="28" height="65" fill="#1D4ED8" />
+            <text x="502" y="237" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">2</text>
+          </g>
+          <!-- 1月 (x=540 -> shift slightly right of Dec 22 line? Better: put Dec 22 line at x=530, Jan at 548, Feb at 600, Mar at 652) -->
+          <!-- Adjust Jan/Feb/Mar slightly: wait, keep uniform 52px grid: 4月=72, 5月=124, 6月=176, 7月=228, 8月=280, 9月=332, 10月=384, 11月=436, 12月=488, 1月=540, 2月=592, 3月=644. Move Dec 22 line to x=528! -->
+          <g class="bar-group">
+            <title>1月: 公開講座（半導体プロセス体験講座 第5回・1/9開催、受付終了）</title>
+            <rect x="540" y="277.5" width="28" height="32.5" fill="#1D4ED8" />
+            <text x="554" y="269" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#1E3A8A">1</text>
+          </g>
+          <!-- 2月 (x=592): 0 (出前講座は2月まで実施) -->
+          <!-- 3月 (x=644): 0 -->
+
+          <!-- X-axis labels -->
+          <text x="86" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">4月</text>
+          <text x="138" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">5月</text>
+          <text x="190" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">6月</text>
+          <text x="242" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">7月</text>
+          <text x="294" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#0F172A">8月</text>
+          <text x="346" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">9月</text>
+          <text x="398" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">10月</text>
+          <text x="450" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">11月</text>
+          <text x="502" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">12月</text>
+          <text x="554" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">1月</text>
+          <text x="606" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">2月</text>
+          <text x="658" y="334" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">3月</text>
+
+          <!-- Note bar for Demae (June to Feb) -->
+          <line x1="176" y1="358" x2="620" y2="358" stroke="#0D9488" stroke-width="3" />
+          <text x="398" y="375" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#115E59">出前講座（全13講座）：6月〜2月実施（申込は1月まで）</text>
+        </svg>
+        <figcaption>
+          単位：件数（各月の公開講座開講回数・外部出展・学内一般公開イベントの合計。ジュニアドクター育成塾2.0の7月以降の定例講座および出前講座の個別開催回数は除く）。出典：旭川工業高等専門学校公式サイト、北海道ジュニアドクター育成塾2.0公式サイト。
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="sec">
+      <h2>2026年度 年間イベント一覧（時系列）</h2>
+      <p class="measure">
+        小学4年生以上が参加できる全イベントを日付順に並べています。公開講座は定員5〜20名の先着順が多く、夏休み前後に募集締切が集中します。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日程</th>
+              <th>イベント・講座名 / 内容</th>
+              <th>対象学年</th>
+              <th>定員・費用</th>
+              <th>状況</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">2026/04/01〜<br>06/22（募集）<br>06/27〜通年</td>
+              <td class="col-title">
+                <a href="https://www.hjdc.jp/archives/5714" target="_blank" rel="noopener noreferrer">北海道ジュニアドクター育成塾2.0</a>
+                <span class="sub-detail">5/15・16等に応募説明会（ミニサイエンスフェスタ併催）。6/27入塾式以降、月2回程度の体験型講座（対面・Zoom並行）と1泊2日施設見学を実施。</span>
+              </td>
+              <td>小学5年〜中学3年</td>
+              <td class="num">選抜制</td>
+              <td><span class="status-done">募集終了／実施中</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/06/20(土)<br>〜06/21(日)</td>
+              <td class="col-title">
+                まちなかキャンパス2026（出展）
+                <span class="sub-detail">旭川平和通買物公園（宮下通〜7条緑道）で開催される大規模教育イベントに旭川高専が出展。</span>
+              </td>
+              <td>小学生〜一般</td>
+              <td class="num">予約不要</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/07/12(日)<br>13:00〜15:00</td>
+              <td class="col-title">
+                公開講座① 自分の宇宙を作ってみよう！〜計算機の中の宇宙〜
+                <span class="sub-detail">プログラミングを通して惑星の動きをシミュレーション。</span>
+              </td>
+              <td>小学5年〜中学3年</td>
+              <td class="num">15名 / 500円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/07/18(土)<br>10:00〜12:00</td>
+              <td class="col-title">
+                公開講座② 多足ロボット製作体験講座
+                <span class="sub-detail">リモコン型六足歩行ロボットを製作し、走行・サッカー競技で性能を確認。</span>
+              </td>
+              <td>小学4年〜中学3年</td>
+              <td class="num">10名 / 3,000円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/08/02(日)<br>10:00〜12:00</td>
+              <td class="col-title">
+                公開講座⑤ オリジナル置時計を作ってみよう！
+                <span class="sub-detail">コンピューター制御の工作機械で金属加工し、時計キットを組み立て。</span>
+              </td>
+              <td>小学5年〜中学3年</td>
+              <td class="num">10名 / 1,000円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/08/02(日)<br>13:00〜15:00</td>
+              <td class="col-title">
+                公開講座④ 半導体と電気に詳しくなろう
+                <span class="sub-detail">半導体部品を使った実験と電気の性質を学ぶ実験。</span>
+              </td>
+              <td>小学1年〜中学3年</td>
+              <td class="num">10名 / 500円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/08/06(木)</td>
+              <td class="col-title">
+                <a href="https://www.asahikawa-nct.ac.jp/news/2026/08/2026_3.html" target="_blank" rel="noopener noreferrer">2026サイエンスパーク（道内4高専合同出展）</a>
+                <span class="sub-detail">北海道大学 総合教育棟（札幌市）。半導体展示・実験・プログラミング体験や事前申込制「光る星座盤を作ろう」を実施。</span>
+              </td>
+              <td>小学生（全学年）</td>
+              <td class="num">一部事前申込</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/08/07(金)<br>10:00〜15:00</td>
+              <td class="col-title">
+                公開講座⑮ 半導体をよく知ろう！〜プロセス体験講座〜（第2回）
+                <span class="sub-detail">半導体の特性実験とフォトリソグラフィー体験（※8/2の第1回は中学生限定）。</span>
+              </td>
+              <td>小学1年〜中学3年</td>
+              <td class="num">6名 / 500円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/08/22(土)<br>09:00〜12:00</td>
+              <td class="col-title">
+                公開講座⑦ はんだ付けで作るワイヤークラフト
+                <span class="sub-detail">はんだ付けで手のひらサイズの三輪車の置物を製作。</span>
+              </td>
+              <td>小学3年〜中学3年</td>
+              <td class="num">10名 / 600円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/08/22(土)<br>10:00〜12:00</td>
+              <td class="col-title">
+                公開講座⑥ ミニ「刀鍛冶」体験，日本刀を作ってみよう！
+                <span class="sub-detail">釘を材料に鍛造・焼入れを行いペーパーナイフを製作。</span>
+              </td>
+              <td>小学1年〜中学3年</td>
+              <td class="num">10名 / 700円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/08/29(土)<br>10:00〜12:00</td>
+              <td class="col-title">
+                公開講座⑧ ものの壊れる瞬間を見てみよう！
+                <span class="sub-detail">風船やグラス等の破壊の瞬間を高速度カメラで撮影・観察。</span>
+              </td>
+              <td>小学1年〜中学3年</td>
+              <td class="num">5名 / 1,000円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/08/30(日)<br>10:00〜11:30</td>
+              <td class="col-title">
+                公開講座⑨ 金の色って何色？〜化学実験で探る光と色の鮮やかな世界〜
+                <span class="sub-detail">色が変わるカラフルな化学実験を通して光と色の科学を探究。</span>
+              </td>
+              <td>小学6年〜中学3年</td>
+              <td class="num">20名 / 500円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/09/12(土)<br>10:30〜11:30</td>
+              <td class="col-title">
+                公開講座⑩ 線香花火をつくろう
+                <span class="sub-detail">調合した火薬・発色剤を半紙にくるんで線香花火を製作・観察。</span>
+              </td>
+              <td>小学3年〜社会人</td>
+              <td class="num">20名 / 500円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/09/27(日)<br>12:00〜15:30</td>
+              <td class="col-title">
+                <a href="https://www.asahikawa-nct.ac.jp/robocon2026hokkaido.html" target="_blank" rel="noopener noreferrer">高専ロボコン2026 北海道地区大会（観覧）</a>
+                <span class="sub-detail">旭川高専 第一体育館。道内4高専によるロボット競技を観覧（入場整理券制・1歳以上必要）。</span>
+              </td>
+              <td>一般観覧可</td>
+              <td class="num">事前応募 / 無料</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/10/17(土)<br>〜10/18(日)</td>
+              <td class="col-title">
+                <a href="https://www.asahikawa-nct.ac.jp/news/2026/09/64.html" target="_blank" rel="noopener noreferrer">第64回 高専祭</a>
+                <span class="sub-detail">学科展示、実験体験ブース、模擬店、ステージ企画等を一般公開（※併催の進学説明会・個別相談会は中学生対象）。</span>
+              </td>
+              <td>一般公開</td>
+              <td class="num">入場無料</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/11/07(土)</td>
+              <td class="col-title">
+                <a href="https://www.asahikawa-nct.ac.jp/news/2026/11/post_59.html" target="_blank" rel="noopener noreferrer">『夢』の高専展覧会（サイパル）</a>
+                <span class="sub-detail">旭川市科学館サイパル特別展示室。ロボット操縦、学生制作ゲーム、化学実験、レーザーコースター作り等。</span>
+              </td>
+              <td>子ども〜大人</td>
+              <td class="num">体験無料</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/11/08(日)<br>10:00〜12:00</td>
+              <td class="col-title">
+                公開講座⑫ 宇宙膨張を発見しよう
+                <span class="sub-detail">風船で宇宙を再現し、物理量を測定して宇宙膨張の仕組みを考察。</span>
+              </td>
+              <td>小学4年〜中学3年</td>
+              <td class="num">10名 / 500円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/11/14(土)<br>10:00〜15:00</td>
+              <td class="col-title">
+                公開講座⑮ 半導体をよく知ろう！〜プロセス体験講座〜（第3回）
+                <span class="sub-detail">半導体特性実験とフォトリソグラフィー体験。</span>
+              </td>
+              <td>小学1年〜中学3年</td>
+              <td class="num">6名 / 500円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/12/05(土)<br>10:00〜12:00</td>
+              <td class="col-title">
+                公開講座⑭ 色々な動力で動く自動車を作ってみよう！
+                <span class="sub-detail">さまざまなモデルカーを組み立てて試走。</span>
+              </td>
+              <td>小学1年〜中学3年</td>
+              <td class="num">5名 / 1,000円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/12/19(土)<br>10:00〜15:00</td>
+              <td class="col-title">
+                公開講座⑮ 半導体をよく知ろう！〜プロセス体験講座〜（第4回）
+                <span class="sub-detail">半導体特性実験とフォトリソグラフィー体験。</span>
+              </td>
+              <td>小学1年〜中学3年</td>
+              <td class="num">6名 / 500円</td>
+              <td><span class="status-done">終了</span></td>
+            </tr>
+            <tr>
+              <td class="num">2027/01/09(土)<br>10:00〜15:00</td>
+              <td class="col-title">
+                公開講座⑮ 半導体をよく知ろう！〜プロセス体験講座〜（第5回）
+                <span class="sub-detail">今年度の公開講座としては最終回。すでに申込受付は終了しています。</span>
+              </td>
+              <td>小学1年〜中学3年</td>
+              <td class="num">6名 / 500円</td>
+              <td><span class="status-upcoming">開催予定（受付終了）</span></td>
+            </tr>
+            <tr>
+              <td class="num">2026/06〜2027/02<br>（原則平日）</td>
+              <td class="col-title">
+                <a href="https://www.asahikawa-nct.ac.jp/rc_info/techno/index3.html" target="_blank" rel="noopener noreferrer">出前講座（全13講座）</a>
+                <span class="sub-detail">小学校行事や地域イベント向けに講師を派遣（本校会場での実施も相談可）。</span>
+              </td>
+              <td>小学生〜社会人<br>（講座別設定）</td>
+              <td class="num">500〜1,500円/人</td>
+              <td><span class="status-open">受付中（1月まで）</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>学年ごとに広がる参加枠</h2>
+      <p class="measure">
+        小学4年生から参加できる公開講座・一般イベントが土台となり、小学5年生で通年型の「北海道ジュニアドクター育成塾2.0」やプログラミング・金属加工講座が、小学6年生で本格的な化学実験が解禁されます。
+      </p>
+
+      <div class="three-col">
+        <div class="col-block">
+          <h3>小学4年生から参加可能</h3>
+          <ul>
+            <li>公開講座：多足ロボット製作（小4〜）、宇宙膨張を発見しよう（小4〜）</li>
+            <li>公開講座（小1・小3〜）：半導体と電気、半導体プロセス体験、ミニ「刀鍛冶」、ワイヤークラフト、高速度カメラ観察、線香花火、動力自動車</li>
+            <li>学内・地域イベント：まちなかキャンパス、サイエンスパーク、ロボコン観覧、高専祭、サイパル『夢』の高専展覧会</li>
+            <li>出前講座：13講座中10講座（小学生〜・小3〜・小4〜）</li>
+          </ul>
+        </div>
+        <div class="col-block accent-top">
+          <h3>小学5年生から追加</h3>
+          <ul>
+            <li><strong>北海道ジュニアドクター育成塾2.0</strong>（小5〜中3・年間を通じた探究プログラム）</li>
+            <li>公開講座：自分の宇宙を作ってみよう！〜計算機の中の宇宙〜（プログラミング）</li>
+            <li>公開講座：オリジナル置時計を作ってみよう！（CNC金属加工）</li>
+            <li>出前講座：合成繊維のナイロンを作ろう（小5〜）</li>
+          </ul>
+        </div>
+        <div class="col-block teal-top">
+          <h3>小学6年生から追加</h3>
+          <ul>
+            <li>公開講座：金の色って何色？〜化学実験で探る光と色の鮮やかな世界〜（小6〜中3）</li>
+            <li>出前講座：金の色って何色？（小6〜中3）</li>
+            <li>出前講座：野菜の色素を分けてみよう！―クロマトグラフィー化学実験（小6〜社会人）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>現在申込可能な「出前講座」全13講座</h2>
+      <p class="measure">
+        出前講座は6月〜翌年2月の原則平日に実施され、<strong>申込受付は翌年1月まで</strong>続いています。学校行事や地域の子ども会などで企画する場合、担当講師へ直接メール相談のうえ申込書を提出します（旭川高専を会場としての実施も相談可能）。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>講座名</th>
+              <th>対象者</th>
+              <th>所要時間</th>
+              <th>定員</th>
+              <th>受講料（1人）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-title">1. オリジナル「いもの」づくりを体験しよう</td>
+              <td>小学3年〜社会人</td>
+              <td class="num">2〜3時間</td>
+              <td class="num">20名</td>
+              <td class="num">800円</td>
+            </tr>
+            <tr>
+              <td class="col-title">2. 3Dプリンターを使ったキーホルダーづくり体験</td>
+              <td>小学生〜社会人</td>
+              <td class="num">3時間〜</td>
+              <td class="num">なし</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">3. 液体窒素を使った超低温実験</td>
+              <td>小学4年以上（※小学生は保護者ペア推奨）</td>
+              <td class="num">1〜1.5時間</td>
+              <td class="num">15名</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">4. 人工イクラを作ろう</td>
+              <td>小学4年以上（※小学生は保護者ペア推奨）</td>
+              <td class="num">1〜1.5時間</td>
+              <td class="num">10名</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">5. 合成繊維のナイロンを作ろう</td>
+              <td>小学5年以上（※小学生は保護者ペア推奨）</td>
+              <td class="num">1〜1.5時間</td>
+              <td class="num">10名</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">6. 線香花火を作ろう</td>
+              <td>小学3年〜社会人</td>
+              <td class="num">0.5〜1時間</td>
+              <td class="num">20名</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">7. 入浴剤を作ろう</td>
+              <td>小学生〜社会人</td>
+              <td class="num">0.5〜1時間</td>
+              <td class="num">20名</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">8. スノーツリーを作ろう</td>
+              <td>小学3年〜社会人</td>
+              <td class="num">0.5〜1時間</td>
+              <td class="num">20名</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">9. 身近なものを使ったサイエンスマジック</td>
+              <td>小学生〜社会人</td>
+              <td class="num">0.5〜1時間</td>
+              <td class="num">20名</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">10. 南極越冬物語</td>
+              <td>小学生〜社会人</td>
+              <td class="num">0.5〜2時間</td>
+              <td class="num">なし</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">11. 金の色って何色？〜化学実験で探る光と色の鮮やかな世界〜</td>
+              <td>小学6年〜中学3年</td>
+              <td class="num">1.5時間</td>
+              <td class="num">20名</td>
+              <td class="num">500円</td>
+            </tr>
+            <tr>
+              <td class="col-title">12. 野菜の色素を分けてみよう！―クロマトグラフィー化学実験―</td>
+              <td>小学6年〜社会人</td>
+              <td class="num">2〜2.5時間</td>
+              <td class="num">20名</td>
+              <td class="num">1,300円</td>
+            </tr>
+            <tr>
+              <td class="col-title">13. 溶かした金属でオリジナルキーホルダーを作ろう</td>
+              <td>小学生〜社会人</td>
+              <td class="num">2〜2.5時間</td>
+              <td class="num">10名</td>
+              <td class="num">1,500円</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="split">
+        <div>
+          <h2>中学生限定イベントとの違いと2027年度の動き方</h2>
+        </div>
+        <div>
+          <h3>小学生は対象外の主な入試・学校案内イベント</h3>
+          <p>
+            旭川高専の学校案内イベントである<strong>旭川高専まるごと体感DAY</strong>（6月・9月）、<strong>オープンキャンパス</strong>（7月）、<strong>ミニオープンキャンパス・放課後オープンキャンパス</strong>（10〜11月）、<strong>オンライン進学説明会</strong>は、いずれも中学生（および保護者）を対象としています。また、今年度の公開講座15講座のうち「高校受験生向け科学的勉強法講座」「プログラミングでロボットアームを動かしてみよう！」「不思議な材料の性質を見てみよう！」の3講座も中学生限定です。
+          </p>
+
+          <h3>2027年度（令和9年度）に向けたチェック時期</h3>
+          <p>
+            来年度の参加を逃さないためには、<strong>4月上旬</strong>（小学5年生以上向けの「北海道ジュニアドクター育成塾2.0」募集開始）と、<strong>6月〜7月上旬</strong>（夏休み開催の公開講座ラインナップ公開・先着受付）の2タイミングで公式サイトを確認しておくのが最も確実です。人気講座は定員5〜10名で早期満席になるため、公開直後の申し込みをおすすめします。
+          </p>
+
+          <div class="callout">
+            <p>小学生のうちは「夏の公開講座」と「秋の高専祭・サイパル展覧会」、5年生からは「ジュニアドクター育成塾」を組み合わせると、高専のものづくり環境を年間通して体感できます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>参考・出典</h2>
+      <ol class="sources-list">
+        <li><a href="https://www.asahikawa-nct.ac.jp/rc_info/techno/index3.html" target="_blank" rel="noopener noreferrer">旭川工業高等専門学校「公開講座・出前講座（2026年度の講座）」</a></li>
+        <li><a href="https://www.hjdc.jp/archives/5714" target="_blank" rel="noopener noreferrer">北海道ジュニアドクター育成塾2.0「令和8年度受講生募集・スケジュール」</a></li>
+        <li><a href="https://www.asahikawa-nct.ac.jp/news/2026/08/2026_3.html" target="_blank" rel="noopener noreferrer">旭川工業高等専門学校「『2026サイエンスパーク』に出展します」</a></li>
+        <li><a href="https://www.asahikawa-nct.ac.jp/robocon2026hokkaido.html" target="_blank" rel="noopener noreferrer">旭川工業高等専門学校「アイデア対決・全国高等専門学校ロボットコンテスト2026北海道地区大会」</a></li>
+        <li><a href="https://www.asahikawa-nct.ac.jp/news/2026/09/64.html" target="_blank" rel="noopener noreferrer">旭川工業高等専門学校「第64回高専祭開催のお知らせ」</a></li>
+        <li><a href="https://www.asahikawa-nct.ac.jp/news/2026/11/post_59.html" target="_blank" rel="noopener noreferrer">旭川工業高等専門学校「旭川市科学館サイパルにて本校学生が『夢』の高専展覧会を開催します！」</a></li>
+        <li><a href="https://www.machinakacampus.net/about" target="_blank" rel="noopener noreferrer">まちなかキャンパス実行委員会「まちなかキャンパス2026」</a></li>
+        <li><a href="https://www.asahikawa-nct.ac.jp/guide/news/" target="_blank" rel="noopener noreferrer">旭川工業高等専門学校 学校案内サイト「お知らせ（オープンキャンパス・体感DAY等）」</a></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

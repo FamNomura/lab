@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特色ある国公立校・公的機関一覧（年間費用概算付き）</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #0d9488;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --badge-national-bg: #dbeafe;
+      --badge-national-text: #1e40af;
+      --badge-public-bg: #d1fae5;
+      --badge-public-text: #065f46;
+      --badge-agency-bg: #fef3c7;
+      --badge-agency-text: #92400e;
+      --cost-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "BIZ UDPGothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 2.2rem 1.25rem 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 780px;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* 費用ガイドボックス */
+    .cost-guide {
+      background: var(--card-bg);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .cost-guide h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .cost-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .cost-guide-item {
+      background: var(--cost-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .cost-guide-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    /* フィルターバー */
+    .controls {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .control-group input,
+    .control-group select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .control-group input:focus,
+    .control-group select:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .count-badge {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .reset-btn {
+      background: #e2e8f0;
+      border: none;
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    .reset-btn:hover {
+      background: #cbd5e1;
+    }
+
+    /* テーブルスタイル */
+    .table-wrap {
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 0.85rem 0.9rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .school-name {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.96rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .sub-note {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-national {
+      background: var(--badge-national-bg);
+      color: var(--badge-national-text);
+    }
+
+    .badge-public {
+      background: var(--badge-public-bg);
+      color: var(--badge-public-text);
+    }
+
+    .badge-agency {
+      background: var(--badge-agency-bg);
+      color: var(--badge-agency-text);
+    }
+
+    .badge-type {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .cost-cell {
+      white-space: nowrap;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cost-free {
+      color: #047857;
+    }
+
+    .cost-detail {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      white-space: normal;
+      margin-top: 0.2rem;
+      min-width: 155px;
+    }
+
+    .eval-text {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      padding-top: 0.3rem;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .eval-label {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 0.3rem;
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 時間軸セクション */
+    .timeline-section {
+      margin-top: 2.2rem;
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .timeline-section h2 {
+      margin: 0 0 1rem;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .timeline-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .timeline-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2rem;
+      padding: 0 1rem;
+    }
+
+    /* レスポンシブ（スマホ・タブレット） */
+    @media (max-width: 900px) {
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      thead {
+        display: none;
+      }
+
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      tbody tr {
+        border-bottom: 2px solid #cbd5e1;
+        padding: 0.75rem 0.9rem;
+      }
+
+      td {
+        border-bottom: none;
+        padding: 0.35rem 0;
+      }
+
+      td::before {
+        content: attr(data-label);
+        display: inline-block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-right: 0.5rem;
+      }
+
+      .cost-cell {
+        white-space: normal;
+        background: #f1f5f9;
+        padding: 0.5rem 0.7rem;
+        border-radius: 6px;
+        margin-top: 0.35rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .controls, .reset-btn {
+        display: none !important;
+      }
+      header {
+        background: #1e3a5f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .table-wrap {
+        box-shadow: none;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>特色があり内外からの評価が高い 国公立校・公的機関一覧</h1>
+  <p>単なる偏差値だけでなく「独自の教育システム・専門性」「地域資源の活用」「国内外からの評価」を軸に厳選した73校（2026年度基準の年間費用概算付き）</p>
+</header>
+
+<main class="container">
+
+  <section class="cost-guide">
+    <h2>年間費用概算の見方（2026年度基準・共通前提）</h2>
+    <div class="cost-guide-grid">
+      <div class="cost-guide-item">
+        <strong>国公立高校・高専（1〜3年）</strong>
+        2026年度より就学支援金の所得制限が撤廃され、<strong>授業料は実質0円</strong>（定価：公立高校11.88万円・国立高校11.52万円・高専23.46万円）。一覧では諸会費・教材費・実習費・寮費等の実費目安を記載しています。
+      </div>
+      <div class="cost-guide-item">
+        <strong>国公立大学・高専（4〜5年）</strong>
+        標準授業料は大学が年額53.58万円（一部大学は63.5万〜64.3万円、国際教養大は2027年度入学者より89.6万円）、高専4〜5年次が年額23.46万円。初年度入学金（大学28.2万円等）や一人暮らしの生活費は原則別途です。
+      </div>
+      <div class="cost-guide-item">
+        <strong>全寮制高校・省庁大学校</strong>
+        全寮制の公立高校は「食費・光熱費込みの寮費＋諸会費」を合算した年間目安を記載。防衛大・気象大・海保大などは国家公務員扱いのため学費無料・給与支給となります。
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="検索と絞り込み">
+    <div class="control-group">
+      <label for="searchInput">キーワード検索（学校名・地域・特色）</label>
+      <input type="text" id="searchInput" placeholder="例：北海道、IB、ロボット、寮、無料...">
+    </div>
+    <div class="control-group">
+      <label for="typeFilter">学校種別</label>
+      <select id="typeFilter">
+        <option value="all">すべて</option>
+        <option value="high">高校・中高一貫</option>
+        <option value="univ">大学・大学院大学</option>
+        <option value="kosen">高等専門学校（高専）</option>
+        <option value="agency">省庁大学校・公的専門機関</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="sectorFilter">設置区分</label>
+      <select id="sectorFilter">
+        <option value="all">すべて</option>
+        <option value="national">国立</option>
+        <option value="public">公立（都道府県立・市立等）</option>
+        <option value="agency">省庁・独立行政法人</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="genreFilter">分野・特色ジャンル</label>
+      <select id="genreFilter">
+        <option value="all">すべて</option>
+        <option value="academic">進学校・探究・IB・国際</option>
+        <option value="stem">IT・AI・先端理工・高専</option>
+        <option value="nature">自然・食・農林水産・海洋・観光</option>
+        <option value="art">芸術・伝統工芸・デザイン・建築</option>
+        <option value="social">社会科学・防災・スポーツ・医療福祉</option>
+        <option value="career">高度専門職・全寮制・多様性</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="status-bar">
+    <div>該当件数：<span class="count-badge" id="resultCount">73</span> 校</div>
+    <button type="button" class="reset-btn" id="resetBtn">条件をリセット</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="schoolTable">
+      <thead>
+        <tr>
+          <th style="width: 24%;">学校名・区分</th>
+          <th style="width: 10%;">所在地</th>
+          <th style="width: 44%;">主な特色・内外からの評価</th>
+          <th style="width: 22%;">年間費用の概算（目安）</th>
+        </tr>
+      </thead>
+      <tbody id="schoolBody">
+        <!-- 1. 国立高校・中等教育学校 -->
+        <tr data-type="high" data-sector="national" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">筑波大学附属駒場高等学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            自由闊達な校風。1年次の「稲作実習」など、教養と実体験を重視する独自カリキュラム。
+            <div class="eval-text"><span class="eval-label">評価</span>全国トップクラスの大学進学実績と、自律したリーダーを輩出する環境。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円（支援金適用）＋諸会費・教材費・行事積立等</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">東京科学大学附属科学技術高等学校<span class="sub-note">（旧・東工大附属）</span></div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            日本唯一の国立科学技術高校。高校段階から大学並みの実験設備で専門分野を研究。
+            <div class="eval-text"><span class="eval-label">評価</span>理工系人材育成の最高峰。高大連携や課題研究の質が極めて高い。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約18〜28万円<span class="cost-detail">授業料実質0円＋実験実習費・教材費・諸会費等</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="national" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">東京学芸大学附属国際中等教育学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">中等教育</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            国際バカロレア（IB）認定校。帰国生や外国籍生徒が多く、多文化共生・英語教育を実践。
+            <div class="eval-text"><span class="eval-label">評価</span>グローバル教育のモデル校として国内外の大学から高い評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約20〜35万円<span class="cost-detail">授業料実質0円＋諸会費・教材費（※IB最終試験受験料等別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="national" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">東京藝術大学音楽学部附属音楽高等学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            国立唯一の音楽専門高校。少人数制でトップレベルの演奏技術と音楽理論を習得。
+            <div class="eval-text"><span class="eval-label">評価</span>世界的な音楽家を多数輩出する、国内最高峰の芸術英才教育機関。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約25〜40万円+<span class="cost-detail">授業料実質0円＋音楽実習関連費・諸会費（※楽器維持費・個人レッスン費は別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="national" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">お茶の水女子大学附属高等学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            「自主自律」を掲げ、大学教員による出張講義や大学の授業聴講など高大連携が充実。
+            <div class="eval-text"><span class="eval-label">評価</span>女性リーダー育成の伝統校。生徒の主体性と探究心の高さに定評。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋諸会費・教材費・行事費等</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="national" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">広島大学附属福山高等学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">広島</td>
+          <td data-label="特色・評価">
+            西日本を代表する国立進学校。制服や校則の自由度が高く、生徒主体の探究学習を推進。
+            <div class="eval-text"><span class="eval-label">評価</span>首都圏以外で圧倒的な難関大進学実績を誇り、自由な教育の成功例とされる。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋諸会費・教材費・行事積立等</span></td>
+        </tr>
+
+        <!-- 2. 公立高校・中高一貫（専門特化・探究・全寮制等） -->
+        <tr data-type="high" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">北海道おといねっぷ美術工芸高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">全寮制高校</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            日本一人口の少ない村にある工芸専門校。全寮制・少人数で木工や陶芸などを徹底的に学ぶ。
+            <div class="eval-text"><span class="eval-label">評価</span>全国から志願者が集まり、美大進学やプロの工芸家輩出の実績が極めて高い。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約45〜55万円<span class="cost-detail">授業料実質0円＋寮費月3.3万円（3食・光熱費込／年約39.6万円）＋制作材料費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">北海道静内農業高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            軽種馬（サラブレッド）の生産・育成・調教を学ぶ「馬学」をカリキュラムに設置。
+            <div class="eval-text"><span class="eval-label">評価</span>馬産地ならではの唯一無二の教育。JRAや国内外の牧場から高い信頼。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋実習費・作業服・諸会費（※寮利用時は寮費・食費別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">岩手県立種市高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">岩手</td>
+          <td data-label="特色・評価">
+            全国で唯一、潜水技術と水中土木工事を学ぶ「海洋開発科」を設置。
+            <div class="eval-text"><span class="eval-label">評価</span>伝統の「南部潜り」を継承。港湾土木や海洋インフラを支える希少な専門人材を輩出。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約18〜30万円<span class="cost-detail">授業料実質0円＋潜水実習関連費・資格取得費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">群馬県立尾瀬高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">群馬</td>
+          <td data-label="特色・評価">
+            「自然環境科」を設置し、尾瀬国立公園をフィールドに生態系調査や環境保全を実践。
+            <div class="eval-text"><span class="eval-label">評価</span>体験型環境教育のモデル校。全国高校生自然環境サミットを牽引。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋フィールド実習費・諸会費（※寮・下宿利用時は別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">北海道幌加内高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">定時制高校</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            日本一のそば産地を活かし、全国で唯一、授業に「そば（栽培・製粉・そば打ち）」を導入。3年卒業可。
+            <div class="eval-text"><span class="eval-label">評価</span>地域資源を活かしたキャリア教育の成功例として全国から注目。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約10〜20万円<span class="cost-detail">授業料実質0円＋実習費・諸会費（※町営寮等利用時は別途、補助制度あり）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">埼玉県立芸術総合高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">埼玉</td>
+          <td data-label="特色・評価">
+            美術・音楽に加え、公立では極めて珍しい「映像芸術科」「舞台芸術科」を設置。
+            <div class="eval-text"><span class="eval-label">評価</span>現役プロを講師に招き、映画・演劇・CGなどの分野で専門性の高い人材を育成。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約20〜35万円<span class="cost-detail">授業料実質0円＋専門学科実習費・公演/制作費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="career">
+          <td data-label="学校名">
+            <div class="school-name">島根県立隠岐島前高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校・島留学</span></div>
+          </td>
+          <td data-label="所在地">島根</td>
+          <td data-label="特色・評価">
+            離島にある公立校。「高校魅力化プロジェクト」の聖地として地域課題を解決する探究学習を展開。
+            <div class="eval-text"><span class="eval-label">評価</span>「地域みらい留学」の原点。国内外の教育関係者から視察が絶えない。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約80〜90万円<span class="cost-detail">島外寮生目安：授業料実質0円＋寮費月5.4万円（食費込／2026年度改定）＋年間諸会費約25万円（※帰省交通費別）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">東京都立国際高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            公立高校初の国際バカロレア（IB）認定校。帰国生や外国籍生徒が多く多文化環境。
+            <div class="eval-text"><span class="eval-label">評価</span>圧倒的な多様性と語学力。海外難関大学への直接進学実績も全国トップクラス。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約18〜30万円<span class="cost-detail">授業料実質0円＋教材費・諸会費（※IBコースは試験料・研修費別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">神奈川県立神奈川総合高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">神奈川</td>
+          <td data-label="特色・評価">
+            単位制・総合学科のパイオニア。制服や校則がほぼなく、大学のように自分で時間割を組む。
+            <div class="eval-text"><span class="eval-label">評価</span>生徒の自主性を重んじる自由な校風。探究心と自律性の高い生徒が育つと高評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋諸会費・教材費・選択科目実習費等</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">三重県立相可高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">三重</td>
+          <td data-label="特色・評価">
+            食物調理科の生徒が運営する高校生レストラン『まごの店』が全国的に有名。
+            <div class="eval-text"><span class="eval-label">評価</span>プロの現場さながらの調理技術・衛生管理・経営感覚を学べる実践教育の象徴。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約18〜28万円<span class="cost-detail">授業料実質0円＋調理実習費・食材/白衣代・諸会費等</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">北海道厚岸翔洋高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            海洋資源科を設置。小型船舶操縦、水産加工、カキ養殖や資源管理など海のスペシャリストを育成。
+            <div class="eval-text"><span class="eval-label">評価</span>実践的な水産教育と資格取得支援により、水産業界・海運関係から厚い信頼。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜28万円<span class="cost-detail">授業料実質0円＋実習費・乗船/資格関連費（※寄宿舎利用時は別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">長野県立白馬高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">長野</td>
+          <td data-label="特色・評価">
+            「国際観光科」を設置。世界的スノーリゾート白馬村をフィールドに観光ビジネスと英語を学ぶ。
+            <div class="eval-text"><span class="eval-label">評価</span>インバウンド最前線での実践学習と全国募集による多様な環境が注目。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約18〜28万円<span class="cost-detail">授業料実質0円＋観光実習費・諸会費（※公営寮利用時は年約50〜60万円別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">佐賀県立有田工業高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">佐賀</td>
+          <td data-label="特色・評価">
+            明治期創立、日本最古の窯業（セラミック）教育の伝統。有田焼の伝統技術からファインセラミックスまで学ぶ。
+            <div class="eval-text"><span class="eval-label">評価</span>伝統工芸の継承と先端材料工学を両立する全国屈指の工芸工業高校。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋実習材料費・諸会費・教材費等</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">富山県立高岡工芸高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">富山</td>
+          <td data-label="特色・評価">
+            400年の歴史を持つ高岡銅器・漆器の産地。工芸・デザイン・建築の専門教育を展開。
+            <div class="eval-text"><span class="eval-label">評価</span>全国コンクール常連。デザイン・建築・伝統工芸分野で多数のプロを輩出。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋工芸実習材料費・諸会費等</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">京都市立京都工学院高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">京都</td>
+          <td data-label="特色・評価">
+            大学並みの実験・実習設備を備え、STEM教育や次世代エンジニア育成に特化した専門高校。
+            <div class="eval-text"><span class="eval-label">評価</span>フロンティア理数科等を通じ、難関理工系大進学と高度技術者育成を両立。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約18〜28万円<span class="cost-detail">授業料実質0円＋実習費・PC/教材関連費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">茨城県立IT未来高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">茨城</td>
+          <td data-label="特色・評価">
+            公立高校としては珍しいIT・情報処理に特化した単科専門高校。プログラミング・AI・ネットワークを実践学習。
+            <div class="eval-text"><span class="eval-label">評価</span>デジタル人材不足に応える先駆的な公立単科モデルとして注目。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋情報端末/検定関連費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="social">
+          <td data-label="学校名">
+            <div class="school-name">兵庫県立舞子高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">兵庫</td>
+          <td data-label="特色・評価">
+            全国初の「環境防災科」を設置。阪神・淡路大震災の教訓を次世代に繋ぐ防災教育を展開。
+            <div class="eval-text"><span class="eval-label">評価</span>防災・減災教育の先駆者として国内外の自治体・教育機関から視察が絶えない。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋フィールド研修費・諸会費等</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="career">
+          <td data-label="学校名">
+            <div class="school-name">広島県立広島叡智学園中学校・高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">全寮制中高一貫</span></div>
+          </td>
+          <td data-label="所在地">広島</td>
+          <td data-label="特色・評価">
+            瀬戸内海の離島（大崎上島）にある公立全寮制中高一貫校。国際バカロレア（IB）認定校。
+            <div class="eval-text"><span class="eval-label">評価</span>公立学費で世界基準のIB全寮制教育を受けられる革新的モデルとして国内外から高評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約66〜75万円<span class="cost-detail">授業料実質0円＋寮費月約3.7万円（食費込）＋諸費月1.8万円（※IB試験料等別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">札幌市立札幌開成中等教育学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">中等教育</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            公立中高一貫校としてIBディプロマプログラムを導入。「コズモサイエンス」など徹底した探究学習を実施。
+            <div class="eval-text"><span class="eval-label">評価</span>北海道における探究・国際教育の拠点として高い人気と進学実績を維持。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約18〜30万円<span class="cost-detail">授業料実質0円＋諸会費・探究教材費（※IB試験料・海外研修費等別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">大阪府立水都国際中学校・高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">公設民営中高一貫</span></div>
+          </td>
+          <td data-label="所在地">大阪</td>
+          <td data-label="特色・評価">
+            全国初の「公設民営（公立だが運営を学校法人に委託）」中高一貫校。IB導入・英語教育と探究に特化。
+            <div class="eval-text"><span class="eval-label">評価</span>公立の低コストと民間の柔軟な運営力を融合させた先進事例として注目。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約20〜35万円<span class="cost-detail">授業料実質0円＋諸会費・教材費（※IB試験料・留学費別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">長崎県立対馬高等学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高校</span></div>
+          </td>
+          <td data-label="所在地">長崎</td>
+          <td data-label="特色・評価">
+            国境の島という立地を活かし、全国でも珍しい「国際文化交流科（韓国語コース）」を設置。
+            <div class="eval-text"><span class="eval-label">評価</span>韓国の大学への進学ルートや語学実践力に強みを持ち、日韓の架け橋人材を育成。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料実質0円＋教材費・語学研修積立等（※島外生は下宿・寮費別途）</span></td>
+        </tr>
+
+        <tr data-type="high" data-sector="public" data-genre="career">
+          <td data-label="学校名">
+            <div class="school-name">東京都立チャレンジスクール<span class="sub-note">（六本木・稔ヶ丘・大江戸等）</span></div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">3部制・単位制</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            不登校経験者や多様な背景を持つ生徒を対象とした3部制・単位制高校。学力検査を行わず面接・作文で意欲を評価。
+            <div class="eval-text"><span class="eval-label">評価</span>学び直しのセーフティネットと個別最適化された進路支援で全国的なモデルに。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約10〜18万円<span class="cost-detail">授業料実質0円＋教材費・諸会費（制服なし・定時制ベースで低負担）</span></td>
+        </tr>
+
+        <!-- 3. 国立大学・大学院大学 -->
+        <tr data-type="univ" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">東京科学大学<span class="sub-note">（旧・東工大＋東京医科歯科大）</span></div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            2024年統合。世界でも稀な「理工学」と「医歯学」の融合による新領域の開拓。
+            <div class="eval-text"><span class="eval-label">評価</span>医療×AI・ロボティクス分野で国内外の産業界・学術界から最大の注目。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約64〜75万円<span class="cost-detail">授業料63.54万〜64.29万円（改定済）＋設備/実習・諸会費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">東北大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">宮城</td>
+          <td data-label="特色・評価">
+            「研究第一」「門戸開放」が理念。日本の大学で初めて「国際卓越研究大学」に認定。
+            <div class="eval-text"><span class="eval-label">評価</span>論文の質・研究力・国際性において国内トップクラスの評価を獲得。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円（標準額）＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">筑波大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">茨城</td>
+          <td data-label="特色・評価">
+            従来の学部制を廃した「学群・学類」制。体育・芸術から最先端科学まで学際的に学べる。
+            <div class="eval-text"><span class="eval-label">評価</span>筑波研究学園都市の核として、産学官連携やイノベーション創出力が高い。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="social">
+          <td data-label="学校名">
+            <div class="school-name">一橋大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            社会科学系に特化した少数精鋭教育。1・2年次からの徹底した「ゼミナール（演習）」が核。
+            <div class="eval-text"><span class="eval-label">評価</span>産業界・金融界・法曹界からの信頼が極めて厚く、就職力・役員輩出率が抜群。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約65〜70万円<span class="cost-detail">授業料64.29万円（改定済）＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">東京外国語大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            28言語を専攻可能。単なる語学ではなく、その地域の歴史・政治・文化を深く研究。
+            <div class="eval-text"><span class="eval-label">評価</span>外交官、国際機関、グローバル企業から高い評価を受ける日本屈指の言語研究拠点。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費（※留学費用は別途）</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">電気通信大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            情報・通信・ロボティクス・光科学に特化。実践的な研究と手厚いキャリア支援。
+            <div class="eval-text"><span class="eval-label">評価</span>企業からの求人倍率が非常に高く、理系単科大学としての実力・コスパが圧倒的。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約65〜70万円<span class="cost-detail">授業料64.29万円（2026年度より改定・夜間主は半額）＋諸会費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">秋田大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">秋田</td>
+          <td data-label="特色・評価">
+            日本唯一の「国際資源学部」を擁し、鉱物・エネルギー資源の探査から開発までを学ぶ。
+            <div class="eval-text"><span class="eval-label">評価</span>資源外交や脱炭素・エネルギー分野で国際的なネットワークと高い専門性を誇る。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜65万円<span class="cost-detail">授業料53.58万円＋海外資源フィールドワーク関連費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">奈良先端科学技術大学院大学（NAIST）</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学院大学</span></div>
+          </td>
+          <td data-label="所在地">奈良</td>
+          <td data-label="特色・評価">
+            学部を持たない国立の大学院大学。情報・バイオ・物質の3領域で最先端研究を展開。
+            <div class="eval-text"><span class="eval-label">評価</span>教員1人あたりの研究費や論文引用数で常に国内最上位クラスの実績。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55万円<span class="cost-detail">授業料53.58万円＋諸経費（※RA/TA給与や免除制度が充実）</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">帯広畜産大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            日本唯一の国立畜産系単科大学。獣医学・畜産学・酪農科学の最高峰で広大な農場を保有。
+            <div class="eval-text"><span class="eval-label">評価</span>食料安全保障・獣医療・酪農研究の国際的拠点として国内外で高評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜62万円<span class="cost-detail">授業料53.58万円＋実習費・諸会費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">東京海洋大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            海洋・水産・海事（航海士・機関士）に特化した国立大学。複数の練習船を保有。
+            <div class="eval-text"><span class="eval-label">評価</span>海洋資源・海洋工学・海運分野で国内唯一無二の総合研究教育機関。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約56〜65万円<span class="cost-detail">授業料53.58万円＋乗船実習関連費・諸会費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">鳥取大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">鳥取</td>
+          <td data-label="特色・評価">
+            世界有数の「乾燥地研究センター」を擁し、砂漠緑化や乾燥地農業など地球規模の環境課題を研究。
+            <div class="eval-text"><span class="eval-label">評価</span>乾燥地科学の国際的ハブとしてJICAや海外研究機関から高い評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費・実習費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">京都工芸繊維大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">京都</td>
+          <td data-label="特色・評価">
+            「工学」と「デザイン・建築・繊維・工芸」を融合させた独自の学風。
+            <div class="eval-text"><span class="eval-label">評価</span>京都の伝統と先端技術を掛け合わせた研究・建築デザイン教育で国内外から高評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約56〜62万円<span class="cost-detail">授業料53.58万円＋デザイン/制作実習費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">九州大学（芸術工学部）</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">福岡</td>
+          <td data-label="特色・評価">
+            旧・九州芸術工科大学が母体。音響・映像・工業デザイン・環境設計など「技術×芸術」を学ぶ。
+            <div class="eval-text"><span class="eval-label">評価</span>国立総合大学の中でデザインと工学を深く融合できる希少な環境。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約56〜62万円<span class="cost-detail">授業料53.58万円＋制作費・諸会費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">滋賀大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">滋賀</td>
+          <td data-label="特色・評価">
+            日本初の「データサイエンス学部」を創設。企業との共同研究が極めて多い。
+            <div class="eval-text"><span class="eval-label">評価</span>日本のデータ活用人材育成のパイオニアとして産業界から圧倒的な注目。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">長岡技術科学大学・豊橋技術科学大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">新潟・愛知</td>
+          <td data-label="特色・評価">
+            高専からの3年次編入を主軸とする国立大学。長期の実務訓練（インターンシップ）が必修。
+            <div class="eval-text"><span class="eval-label">評価</span>即戦力となる実践的エンジニア育成で産業界からの評価・就職力が絶大。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋実習/諸会費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">室蘭工業大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            航空宇宙機システム研究センターを擁し、小型超音速機やロケット開発など宇宙・ロボットに特化。
+            <div class="eval-text"><span class="eval-label">評価</span>北海道の宇宙・ものづくり産業を牽引する実践研究拠点として高評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">北見工業大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            日本最北の国立大学。寒冷地工学、冬期スポーツ科学（カーリング等）、環境エネルギー研究が強み。
+            <div class="eval-text"><span class="eval-label">評価</span>寒冷地特有のニッチ・先端研究で独自のポジションを確立。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="social">
+          <td data-label="学校名">
+            <div class="school-name">鹿屋体育大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">鹿児島</td>
+          <td data-label="特色・評価">
+            日本唯一の国立体育大学。最先端のスポーツ科学・バイオメカニクスを駆使した実践研究。
+            <div class="eval-text"><span class="eval-label">評価</span>多数のオリンピアンやトップ指導者を輩出するスポーツ科学の国立拠点。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約56〜62万円<span class="cost-detail">授業料53.58万円＋スポーツ実習費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="national" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">和歌山大学</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">和歌山</td>
+          <td data-label="特色・評価">
+            国立大学初の「観光学部」を設置。地域活性化、インバウンド、サステナブルツーリズムを研究。
+            <div class="eval-text"><span class="eval-label">評価</span>観光立国を支える研究・人材育成のパイオニアとして自治体・観光業界から信頼。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋フィールドワーク費・諸会費</span></td>
+        </tr>
+
+        <!-- 4. 公立大学・大学院大学 -->
+        <tr data-type="univ" data-sector="public" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">国際教養大学（AIU）</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">秋田</td>
+          <td data-label="特色・評価">
+            「全授業英語」「1年間の海外留学義務」「外国人留学生との寮生活」を徹底。
+            <div class="eval-text"><span class="eval-label">評価</span>国内外の大学ランキングやグローバル企業の採用評価で常に国内トップクラス。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約70〜90万円<span class="cost-detail">授業料69.6万円（2027年度入学者より89.6万円へ改定）※1年次寮費・留学費別途</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">会津大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">福島</td>
+          <td data-label="特色・評価">
+            日本初のコンピュータ理工学専門大学。教員の約4割が外国籍、卒業論文は英語が必須。
+            <div class="eval-text"><span class="eval-label">評価</span>IT業界からの評価が絶大。大手テック企業への就職や学生起業輩出率が国内トップ級。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約54〜58万円<span class="cost-detail">授業料52.08万円＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">公立はこだて未来大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">北海道</td>
+          <td data-label="特色・評価">
+            情報科学とデザイン・認知科学を融合。開放的な校舎と3年次の「プロジェクト学習」が核。
+            <div class="eval-text"><span class="eval-label">評価</span>実践的なエンジニア・UI/UXデザイナー育成でIT・ロボット関連企業から高評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">芸術文化観光専門職大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">専門職大学</span></div>
+          </td>
+          <td data-label="所在地">兵庫</td>
+          <td data-label="特色・評価">
+            劇作家・平田オリザ氏が学長。演劇（芸術文化）と観光を掛け合わせた公立専門職大学。
+            <div class="eval-text"><span class="eval-label">評価</span>コミュニケーション能力と地域プロデュース力を養う独自教育が自治体・観光業界から注目。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜62万円<span class="cost-detail">授業料53.58万円＋臨地実務実習費・諸会費（※1年次全寮制の寮費別途）</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="academic">
+          <td data-label="学校名">
+            <div class="school-name">叡啓大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">広島</td>
+          <td data-label="特色・評価">
+            2021年開学。リベラルアーツ×課題解決演習（PBL）×英語重視。約半数が留学生の国際環境。
+            <div class="eval-text"><span class="eval-label">評価</span>偏差値偏重からの脱却を体現する新しい公立大学モデルとして産業界から高評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費（※学外活動・留学費等別途）</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">情報科学芸術大学院大学（IAMAS）</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学院大学</span></div>
+          </td>
+          <td data-label="所在地">岐阜</td>
+          <td data-label="特色・評価">
+            メディアアートと先端テクノロジーの融合に特化した極めてユニークな公立の大学院大学。
+            <div class="eval-text"><span class="eval-label">評価</span>クリエイティブ・テック界隈で国内外から絶大な支持。世界的アート賞受賞者を多数輩出。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜62万円<span class="cost-detail">授業料53.58万円＋作品制作費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">金沢美術工芸大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">石川</td>
+          <td data-label="特色・評価">
+            伝統工芸から先端のインダストリアルデザインまでを網羅する少人数制の公立美大。
+            <div class="eval-text"><span class="eval-label">評価</span>任天堂や大手自動車メーカーなど、ものづくり産業界へのデザイン職就職力が国内屈指。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約58〜70万円<span class="cost-detail">授業料53.58万円＋実習費・画材/制作材料費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">沖縄県立芸術大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">沖縄</td>
+          <td data-label="特色・評価">
+            美術・音楽に加え、琉球古典音楽・琉球舞踊・組踊・紅型など沖縄独自の伝統芸能と工芸を専門的に学ぶ。
+            <div class="eval-text"><span class="eval-label">評価</span>琉球文化の継承と現代芸術の発信拠点として国内外から独自性の高い評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約58〜68万円<span class="cost-detail">授業料53.58万円＋実習費・制作/衣装費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="art">
+          <td data-label="学校名">
+            <div class="school-name">長岡造形大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">新潟</td>
+          <td data-label="特色・評価">
+            デザインと建築に特化した公立大学。地域産業と連携した実践的なプロジェクトが豊富。
+            <div class="eval-text"><span class="eval-label">評価</span>公立化による高いコスパと実践的ポートフォリオ制作でデザイン職就職力が高い。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約60〜70万円<span class="cost-detail">授業料53.58万円＋実習費・制作材料費・諸会費</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="social">
+          <td data-label="学校名">
+            <div class="school-name">兵庫県立大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">兵庫</td>
+          <td data-label="特色・評価">
+            阪神・淡路大震災の経験から日本初の「減災復興政策研究科」を設置。国際商経・社会情報も充実。
+            <div class="eval-text"><span class="eval-label">評価</span>防災・減災研究の国際拠点として、国内外の研究機関・自治体から高い信頼。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">授業料53.58万円＋諸会費（※兵庫県民対象の一部無償化要件あり）</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="social">
+          <td data-label="学校名">
+            <div class="school-name">神奈川県立保健福祉大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">神奈川</td>
+          <td data-label="特色・評価">
+            看護・栄養・社会福祉・リハビリテーションの4学科が連携する「ヒューマンサービス」教育に特化。
+            <div class="eval-text"><span class="eval-label">評価</span>多職種連携（IPW）教育の先駆者。国家試験合格率と実践力の高さに定評。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約56〜62万円<span class="cost-detail">授業料53.58万円＋臨地実習費・諸会費等</span></td>
+        </tr>
+
+        <tr data-type="univ" data-sector="public" data-genre="social">
+          <td data-label="学校名">
+            <div class="school-name">静岡県立大学</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">大学</span></div>
+          </td>
+          <td data-label="所在地">静岡</td>
+          <td data-label="特色・評価">
+            薬学部や食品栄養科学部を擁し、お茶の成分研究をはじめ「食と健康・創薬」分野に強み。
+            <div class="eval-text"><span class="eval-label">評価</span>食品科学・薬学分野で全国トップクラスの研究実績と国家試験合格率を誇る。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜62万円<span class="cost-detail">授業料53.58万円＋実験実習費・諸会費等</span></td>
+        </tr>
+
+        <!-- 5. 国立・公立高等専門学校（高専） -->
+        <tr data-type="kosen" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">明石工業高等専門学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高専（5年制）</span></div>
+          </td>
+          <td data-label="所在地">兵庫</td>
+          <td data-label="特色・評価">
+            全国高専トップクラスの学力水準。建築・都市システムなど幅広い工学分野を網羅。
+            <div class="eval-text"><span class="eval-label">評価</span>旧帝大・難関国立大への3年次編入実績が全国屈指。進学・就職ともに最高峰。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">1〜3年：約10〜15万円<br>4〜5年：約30〜35万円<span class="cost-detail">1〜3年は授業料実質0円（支援金）、4〜5年は授業料23.46万円＋諸会費・教材費</span></td>
+        </tr>
+
+        <tr data-type="kosen" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">仙台高等専門学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高専（5年制）</span></div>
+          </td>
+          <td data-label="所在地">宮城</td>
+          <td data-label="特色・評価">
+            広瀬（ICT・情報系）と名取（機械・建築系）の2キャンパス体制。ロボコンの超常連校。
+            <div class="eval-text"><span class="eval-label">評価</span>情報・ロボティクス分野での実践力と、東北大学などへの高い進学実績が評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">1〜3年：約10〜15万円<br>4〜5年：約30〜35万円<span class="cost-detail">1〜3年授業料実質0円、4〜5年23.46万円＋諸会費（※寮利用時は年約40〜60万円別途）</span></td>
+        </tr>
+
+        <tr data-type="kosen" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">東京工業高等専門学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高専（5年制）</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            首都圏の立地を活かした企業との共同研究や、社会実装を前提としたプロジェクト型学習。
+            <div class="eval-text"><span class="eval-label">評価</span>首都圏の難関大編入や大手テック企業への就職に極めて強い。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">1〜3年：約10〜15万円<br>4〜5年：約30〜35万円<span class="cost-detail">1〜3年授業料実質0円、4〜5年23.46万円＋諸会費（※寮利用時は別途）</span></td>
+        </tr>
+
+        <tr data-type="kosen" data-sector="national" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">豊田工業高等専門学校</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高専（5年制）</span></div>
+          </td>
+          <td data-label="所在地">愛知</td>
+          <td data-label="特色・評価">
+            自動車産業の集積地に立地。ものづくり・制御・情報分野で地域産業と密接に連携。
+            <div class="eval-text"><span class="eval-label">評価</span>大手メーカーからの信頼が絶大で、就職希望者の内定率はほぼ100%を維持。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">1〜3年：約10〜15万円<br>4〜5年：約30〜35万円<span class="cost-detail">1〜3年授業料実質0円、4〜5年23.46万円＋諸会費（※寮利用時は別途）</span></td>
+        </tr>
+
+        <tr data-type="kosen" data-sector="national" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">商船系高専（5校）<span class="sub-note">（鳥羽・大島・広島・弓削・富山）</span></div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">高専（5.5年制）</span></div>
+          </td>
+          <td data-label="所在地">三重・山口・広島・愛媛・富山</td>
+          <td data-label="特色・評価">
+            練習船を保有し、航海士・機関士を養成する5年半の専門課程（商船学科）を設置。
+            <div class="eval-text"><span class="eval-label">評価</span>海運業界に不可欠な高度専門人材を輩出。希少性と専門性の高さは唯一無二。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">1〜3年：約12〜18万円<br>4〜5.5年：約32〜40万円<span class="cost-detail">1〜3年授業料実質0円、4年以降年23.46万円＋乗船実習/諸会費（※寮費別途）</span></td>
+        </tr>
+
+        <tr data-type="kosen" data-sector="public" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">東京都立産業技術高等専門学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高専（5年制）</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            ものづくりとITの融合に加え、高専では珍しい「航空宇宙工学コース」などを設置。
+            <div class="eval-text"><span class="eval-label">評価</span>首都圏企業との連携が豊富。実践技術力と都立大学などへの編入実績が高い。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">1〜3年：約10〜15万円<br>4〜5年：約30〜35万円<span class="cost-detail">1〜3年授業料実質0円、4〜5年23.46万円＋諸会費・実習費</span></td>
+        </tr>
+
+        <tr data-type="kosen" data-sector="public" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">大阪公立大学工業高等専門学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高専（5年制）</span></div>
+          </td>
+          <td data-label="所在地">大阪</td>
+          <td data-label="特色・評価">
+            大規模な公立総合大学（大阪公立大学）の附属高専。大学と連携した高度な研究環境。
+            <div class="eval-text"><span class="eval-label">評価</span>大学編入や大学院進学のルートが強固で、関西圏の産業界からの信頼が厚い。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">1〜3年：約10〜15万円<br>4〜5年：約30〜35万円<span class="cost-detail">1〜3年授業料実質0円、4〜5年23.46万円＋諸会費（※大阪府民向け支援要件あり）</span></td>
+        </tr>
+
+        <tr data-type="kosen" data-sector="public" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">神戸市立工業高等専門学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">高専（5年制）</span></div>
+          </td>
+          <td data-label="所在地">兵庫</td>
+          <td data-label="特色・評価">
+            国際交流やロボコン・プロコン等の課外活動が極めて活発。女子学生比率も高専平均より高い。
+            <div class="eval-text"><span class="eval-label">評価</span>難関大編入実績と大手メーカー就職率の両面で全国トップクラスの評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">1〜3年：約10〜15万円<br>4〜5年：約30〜35万円<span class="cost-detail">1〜3年授業料実質0円、4〜5年23.46万円＋諸会費・教材費</span></td>
+        </tr>
+
+        <!-- 6. 省庁大学校・公的専門機関 -->
+        <tr data-type="agency" data-sector="agency" data-genre="career">
+          <td data-label="学校名">
+            <div class="school-name">防衛大学校・気象大学校・海上保安大学校</div>
+            <div class="badges"><span class="badge badge-agency">省庁管轄</span><span class="badge badge-type">大学校</span></div>
+          </td>
+          <td data-label="所在地">神奈川・千葉・広島</td>
+          <td data-label="特色・評価">
+            各省庁が管轄する幹部候補養成機関。入学と同時に国家公務員（学生）身分となる。
+            <div class="eval-text"><span class="eval-label">評価</span>極めて高度な専門教育とリーダーシップ養成に加え、経済的負担の軽さが圧倒的。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell cost-free">授業料 0円（給与支給）<span class="cost-detail">入学金・授業料無料。月額給与＋期末手当が支給される（※食費・日用品等の実費のみ）</span></td>
+        </tr>
+
+        <tr data-type="agency" data-sector="agency" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">水産大学校</div>
+            <div class="badges"><span class="badge badge-agency">独立行政法人</span><span class="badge badge-type">大学校</span></div>
+          </td>
+          <td data-label="所在地">山口</td>
+          <td data-label="特色・評価">
+            農林水産省所管の独立行政法人（水産研究・教育機構）が運営。練習船を保有し水産の現場に直結。
+            <div class="eval-text"><span class="eval-label">評価</span>水産業・食品・海洋工学分野で即戦力となる実務人材を多数輩出。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜65万円<span class="cost-detail">授業料53.58万円（国立大標準額と同額）＋教材・諸会費</span></td>
+        </tr>
+
+        <tr data-type="agency" data-sector="agency" data-genre="career">
+          <td data-label="学校名">
+            <div class="school-name">航空大学校</div>
+            <div class="badges"><span class="badge badge-agency">独立行政法人</span><span class="badge badge-type">パイロット養成</span></div>
+          </td>
+          <td data-label="所在地">宮崎・帯広・仙台</td>
+          <td data-label="特色・評価">
+            日本唯一の公的エアラインパイロット養成機関（2年間）。実機フライト訓練を徹底実施。
+            <div class="eval-text"><span class="eval-label">評価</span>卒業生の多くが大手航空会社のパイロットとして活躍。私大養成課程より大幅に割安。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約240〜300万円<span class="cost-detail">2年課程の授業料計約481万円（＋入学料28.2万＋寮・食費等で2年総額約630万円目安）</span></td>
+        </tr>
+
+        <tr data-type="agency" data-sector="agency" data-genre="stem">
+          <td data-label="学校名">
+            <div class="school-name">職業能力開発総合大学校</div>
+            <div class="badges"><span class="badge badge-agency">独立行政法人</span><span class="badge badge-type">大学校</span></div>
+          </td>
+          <td data-label="所在地">東京</td>
+          <td data-label="特色・評価">
+            厚生労働省所管。高度な技能と工学知識を兼ね備えたものづくり指導者（テクノインストラクター）を養成。
+            <div class="eval-text"><span class="eval-label">評価</span>実践技術と指導力の両輪を学べる国内唯一の機関。就職率も極めて高い。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約55〜60万円<span class="cost-detail">総合課程授業料53.58万円＋教科書・作業服代等（※修学支援新制度対象）</span></td>
+        </tr>
+
+        <tr data-type="agency" data-sector="agency" data-genre="social">
+          <td data-label="学校名">
+            <div class="school-name">国立障害者リハビリテーションセンター学院</div>
+            <div class="badges"><span class="badge badge-national">国立</span><span class="badge badge-type">専門職養成</span></div>
+          </td>
+          <td data-label="所在地">埼玉</td>
+          <td data-label="特色・評価">
+            義肢装具士、言語聴覚士、手話通訳者、視覚障害生活訓練専門職員など希少な高度専門職を養成。
+            <div class="eval-text"><span class="eval-label">評価</span>厚生労働省直轄のナショナルセンター併設。臨床と研究が直結した国内最高水準の養成機関。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約36〜70万円<span class="cost-detail">授業料年額31.2万〜40.8万円（学科により異なる）＋教材・臨床実習費等</span></td>
+        </tr>
+
+        <tr data-type="agency" data-sector="public" data-genre="nature">
+          <td data-label="学校名">
+            <div class="school-name">各都道府県立 農業大学校</div>
+            <div class="badges"><span class="badge badge-public">公立</span><span class="badge badge-type">専修相当（2年制等）</span></div>
+          </td>
+          <td data-label="所在地">全国各都道府県</td>
+          <td data-label="特色・評価">
+            農林水産省関連の専修学校相当機関。圧倒的な実習量で次世代の農業経営者・スマート農業人材を養成。
+            <div class="eval-text"><span class="eval-label">評価</span>就農支援制度や地域ネットワークと直結し、低コストで実学を極められる機関として高評価。</div>
+          </td>
+          <td data-label="年間費用" class="cost-cell">約15〜25万円<span class="cost-detail">授業料年額約11.88万円が一般的＋実習費・教材費（※全寮制校は寮・食費別途）</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div id="emptyMsg" class="empty-msg">条件に一致する学校が見つかりませんでした。検索語やフィルターを変更してください。</div>
+  </div>
+
+  <section class="timeline-section">
+    <h2>時間軸で見る「特色ある国公立教育機関」の変遷と展望</h2>
+    <div class="timeline-grid">
+      <div class="timeline-card">
+        <h3>過去：国家ミッションと学区・偏差値序列</h3>
+        明治期の旧帝大・師範学校や1962年創設の高専は、近代化・産業発展を支える人材養成が主目的でした。公立校も長らく「学区制と普通科の偏差値序列」「地元出身者向けの安価な総合大学」という位置づけが一般的でした。
+      </div>
+      <div class="timeline-card">
+        <h3>現在：一点突破の専門性と「自分軸」の越境選択</h3>
+        2026年度の高校・高専（1〜3年）授業料支援の所得制限撤廃などにより経済的障壁が低下する一方、東京科学大学の統合や国際卓越研究大学、地域みらい留学など、「偏差値」よりも「尖った専門性・探究環境・グローバル性」で選ぶ流れが定着しています。
+      </div>
+      <div class="timeline-card">
+        <h3>将来：固有フィールドとエコシステムによる二極化</h3>
+        少子化に伴う統廃合や国立大学間の連携・再編が進む中、評価を高め続けるのは「AIに代替できない実技・実験・自然フィールドを独占する学校」や「地域・産業界・海外と直結した独自のエコシステムを持つ学校」へ収斂していくと予測されます。
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ※記載の年間費用は2026年度時点の公表値・制度に基づく概算目安です（入学金、一般的な一人暮らしの家賃・生活費、任意の海外研修費等は原則含みません）。最新かつ正確な納付金は各校の公式募集要項をご確認ください。
+</footer>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const typeFilter = document.getElementById('typeFilter');
+  const sectorFilter = document.getElementById('sectorFilter');
+  const genreFilter = document.getElementById('genreFilter');
+  const resetBtn = document.getElementById('resetBtn');
+  const rows = Array.from(document.querySelectorAll('#schoolBody tr'));
+  const resultCount = document.getElementById('resultCount');
+  const emptyMsg = document.getElementById('emptyMsg');
+
+  function filterTable() {
+    const query = searchInput.value.trim().toLowerCase();
+    const typeVal = typeFilter.value;
+    const sectorVal = sectorFilter.value;
+    const genreVal = genreFilter.value;
+
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      const matchSearch = !query || text.includes(query);
+      const matchType = typeVal === 'all' || row.dataset.type === typeVal;
+      const matchSector = sectorVal === 'all' || row.dataset.sector === sectorVal;
+      const matchGenre = genreVal === 'all' || row.dataset.genre === genreVal;
+
+      if (matchSearch && matchType && matchSector && matchGenre) {
+        row.style.display = '';
+        visibleCount++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    resultCount.textContent = visibleCount;
+    emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', filterTable);
+  typeFilter.addEventListener('change', filterTable);
+  sectorFilter.addEventListener('change', filterTable);
+  genreFilter.addEventListener('change', filterTable);
+
+  resetBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    typeFilter.value = 'all';
+    sectorFilter.value = 'all';
+    genreFilter.value = 'all';
+    filterTable();
+  });
+</script>
+
+</body>
+</html>
