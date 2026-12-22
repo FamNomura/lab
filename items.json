@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-22 08:40 JST",
-  "count": 16,
+  "updated_at": "2026-12-22 09:10 JST",
+  "count": 18,
   "items": [
+    {
+      "title": "特色ある国公立校・公的機関一覧（年間費用概算付き）",
+      "filename": "20261222_gemini-code-1797896395301_2.html",
+      "date": "2026-12-22",
+      "category": "html",
+      "ext": "HTML",
+      "url": "items/20261222_gemini-code-1797896395301_2.html",
+      "download_url": "items/20261222_gemini-code-1797896395301_2.html",
+      "is_image": false,
+      "is_download": false
+    },
     {
       "title": "特色ある国公立校・公的機関一覧（年間費用概算付き）",
       "filename": "20261222_gemini-code-1797896395301.html",
@@ -21,6 +32,17 @@
       "ext": "HTML",
       "url": "items/20261222_gemini-code-1797894966372.html",
       "download_url": "items/20261222_gemini-code-1797894966372.html",
+      "is_image": false,
+      "is_download": false
+    },
+    {
+      "title": "旭川高専 小学4年生以上向け 年間イベントスケジュール（2026年度）",
+      "filename": "20261222_4_2026.html",
+      "date": "2026-12-22",
+      "category": "html",
+      "ext": "HTML",
+      "url": "items/20261222_4_2026.html",
+      "download_url": "items/20261222_4_2026.html",
       "is_image": false,
       "is_download": false
     },
