@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人類の進歩を駆動してきた「人間の8つの特性」</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f6f8fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f0f4f8;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --primary: #1e3a5f;
+      --primary-light: #e8eff7;
+      --accent-contrib: #0f766e;
+      --accent-contrib-bg: #f0fdfa;
+      --accent-bug: #b45309;
+      --accent-bug-bg: #fffbeb;
+      --accent-hack: #1d4ed8;
+      --accent-hack-bg: #eff6ff;
+      --border: #d1d5db;
+      --border-light: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "BIZ UDPGothic", "BIZ UDGothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* ヘッダー */
+    header.page-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 40px 32px;
+      border-radius: 10px;
+      margin-bottom: 32px;
+    }
+
+    header.page-header .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    header.page-header h1 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    header.page-header p.lead {
+      margin: 0;
+      font-size: 15.5px;
+      color: #e5e7eb;
+      max-width: 780px;
+    }
+
+    /* 導入ボックス */
+    .premise-box {
+      background-color: var(--bg-card);
+      border-left: 5px solid var(--primary);
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 24px;
+      border-radius: 6px;
+      margin-bottom: 36px;
+    }
+
+    .premise-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .premise-box p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    /* セクション見出し */
+    h2.section-title {
+      font-size: 22px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      margin: 44px 0 20px;
+    }
+
+    /* 目次ナビ */
+    .toc-nav {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+    }
+
+    .toc-nav .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .toc-list a:hover {
+      color: #1d4ed8;
+      border-bottom-color: #1d4ed8;
+    }
+
+    /* 比較テーブル */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+      font-size: 14.5px;
+    }
+
+    table.summary-table th,
+    table.summary-table td {
+      padding: 13px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    table.summary-table thead th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.summary-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.summary-table tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    .col-name {
+      font-weight: 700;
+      color: var(--primary);
+      width: 22%;
+    }
+
+    /* 各特性カード */
+    article.trait-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .trait-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .trait-num {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .trait-header h3 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--text-main);
+    }
+
+    .trait-tagline {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .trait-bg {
+      background-color: var(--bg-subtle);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 14.8px;
+    }
+
+    .trait-bg strong {
+      color: var(--primary);
+    }
+
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .trait-box {
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 14.2px;
+      line-height: 1.65;
+    }
+
+    .trait-box .box-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .box-contrib {
+      background-color: var(--accent-contrib-bg);
+      border-top: 3px solid var(--accent-contrib);
+    }
+    .box-contrib .box-label {
+      color: var(--accent-contrib);
+    }
+
+    .box-bug {
+      background-color: var(--accent-bug-bg);
+      border-top: 3px solid var(--accent-bug);
+    }
+    .box-bug .box-label {
+      color: var(--accent-bug);
+    }
+
+    .box-hack {
+      background-color: var(--accent-hack-bg);
+      border-top: 3px solid var(--accent-hack);
+    }
+    .box-hack .box-label {
+      color: var(--accent-hack);
+    }
+
+    .trait-box p {
+      margin: 0;
+    }
+
+    /* 時間軸セクション */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .timeline-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .timeline-item .era {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--primary-light);
+      padding: 2px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--text-main);
+    }
+
+    .timeline-item p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    /* 結び */
+    .closing-box {
+      background-color: var(--primary-light);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 24px 28px;
+    }
+
+    .closing-box h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .closing-box p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* レスポンシブ対応 */
+    @media (max-width: 768px) {
+      .container {
+        padding: 18px 14px 48px;
+      }
+
+      header.page-header {
+        padding: 28px 20px;
+      }
+
+      header.page-header h1 {
+        font-size: 22px;
+      }
+
+      article.trait-card {
+        padding: 20px 18px;
+      }
+
+      .trait-grid,
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 印刷用調整 */
+    @media print {
+      body {
+        background-color: #ffffff;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      header.page-header {
+        background-color: #1e3a5f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      article.trait-card,
+      .timeline-item,
+      .premise-box {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+      .toc-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="page-header">
+      <p class="eyebrow">Evolutionary Psychology &amp; Civilization</p>
+      <h1>人類の進歩を駆動してきた「人間の8つの特性」</h1>
+      <p class="lead">
+        個人の視点では「厄介なクセ」や「弱点」に思える人間の本能は、人類史のスケールで見ると文明を前に進めてきた強力なエンジンです。それぞれの進化上の由来、文明への貢献、現代での副作用、そして付き合い方を整理しました。
+      </p>
+    </header>
+
+    <section class="premise-box">
+      <h2>大前提：脳の設計目的は「幸福」ではなく「生存と繁殖」</h2>
+      <p>
+        人間の脳（基本OS）は、現代の豊かな社会ではなく、飢餓・外敵・孤立が常に命取りだった数万〜数百万年前の環境に合わせて最適化されています。そのため、「今この瞬間に満ち足りて幸せになること」よりも、「常に不足や危険を察知し、集団内で生き残り、次世代へつなぐこと」を優先する仕様になっています。
+      </p>
+    </section>
+
+    <nav class="toc-nav" aria-label="目次">
+      <p class="toc-title">ページ内ナビゲーション</p>
+      <ul class="toc-list">
+        <li><a href="#summary">全体一覧（比較表）</a></li>
+        <li><a href="#trait-1">01. 快楽順応（すぐ慣れて不満を抱く）</a></li>
+        <li><a href="#trait-2">02. 虚構（フィクション）を信じる力</a></li>
+        <li><a href="#trait-3">03. 怠惰さ（省エネ志向）</a></li>
+        <li><a href="#trait-4">04. ゴシップ好き・他人の目が気になる</a></li>
+        <li><a href="#trait-5">05. ネガティビティ・バイアス（不安・心配性）</a></li>
+        <li><a href="#trait-6">06. 過剰なパターン認識</a></li>
+        <li><a href="#trait-7">07. 徹底的な模倣と「教えたがり」</a></li>
+        <li><a href="#trait-8">08. 見栄・ステータス欲求</a></li>
+        <li><a href="#timeline">時間軸で見る「人間の特性」の変遷</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="summary" class="section-title">8つの特性 全体一覧</h2>
+    <div class="table-wrap">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>特性</th>
+            <th>進化上の目的</th>
+            <th>文明への主な貢献</th>
+            <th>現代で起きているバグ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name">01. 快楽順応</td>
+            <td>現状に安住せず次の資源を探し続ける</td>
+            <td>技術・生活水準の絶え間ない更新</td>
+            <td>恵まれた環境でも感謝できず常に不満が残る</td>
+          </tr>
+          <tr>
+            <td class="col-name">02. 虚構を信じる力</td>
+            <td>血縁を超えた大規模な協力体制の構築</td>
+            <td>貨幣・法律・国家・企業・人権の誕生</td>
+            <td>実体のない物語やイデオロギーによる対立</td>
+          </tr>
+          <tr>
+            <td class="col-name">03. 怠惰さ（省エネ）</td>
+            <td>貴重な摂取カロリーの浪費を防ぐ</td>
+            <td>道具・機械・自動化・AIなどの発明</td>
+            <td>運動不足、生活習慣病、先延ばし癖</td>
+          </tr>
+          <tr>
+            <td class="col-name">04. ゴシップ・他者の目</td>
+            <td>集団内の裏切り者を排除し秩序を保つ</td>
+            <td>信頼ネットワークの形成と社会規範の維持</td>
+            <td>SNSでの炎上、過剰な同調圧力、誹謗中傷</td>
+          </tr>
+          <tr>
+            <td class="col-name">05. 不安・心配性</td>
+            <td>致死的なリスクを最悪想定で回避する</td>
+            <td>備蓄・防災・医療・保険制度の発展</td>
+            <td>慢性ストレス、うつ、行動への過度なブレーキ</td>
+          </tr>
+          <tr>
+            <td class="col-name">06. 過剰なパターン認識</td>
+            <td>自然界の法則や危険の予兆を素早く察知</td>
+            <td>農耕暦・天文学・科学的方法の出発点</td>
+            <td>迷信、ジンクス、陰謀論への傾倒</td>
+          </tr>
+          <tr>
+            <td class="col-name">07. 模倣と「教えたがり」</td>
+            <td>試行錯誤のコストを省き生存技術を継承</td>
+            <td>知識の蓄積と世代を超えた技術進歩</td>
+            <td>思考停止の同調、おせっかい、古い慣習の固執</td>
+          </tr>
+          <tr>
+            <td class="col-name">08. 見栄・ステータス欲求</td>
+            <td>集団内での優位性を確保し生存・繁殖を有利に</td>
+            <td>芸術・建築・スポーツ・経済競争の活性化</td>
+            <td>SNSでの際限ない比較、見栄の浪費、嫉妬</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">各特性の詳細解説</h2>
+
+    <!-- 01 -->
+    <article id="trait-1" class="trait-card">
+      <div class="trait-header">
+        <span class="trait-num">01</span>
+        <h3>快楽順応（すぐ慣れて不満を抱く特性）</h3>
+      </div>
+      <p class="trait-tagline">手に入れた喜びはすぐに「当たり前」へ書き換わり、次の不足を探し始める仕様</p>
+      <div class="trait-bg">
+        <strong>進化の背景：</strong>
+        獲物を仕留めた喜びや安全な住処に永遠に満足し続ける個体は、次の食料調達や冬への備えを怠り淘汰されました。ドーパミンが「達成した瞬間」より「まだ手に入っていないものを求める瞬間」に強く分泌されるのは、常に次の行動へ駆り立てるためです。
+      </div>
+      <div class="trait-grid">
+        <div class="trait-box box-contrib">
+          <span class="box-label">文明への貢献</span>
+          <p>寒さへの不満が火と衣服を、移動の不便さが車輪や飛行機を生み出しました。「個人が満たされ続けないこと」を燃料にして、種全体の文明が発展する構造になっています。</p>
+        </div>
+        <div class="trait-box box-bug">
+          <span class="box-label">現代のバグ</span>
+          <p>生活水準が上がっても幸福の基準点がすぐ追いつくため、歴史上もっとも豊かな時代に生きながら「足りない」「つまらない」という慢性的不満に陥りやすくなります。</p>
+        </div>
+        <div class="trait-box box-hack">
+          <span class="box-label">付き合い方・応用</span>
+          <p>キャンプや一時的な不便、即時充足を遅らせる制約を意図的に設けて「基準点」をリセットする。日常へ戻った瞬間に言葉にして感謝へ変換する設計が有効です。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article id="trait-2" class="trait-card">
+      <div class="trait-header">
+        <span class="trait-num">02</span>
+        <h3>虚構（フィクション）を信じる力</h3>
+      </div>
+      <p class="trait-tagline">物理的に存在しない「概念」を全員で共有し、現実のように扱える認知能力</p>
+      <div class="trait-bg">
+        <strong>進化の背景：</strong>
+        チンパンジーなどの霊長類が直接顔見知りで協力できる上限は数十〜150頭程度とされます。ホモ・サピエンスは約7万年前の認知革命以降、言葉を使って「共通の神話やルール」を作り出すことで、見知らぬ個体同士が瞬時に味方として協力できるようになりました。
+      </div>
+      <div class="trait-grid">
+        <div class="trait-box box-contrib">
+          <span class="box-label">文明への貢献</span>
+          <p>貨幣（ただの紙切れやデータ）、国家、法律、株式会社、人権はすべて人間が作った虚構です。これらを共通認識にしたことで、数億人規模の分業・貿易・社会インフラが成立しました。</p>
+        </div>
+        <div class="trait-box box-bug">
+          <span class="box-label">現代のバグ</span>
+          <p>実体のない物語やイデオロギー、ブランド価値、極端な思想を絶対視してしまい、集団同士の激しい対立や詐欺・洗脳・バブル経済の暴走を引き起こします。</p>
+        </div>
+        <div class="trait-box box-hack">
+          <span class="box-label">付き合い方・応用</span>
+          <p>「ルール・肩書き・お金は便利な合意（フィクション）にすぎない」と一段引いて見る視点を持つ。同時に、チームや家庭の「共通の理念・目標」づくりには積極的に活用できます。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article id="trait-3" class="trait-card">
+      <div class="trait-header">
+        <span class="trait-num">03</span>
+        <h3>怠惰さ（徹底的な省エネ志向）</h3>
+      </div>
+      <p class="trait-tagline">可能な限りエネルギーを使わずに同じ成果を得ようとする本能</p>
+      <div class="trait-bg">
+        <strong>進化の背景：</strong>
+        人類史の99%は飢餓との戦いでした。食料が不安定な環境では、意味もなく動き回ってカロリーを消費する個体は生存に不利であり、「必要最小限の労力で最大のリターンを得る（楽をする）」個体ほど生き残りやすかったのです。
+      </div>
+      <div class="trait-grid">
+        <div class="trait-box box-contrib">
+          <span class="box-label">文明への貢献</span>
+          <p>「歩きたくない」が車を生み、「洗いたくない」が洗濯機を生み、「面倒な計算や事務作業をしたくない」がコンピュータや自動化・AIを生みました。技術革新の多くは怠惰さから始まっています。</p>
+        </div>
+        <div class="trait-box box-bug">
+          <span class="box-label">現代のバグ</span>
+          <p>高カロリー食と座り仕事が当たり前になった現代では、省エネ本能がそのまま運動不足・肥満・生活習慣病や、面倒な課題の先延ばしとして裏目に出ます。</p>
+        </div>
+        <div class="trait-box box-hack">
+          <span class="box-label">付き合い方・応用</span>
+          <p>「面倒くさい」という感情を責めるのではなく、「仕組み化・自動化のヒント」として拾い上げる。一方、健康維持には仕組みとして動く習慣（環境設計）を組み込みます。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article id="trait-4" class="trait-card">
+      <div class="trait-header">
+        <span class="trait-num">04</span>
+        <h3>ゴシップ好き・他人の目が気になる</h3>
+      </div>
+      <p class="trait-tagline">他人の評判や行動を監視し、自分もどう見られているかを気にする社会性</p>
+      <div class="trait-bg">
+        <strong>進化の背景：</strong>
+        警察も契約書もなかった時代、集団から追放されることは死を意味しました。「誰が約束を守り、誰がタダ乗り（裏切り）をするか」を噂話で共有し合い、互いに評判を気にすることで、小規模社会の治安と協力関係を維持していました。
+      </div>
+      <div class="trait-grid">
+        <div class="trait-box box-contrib">
+          <span class="box-label">文明への貢献</span>
+          <p>「見られている」という意識がマナー・道徳・信用経済の土台を作りました。口コミやレビューといった評価システムも、原始的なゴシップ機能の拡張といえます。</p>
+        </div>
+        <div class="trait-box box-bug">
+          <span class="box-label">現代のバグ</span>
+          <p>SNSによって監視対象が「顔見知り150人」から「見知らぬ数百万人」へ暴走した結果、過度な同調圧力、炎上、私刑（キャンセルカルチャー）、承認欲求疲労が起きています。</p>
+        </div>
+        <div class="trait-box box-hack">
+          <span class="box-label">付き合い方・応用</span>
+          <p>評価を気にする相手を「本当に大切な数人」に意識的に絞る。また、良い習慣を続けたいときは「宣言して人目を使う」ことで、この本能を味方につけられます。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article id="trait-5" class="trait-card">
+      <div class="trait-header">
+        <span class="trait-num">05</span>
+        <h3>ネガティビティ・バイアス（不安・心配性）</h3>
+      </div>
+      <p class="trait-tagline">良い出来事よりも、悪い出来事や危険の可能性をはるかに強く記憶・予測する性質</p>
+      <div class="trait-bg">
+        <strong>進化の背景：</strong>
+        草むらの揺れを「ただの風だろう」と楽観してライオンに襲われれば一発で終了ですが、「ライオンかもしれない」と過剰に怯えて逃げても損は少しの体力だけです。進化は「楽観的な個体」より「臆病で慎重な個体」を優先して残しました。
+      </div>
+      <div class="trait-grid">
+        <div class="trait-box box-contrib">
+          <span class="box-label">文明への貢献</span>
+          <p>「最悪の事態」を先読みし続ける能力が、食料の保存技術、堤防や耐震建築などの防災、衛生観念・予防医療、保険や社会保障といった高度な安全網を生み出しました。</p>
+        </div>
+        <div class="trait-box box-bug">
+          <span class="box-label">現代のバグ</span>
+          <p>命の危険が少ない日常でも警報装置が鳴りっぱなしになり、将来の過度な不安、SNSのネガティブニュースへの依存、失敗を恐れた過剰な挑戦回避につながります。</p>
+        </div>
+        <div class="trait-box box-hack">
+          <span class="box-label">付き合い方・応用</span>
+          <p>漠然とした不安を紙に書き出し、「具体的なリスクと対策」へ変換した瞬間にこの本能は強力な武器に変わります。命に関わらない失敗は「かすり傷」と切り分ける練習が有効です。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article id="trait-6" class="trait-card">
+      <div class="trait-header">
+        <span class="trait-num">06</span>
+        <h3>過剰なパターン認識（意味と法則を探しすぎる癖）</h3>
+      </div>
+      <p class="trait-tagline">偶然の出来事やノイズの中にも、因果関係や意図を見出そうとする認知傾向</p>
+      <div class="trait-bg">
+        <strong>進化の背景：</strong>
+        「この雲が出たら嵐になる」「この木の実を食べた人が腹を壊した」といった法則を素早く見抜く個体は生存率が高まりました。多少の間違い（偽陽性）を犯してでも、何らかのパターンを見つけ出すほうが生存には有利だったのです。
+      </div>
+      <div class="trait-grid">
+        <div class="trait-box box-contrib">
+          <span class="box-label">文明への貢献</span>
+          <p>星の動きと季節の連動から暦と農業が生まれ、「すべての現象には裏に法則があるはずだ」という探求心が、数学・物理学・医学などの自然科学を発展させました。</p>
+        </div>
+        <div class="trait-box box-bug">
+          <span class="box-label">現代のバグ</span>
+          <p>単なる偶然に過剰な意味づけをしてしまい、迷信、根拠のないジンクス、疑似科学、複雑な社会問題を単純な黒幕に結びつける陰謀論にハマりやすくなります。</p>
+        </div>
+        <div class="trait-box box-hack">
+          <span class="box-label">付き合い方・応用</span>
+          <p>「ひらめき（仮説）」としてはこの能力を活かしつつ、「本当に因果関係があるか？ 単なる偶然や相関ではないか？」とデータや反証で検証する二段階プロセスを徹底します。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 07 -->
+    <article id="trait-7" class="trait-card">
+      <div class="trait-header">
+        <span class="trait-num">07</span>
+        <h3>徹底的な模倣と「教えたがり」（累積的文化進化）</h3>
+      </div>
+      <p class="trait-tagline">他人の行動を細かく真似し、自分が得た知識を周囲や次世代に伝えたがる性質</p>
+      <div class="trait-bg">
+        <strong>進化の背景：</strong>
+        他の動物も道具を使うことはありますが、人間の子どもは「なぜそうするのか意味が分からなくても、大人の手順をそっくりそのまま真似する（過剰模倣）」という特異な性質を持ちます。さらに大人側にも「他者に教えること自体に快感を覚える」特性が備わっています。
+      </div>
+      <div class="trait-grid">
+        <div class="trait-box box-contrib">
+          <span class="box-label">文明への貢献</span>
+          <p>歯車が一方向にしか回らない「ラチェット効果」のように、先人の発見を土台に少しずつ改良を重ねることで、毎回ゼロからやり直すことなく文字・科学・産業が蓄積しました。</p>
+        </div>
+        <div class="trait-box box-bug">
+          <span class="box-label">現代のバグ</span>
+          <p>目的を失った形骸化ルールや非効率な慣習まで無批判にコピーし続けてしまうほか、頼まれてもいないのに正論を押し付ける「おせっかい」として対人摩擦を生みます。</p>
+        </div>
+        <div class="trait-box box-hack">
+          <span class="box-label">付き合い方・応用</span>
+          <p>まず「優れた型を素直に真似る（守）」ことで学習コストを圧縮し、慣れたら「今の時代に合っているか見直す（破・離）」意識を持つ。教育では「親がやって見せる」ことが最大の教材になります。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 08 -->
+    <article id="trait-8" class="trait-card">
+      <div class="trait-header">
+        <span class="trait-num">08</span>
+        <h3>見栄・ステータス欲求（相対的評価への執着）</h3>
+      </div>
+      <p class="trait-tagline">絶対的な豊かさよりも「周囲より少し優位に立ちたい・認められたい」と願う本能</p>
+      <div class="trait-bg">
+        <strong>進化の背景：</strong>
+        限られた食料や配偶者を巡る競争において、集団内で高い地位（ステータス）や尊敬を得ることは、自分と子どもの生存確率を劇的に高めました。そのため人間の脳は「自分の絶対値」より「周囲との相対的な順位」に強く反応します。
+      </div>
+      <div class="trait-grid">
+        <div class="trait-box box-contrib">
+          <span class="box-label">文明への貢献</span>
+          <p>「誰よりもすごいものを作りたい」「名を残したい」という名誉欲や競争心が、壮大な建築・芸術・スポーツの記録更新・ビジネスや科学の発見を強烈に後押ししてきました。</p>
+        </div>
+        <div class="trait-box box-bug">
+          <span class="box-label">現代のバグ</span>
+          <p>比較対象が近所の住民から「世界中の成功者・インフルエンサー」に拡大したことで、永遠に勝てない比較ゲームに巻き込まれ、自己肯定感の低下や見栄のための浪費を生みます。</p>
+        </div>
+        <div class="trait-box box-hack">
+          <span class="box-label">付き合い方・応用</span>
+          <p>「誰かより上か」ではなく「誰かの役に立って感謝される（貢献ベースのステータス）」や「昨日の自分との比較」へ評価軸を切り替えることで、健全な向上心に変換できます。</p>
+        </div>
+      </div>
+    </article>
+
+    <h2 id="timeline" class="section-title">時間軸で見る「人間の特性」の変遷</h2>
+    <div class="timeline-grid">
+      <div class="timeline-item">
+        <span class="era">過去：狩猟採集〜近代</span>
+        <h3>生存への最適化</h3>
+        <p>
+          飢餓・寒さ・外敵・小規模な村社会という環境では、これら8つの特性はすべて「生き延びるための優秀なプログラム」でした。不満も不安も怠惰さも、そのまま文明を前進させる燃料として機能していました。
+        </p>
+      </div>
+      <div class="timeline-item">
+        <span class="era">現在：情報化・過剰充足社会</span>
+        <h3>OSと環境のミスマッチ</h3>
+        <p>
+          テクノロジーと社会の進化スピードに、生物学的な脳のアップデートが追いついていません。その結果、かつての武器が「SNS疲れ・慢性的な不満・生活習慣病・陰謀論」といった心のバグとして表面化しています。
+        </p>
+      </div>
+      <div class="timeline-item">
+        <span class="era">将来：AI・自動化社会</span>
+        <h3>古いOSの「飼いならし」と再設計</h3>
+        <p>
+          効率化やリスク管理をAIが担う時代には、「不満や不安を力に変える役割」は薄れていきます。今後は自分の脳の仕様をメタ認知し、あえて「健全な制約・不便・挑戦」を生活や教育に設計し直す力が幸福度を左右します。
+        </p>
+      </div>
+    </div>
+
+    <section class="closing-box">
+      <h2>まとめ：「弱点」ではなく「人間の仕様書」として扱う</h2>
+      <p>
+        私たちが普段「直したい」「面倒だ」と感じる人間の特性は、故障ではなく数百万年かけて磨き上げられた<strong>人類の標準仕様</strong>です。これらを根性で消そうとするのではなく、「こういう仕組みで動いている」と理解した上で、環境・習慣・子育ての設計に組み込むことが、現代を健やかに生きるための最も実践的なアプローチになります。
+      </p>
+    </section>
+
+    <footer>
+      人間の進化特性と文明に関する整理メモ
+    </footer>
+
+  </div>
+</body>
+</html>
