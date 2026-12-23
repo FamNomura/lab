@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC版マインクラフト 座標表示・Modrinth App導入・おすすめModまとめ</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #16a34a;
+      --accent-soft: #dcfce7;
+      --accent-dark: #15803d;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+      --warn-bg: #fef9c3;
+      --warn-border: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: "BIZ UDPGothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: var(--accent-dark);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code, kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background-color: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+
+    kbd {
+      background-color: #ffffff;
+      box-shadow: 0 1px 0 #cbd5e1;
+      font-weight: 600;
+    }
+
+    .note {
+      background-color: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+
+    .tip {
+      background-color: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--code-bg);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 32px; }
+      header, .card { padding: 18px 16px; }
+      header h1 { font-size: 1.28rem; }
+      th, td { padding: 7px 9px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PC版マインクラフト 座標表示・Modrinth App導入・おすすめModまとめ</h1>
+      <p>Java版・統合版の座標表示手順から、Modrinth Appを使ったFabric環境（26.4.1）の構築とゲームバランスを崩さない定番Mod一覧までを整理したメモです。</p>
+    </header>
+
+    <section class="card">
+      <h2>1. 座標を表示する方法</h2>
+      <h3>Java版</h3>
+      <ul>
+        <li>キーボードの <kbd>F3</kbd> キーを押すと、画面左上にデバッグ情報が表示され、<code>XYZ</code> の項目で現在地の座標（X：東西、Y：高さ、Z：南北）を確認できます。</li>
+        <li>もう一度 <kbd>F3</kbd> キーを押すと非表示になります。</li>
+        <li>ノートPCなどで反応しない場合は <kbd>Fn</kbd> + <kbd>F3</kbd> を同時に押してください。</li>
+      </ul>
+
+      <h3>統合版（Bedrock / Windows版）</h3>
+      <ol>
+        <li>ゲーム中に <kbd>Esc</kbd> → <strong>「設定」</strong> を開きます。</li>
+        <li>左メニューの <strong>「ゲーム」</strong> を選び、下にスクロールします。</li>
+        <li><strong>「座標を表示」</strong> をオンにすると、画面左上に常時表示されます。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>2. Java版で「座標だけ」をシンプルに表示する方法</h2>
+      <h3>標準のデバッグ設定を使う（1.21.9以降）</h3>
+      <p>Modを入れなくても、標準機能だけで座標のみを常時表示できます。</p>
+      <ol>
+        <li>ワールド内で <kbd>F3</kbd> + <kbd>F6</kbd>（反応しない場合は <kbd>Fn</kbd> も同時押し）を押して、デバッグ設定メニューを開きます。</li>
+        <li>一覧から <code>player_position</code> を探し、右側のボタンを <strong>「常に表示（Always）」</strong> に切り替えます。</li>
+        <li>「完了」または <kbd>Esc</kbd> で閉じると、座標（XYZ）だけが常に画面左上に表示されます。</li>
+      </ol>
+
+      <h3>その他の方法（1.21.8以前・さらに見やすくしたい場合）</h3>
+      <ul>
+        <li><strong>軽量Mod：</strong> <code>MiniHUD</code>（前提Mod：<code>MaLiLib</code>）、<code>Coordinates Display</code>、<code>Sodium Extra</code> の設定など。</li>
+        <li><strong>データパック：</strong> 「Vanilla Tweaks」の <code>Coordinates HUD</code> をワールドの <code>datapacks</code> フォルダに追加。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Modrinth AppでFabric環境（26.4.1）を作る手順</h2>
+      <ol>
+        <li>公式サイト（<code>modrinth.com/app</code>）からWindows版インストーラーをダウンロード・インストールします。</li>
+        <li>起動後、Java版購入済みのMicrosoftアカウントでサインインします。</li>
+        <li>左メニューの <strong>「＋」</strong> を押し、<strong>「Custom setup」</strong>（一番上の項目）を選択します。</li>
+        <li>次のように設定して緑色の <strong>「+ Create instance」</strong> をクリックします。
+          <ul>
+            <li><strong>Loader：</strong> <code>Fabric</code></li>
+            <li><strong>Game version：</strong> <code>26.4.1</code>（2026年時点の最新表記）</li>
+            <li><strong>Loader version：</strong> <code>Stable</code></li>
+          </ul>
+        </li>
+        <li>作成されたインスタンスを開き、画面中央の緑色ボタン <strong>「Browse content」</strong>（または左サイドバーのコンパスアイコン）を押します。</li>
+        <li>検索窓にMod名を入力し、<strong>「Install」</strong> を押して導入します（前提Modは自動で入ります）。</li>
+        <li>左サイドバーの草ブロックアイコン（「Fabric」）に戻り、右上の緑色ボタン <strong>「Play」</strong> で起動します。</li>
+      </ol>
+
+      <div class="tip">
+        <strong>影Mod（シェーダー）を使いたい場合：</strong>
+        <code>Iris Shaders</code> を入れたあと、「Browse content」内のタブを <strong>「Shaders」</strong> に切り替え、<code>MakeUp - Ultra Fast</code>（軽量）や <code>Complementary Reimagined</code> などをInstallします。ゲーム内の「ビデオ設定 ＞ シェーダーパック」から有効化できます。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. ゲームバランスを崩さないおすすめMod一覧（Fabric向け）</h2>
+      <p>バニラの難易度・アイテム性能を変えず、軽量化・UI・操作性・雰囲気だけを良くする定番Modです。</p>
+
+      <h3>軽量化・基盤系</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Mod名</th>
+            <th>主な役割・効果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sodium</strong></td>
+            <td>描画処理の大幅な軽量化（FPS向上）。最初に入れたい鉄板Mod。</td>
+          </tr>
+          <tr>
+            <td><strong>Lithium</strong></td>
+            <td>ゲーム内部処理の軽量化。バニラの挙動を変えずに負荷を軽減。</td>
+          </tr>
+          <tr>
+            <td><strong>Iris Shaders</strong></td>
+            <td>Sodiumと併用できる影Mod（シェーダー）導入用Mod。</td>
+          </tr>
+          <tr>
+            <td><strong>Mod Menu</strong></td>
+            <td>ゲーム内に「Mods」ボタンを追加し、導入済みModの一覧・設定画面を開く。</td>
+          </tr>
+          <tr>
+            <td><strong>Dynamic FPS</strong></td>
+            <td>ウィンドウ非アクティブ時や最小化中にFPS・音量を下げてPC負荷と発熱を抑制。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>情報表示・操作・探索の快適化（Vanilla+ / QoL）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Mod名</th>
+            <th>主な役割・効果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jade</strong></td>
+            <td>視線の先のブロック名、適正ツール、チェスト中身、村人の職業、モブHPを表示。</td>
+          </tr>
+          <tr>
+            <td><strong>JEI / REI</strong></td>
+            <td>インベントリ横に全アイテム一覧を表示し、クリックでレシピや用途を確認。</td>
+          </tr>
+          <tr>
+            <td><strong>AppleSkin</strong></td>
+            <td>食べ物を手に持った際、満腹度と隠し満腹度の回復量をゲージで可視化。</td>
+          </tr>
+          <tr>
+            <td><strong>Mouse Tweaks</strong></td>
+            <td>ドラッグ一括移動やホイール1個移動など、チェスト整理・クラフト操作を快適化。</td>
+          </tr>
+          <tr>
+            <td><strong>Zoomify</strong></td>
+            <td>望遠鏡なしで指定キーによるズーム・ホイール倍率調整が可能。</td>
+          </tr>
+          <tr>
+            <td><strong>Xaero's Minimap</strong></td>
+            <td>画面端にミニマップを表示し、ウェイポイント（目印）で拠点や洞窟を記録。</td>
+          </tr>
+          <tr>
+            <td><strong>Litematica</strong></td>
+            <td>建築の設計図（ホログラム）をワールド上に投影し、必要ブロック数を集計。</td>
+          </tr>
+          <tr>
+            <td><strong>Freecam</strong></td>
+            <td>体を残したままカメラ視点だけを動かして建築や周囲を確認（※マルチは規約注意）。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>雰囲気・臨場感アップ（見た目・音のみ）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Mod名</th>
+            <th>主な役割・効果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Presence Footsteps</strong></td>
+            <td>草・石・砂・木材など、歩いているブロックや装備に応じて足音をリアルに変化。</td>
+          </tr>
+          <tr>
+            <td><strong>Visuality</strong></td>
+            <td>採掘時の粒子やスライム・攻撃時などの控えめなパーティクル演出を追加。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>最新バージョン（26.4.1）利用時の注意：</strong>
+        一部のModは最新バージョンへの対応が遅れる場合があります。検索して出てこない場合は、対応を待つか、1つ前の安定バージョンで別インスタンスを作成して遊ぶとスムーズです。
+      </div>
+    </section>
+
+    <footer>
+      作成日：2026年12月24日 / PC版マインクラフト（Java版・Fabric環境）まとめ
+    </footer>
+  </div>
+</body>
+</html>
