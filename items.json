@@ -1,7 +1,29 @@
 {
-  "updated_at": "2026-12-24 08:09 JST",
-  "count": 21,
+  "updated_at": "2026-12-24 08:34 JST",
+  "count": 23,
   "items": [
+    {
+      "title": "子どもが言いづらいことを「わからない」と隠す傾向へのアプローチ",
+      "filename": "20261224_gemini-code-1798068822421.html",
+      "date": "2026-12-24",
+      "category": "html",
+      "ext": "HTML",
+      "url": "items/20261224_gemini-code-1798068822421.html",
+      "download_url": "items/20261224_gemini-code-1798068822421.html",
+      "is_image": false,
+      "is_download": false
+    },
+    {
+      "title": "人間の8つの特性を活用したビジネス設計と訴求力の本質",
+      "filename": "20261224_gemini-code-1798068789724.html",
+      "date": "2026-12-24",
+      "category": "html",
+      "ext": "HTML",
+      "url": "items/20261224_gemini-code-1798068789724.html",
+      "download_url": "items/20261224_gemini-code-1798068789724.html",
+      "is_image": false,
+      "is_download": false
+    },
     {
       "title": "北海道内 見学を受け入れてくれる施設・学校・穴場リスト（全57件＋相談ジャンル）",
       "filename": "20261224_gemini-code-1798067367984.html",
